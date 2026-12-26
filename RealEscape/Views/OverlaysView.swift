@@ -15,156 +15,95 @@ struct StageOverlaysView: View {
                         }
                     }
 
-                Group {
-                    switch overlay {
-                    case let .note(titleEN, titleZH, subEN, subZH, bodyEN, bodyZH):
-                        noteModal(
-                            title: store.L(titleEN, titleZH),
-                            subtitle: store.L(subEN, subZH),
-                            text: store.L(bodyEN, bodyZH)
-                        )
-                    case let .keypad(id, target, digits, titleEN, titleZH, subEN, subZH, labels):
-                        keypadModal(
-                            id: id,
-                            target: target,
-                            digits: digits,
-                            title: store.L(titleEN, titleZH),
-                            subtitle: store.L(subEN, subZH),
-                            labels: labels
-                        )
-                    case .inspectCard:
-                        inspectCardModal
-                    case .inspectLamp:
-                        inspectLampModal
-                    case .inspectTicket:
-                        inspectTicketModal
-                    case .inspectKeyBlade:
-                        inspectKeyBladeModal
-                    case let .inspectItem(itemID):
-                        inspectItemModal(itemID: itemID)
-                    case .herbDrawers:
-                        herbDrawersModal
-                    case .parchmentReveal:
-                        parchmentRevealModal
-                    case .breakerPanel:
-                        breakerPanelModal
-                    case .starScope:
-                        starScopeModal
-                    case .gearRatio:
-                        gearRatioModal
-                    case .mirrorClock:
-                        mirrorClockModal
-                    case .easelGuide:
-                        easelGuideModal
-                    case .pipeRouter:
-                        pipeRouterModal
-                    case .polybiusMatrix:
-                        polybiusMatrixModal
-                    case .bullionMagnify:
-                        bullionMagnifyModal
-                    case .bankerScale:
-                        bankerScaleModal
-                    case .r11Goban:
-                        r11GobanModal
-                    case .r12Corset:
-                        r12CorsetModal
-                    case .r12VanityMirrors:
-                        r12VanityMirrorsModal
-                    case .r12AriaScore:
-                        r12AriaScoreModal
-                    case .inspectFilmReel:
-                        inspectFilmReelModal
-                    case .r13PortholeSlates:
-                        r13PortholeSlatesModal
-                    case .r14DualBus:
-                        r14DualBusModal
-                    case .r14MorseWindow:
-                        r14MorseWindowModal
-                    case .r15LeadType:
-                        r15LeadTypeModal
-                    case .r15LetterLock:
-                        r15LetterLockModal
-                    case .inspectBrayer:
-                        inspectBrayerModal
-                    case .r15ProofGauge:
-                        r15ProofGaugeModal
-                    case .r16Hourglass:
-                        r16HourglassModal
-                    case .r16Hieroglyphs:
-                        r16HieroglyphsModal
-                    case .r16AzimuthLock:
-                        r16AzimuthLockModal
-                    case .r17Manifold:
-                        r17ManifoldModal
-                    case .r17SonarGrid:
-                        r17SonarGridModal
-                    case .inspectHatchWheel:
-                        inspectHatchWheelModal
-                    case .r18Sundial:
-                        r18SundialModal
-                    case .r18BellRopes:
-                        r18BellRopesModal
-                    case .r19Switchboard:
-                        r19SwitchboardModal
-                    case .r19Enlarger:
-                        r19EnlargerModal
-                    case .r19ChemicalTrays:
-                        r19ChemicalTraysModal
-                    case .r20LogicBoard:
-                        r20LogicBoardModal
-                    case .r20GasPanel:
-                        r20GasPanelModal
-                    case .r21Clamps:
-                        r21ClampsModal
-                    case .r21CaliperRack:
-                        r21CaliperRackModal
-                    case .r21Strings:
-                        r21StringsModal
-                    case .r22LitmusLab:
-                        r22LitmusLabModal
-                    case .r22Pharmacopoeia:
-                        r22PharmacopoeiaModal
-                    case .r23Metronome:
-                        r23MetronomeModal
-                    case .r23Keyboard:
-                        r23KeyboardModal
-                    case .r24StatueUV:
-                        r24StatueUVModal
-                    case .r24GoldenDividers:
-                        r24GoldenDividersModal
-                    case .r24TorqueLever:
-                        r24TorqueLeverModal
-                    case .inspectEggKey:
-                        inspectEggKeyModal
-                    case .r25AlloySlips:
-                        r25AlloySlipsModal
-                    case .r25KaratWheel:
-                        r25KaratWheelModal
-                    case .r26AnnealingKiln:
-                        r26AnnealingKilnModal
-                    case .r26MuranoPrisms:
-                        r26MuranoPrismsModal
-                    case .r27IlluminatedFolio:
-                        r27IlluminatedFolioModal
-                    case .r27CaesarDisk:
-                        r27CaesarDiskModal
-                    case .r27ReliquaryLock:
-                        r27ReliquaryLockModal
-                    case .r28BlaeuChart:
-                        r28BlaeuChartModal
-                    case .r28Sextant:
-                        r28SextantModal
-                    case .hint:
-                        hintModal
-                    case .roomMenu:
-                        roomMenuModal
-                    case .victory:
-                        victoryModal
-                    }
-                }
-                .padding(18)
+                overlayContent(for: overlay)
+                    .padding(18)
             }
             .transition(.opacity)
+        }
+    }
+
+    // Type-erased O(1)-depth dispatcher avoids SwiftUI _ConditionalContent generic explosion across 60+ modals
+    private func overlayContent(for overlay: OverlayType) -> AnyView {
+        switch overlay {
+        case let .note(titleEN, titleZH, subEN, subZH, bodyEN, bodyZH):
+            return AnyView(noteModal(
+                title: store.L(titleEN, titleZH),
+                subtitle: store.L(subEN, subZH),
+                text: store.L(bodyEN, bodyZH)
+            ))
+        case let .keypad(id, target, digits, titleEN, titleZH, subEN, subZH, labels):
+            return AnyView(keypadModal(
+                id: id,
+                target: target,
+                digits: digits,
+                title: store.L(titleEN, titleZH),
+                subtitle: store.L(subEN, subZH),
+                labels: labels
+            ))
+        case .inspectCard: return AnyView(inspectCardModal)
+        case .inspectLamp: return AnyView(inspectLampModal)
+        case .inspectTicket: return AnyView(inspectTicketModal)
+        case .inspectKeyBlade: return AnyView(inspectKeyBladeModal)
+        case let .inspectItem(itemID): return AnyView(inspectItemModal(itemID: itemID))
+        case .herbDrawers: return AnyView(herbDrawersModal)
+        case .parchmentReveal: return AnyView(parchmentRevealModal)
+        case .breakerPanel: return AnyView(breakerPanelModal)
+        case .starScope: return AnyView(starScopeModal)
+        case .gearRatio: return AnyView(gearRatioModal)
+        case .mirrorClock: return AnyView(mirrorClockModal)
+        case .easelGuide: return AnyView(easelGuideModal)
+        case .pipeRouter: return AnyView(pipeRouterModal)
+        case .polybiusMatrix: return AnyView(polybiusMatrixModal)
+        case .bullionMagnify: return AnyView(bullionMagnifyModal)
+        case .bankerScale: return AnyView(bankerScaleModal)
+        case .r11Goban: return AnyView(r11GobanModal)
+        case .r12Corset: return AnyView(r12CorsetModal)
+        case .r12VanityMirrors: return AnyView(r12VanityMirrorsModal)
+        case .r12AriaScore: return AnyView(r12AriaScoreModal)
+        case .inspectFilmReel: return AnyView(inspectFilmReelModal)
+        case .r13PortholeSlates: return AnyView(r13PortholeSlatesModal)
+        case .r14DualBus: return AnyView(r14DualBusModal)
+        case .r14MorseWindow: return AnyView(r14MorseWindowModal)
+        case .r15LeadType: return AnyView(r15LeadTypeModal)
+        case .r15LetterLock: return AnyView(r15LetterLockModal)
+        case .inspectBrayer: return AnyView(inspectBrayerModal)
+        case .r15ProofGauge: return AnyView(r15ProofGaugeModal)
+        case .r16Hourglass: return AnyView(r16HourglassModal)
+        case .r16Hieroglyphs: return AnyView(r16HieroglyphsModal)
+        case .r16AzimuthLock: return AnyView(r16AzimuthLockModal)
+        case .r17Manifold: return AnyView(r17ManifoldModal)
+        case .r17SonarGrid: return AnyView(r17SonarGridModal)
+        case .inspectHatchWheel: return AnyView(inspectHatchWheelModal)
+        case .r18Sundial: return AnyView(r18SundialModal)
+        case .r18BellRopes: return AnyView(r18BellRopesModal)
+        case .r19Switchboard: return AnyView(r19SwitchboardModal)
+        case .r19Enlarger: return AnyView(r19EnlargerModal)
+        case .r19ChemicalTrays: return AnyView(r19ChemicalTraysModal)
+        case .r20LogicBoard: return AnyView(r20LogicBoardModal)
+        case .r20GasPanel: return AnyView(r20GasPanelModal)
+        case .r21Clamps: return AnyView(r21ClampsModal)
+        case .r21CaliperRack: return AnyView(r21CaliperRackModal)
+        case .r21Strings: return AnyView(r21StringsModal)
+        case .r22LitmusLab: return AnyView(r22LitmusLabModal)
+        case .r22Pharmacopoeia: return AnyView(r22PharmacopoeiaModal)
+        case .r23Metronome: return AnyView(r23MetronomeModal)
+        case .r23Keyboard: return AnyView(r23KeyboardModal)
+        case .r24StatueUV: return AnyView(r24StatueUVModal)
+        case .r24GoldenDividers: return AnyView(r24GoldenDividersModal)
+        case .r24TorqueLever: return AnyView(r24TorqueLeverModal)
+        case .inspectEggKey: return AnyView(inspectEggKeyModal)
+        case .r25AlloySlips: return AnyView(r25AlloySlipsModal)
+        case .r25KaratWheel: return AnyView(r25KaratWheelModal)
+        case .r26AnnealingKiln: return AnyView(r26AnnealingKilnModal)
+        case .r26MuranoPrisms: return AnyView(r26MuranoPrismsModal)
+        case .r27IlluminatedFolio: return AnyView(r27IlluminatedFolioModal)
+        case .r27CaesarDisk: return AnyView(r27CaesarDiskModal)
+        case .r27ReliquaryLock: return AnyView(r27ReliquaryLockModal)
+        case .r28BlaeuChart: return AnyView(r28BlaeuChartModal)
+        case .r28Sextant: return AnyView(r28SextantModal)
+        case .hint: return AnyView(hintModal)
+        case .roomMenu: return AnyView(roomMenuModal)
+        case .victory: return AnyView(victoryModal)
         }
     }
 
