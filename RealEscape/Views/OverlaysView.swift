@@ -64,6 +64,96 @@ struct StageOverlaysView: View {
                         bullionMagnifyModal
                     case .bankerScale:
                         bankerScaleModal
+                    case .r11Goban:
+                        r11GobanModal
+                    case .r12Corset:
+                        r12CorsetModal
+                    case .r12VanityMirrors:
+                        r12VanityMirrorsModal
+                    case .r12AriaScore:
+                        r12AriaScoreModal
+                    case .inspectFilmReel:
+                        inspectFilmReelModal
+                    case .r13PortholeSlates:
+                        r13PortholeSlatesModal
+                    case .r14DualBus:
+                        r14DualBusModal
+                    case .r14MorseWindow:
+                        r14MorseWindowModal
+                    case .r15LeadType:
+                        r15LeadTypeModal
+                    case .r15LetterLock:
+                        r15LetterLockModal
+                    case .inspectBrayer:
+                        inspectBrayerModal
+                    case .r15ProofGauge:
+                        r15ProofGaugeModal
+                    case .r16Hourglass:
+                        r16HourglassModal
+                    case .r16Hieroglyphs:
+                        r16HieroglyphsModal
+                    case .r16AzimuthLock:
+                        r16AzimuthLockModal
+                    case .r17Manifold:
+                        r17ManifoldModal
+                    case .r17SonarGrid:
+                        r17SonarGridModal
+                    case .inspectHatchWheel:
+                        inspectHatchWheelModal
+                    case .r18Sundial:
+                        r18SundialModal
+                    case .r18BellRopes:
+                        r18BellRopesModal
+                    case .r19Switchboard:
+                        r19SwitchboardModal
+                    case .r19Enlarger:
+                        r19EnlargerModal
+                    case .r19ChemicalTrays:
+                        r19ChemicalTraysModal
+                    case .r20LogicBoard:
+                        r20LogicBoardModal
+                    case .r20GasPanel:
+                        r20GasPanelModal
+                    case .r21Clamps:
+                        r21ClampsModal
+                    case .r21CaliperRack:
+                        r21CaliperRackModal
+                    case .r21Strings:
+                        r21StringsModal
+                    case .r22LitmusLab:
+                        r22LitmusLabModal
+                    case .r22Pharmacopoeia:
+                        r22PharmacopoeiaModal
+                    case .r23Metronome:
+                        r23MetronomeModal
+                    case .r23Keyboard:
+                        r23KeyboardModal
+                    case .r24StatueUV:
+                        r24StatueUVModal
+                    case .r24GoldenDividers:
+                        r24GoldenDividersModal
+                    case .r24TorqueLever:
+                        r24TorqueLeverModal
+                    case .inspectEggKey:
+                        inspectEggKeyModal
+                    case .r25AlloySlips:
+                        r25AlloySlipsModal
+                    case .r25KaratWheel:
+                        r25KaratWheelModal
+                    case .r26AnnealingKiln:
+                        r26AnnealingKilnModal
+                    case .r26MuranoPrisms:
+                        r26MuranoPrismsModal
+                    case .r27IlluminatedFolio:
+                        r27IlluminatedFolioModal
+                    case .r27CaesarDisk:
+                        r27CaesarDiskModal
+                    case .r27ReliquaryLock:
+                        r27ReliquaryLockModal
+                    case .r28BlaeuChart:
+                        r28BlaeuChartModal
+                    case .r28Sextant:
+                        r28SextantModal
                     case .hint:
                         hintModal
                     case .roomMenu:
@@ -79,7 +169,7 @@ struct StageOverlaysView: View {
     }
 
     // MARK: - Modal Card Shell
-    private func modalCard<Content: View>(title: String, maxWidth: CGFloat = 450, showClose: Bool = true, @ViewBuilder content: () -> Content) -> some View {
+    func modalCard<Content: View>(title: String, maxWidth: CGFloat = 450, showClose: Bool = true, @ViewBuilder content: () -> Content) -> some View {
         VStack(spacing: 0) {
             HStack {
                 Text(title)
@@ -1079,7 +1169,7 @@ struct StageOverlaysView: View {
         }
     }
 
-    private func primaryButton(_ title: String, action: @escaping () -> Void) -> some View {
+    func primaryButton(_ title: String, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             Text(title)
                 .font(.system(size: 13.5, weight: .bold))
@@ -1090,7 +1180,7 @@ struct StageOverlaysView: View {
         }
     }
 
-    private func secondaryButton(_ title: String, action: @escaping () -> Void) -> some View {
+    func secondaryButton(_ title: String, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             Text(title)
                 .font(.system(size: 13, weight: .semibold))

@@ -11,5 +11,7 @@ DerivedData/
 xcuserdata/
 *.xcuserstate
 
-wip_props/
-wip_rooms_5_10/
+wip_*/
+scripts/__pycache__/
+RealEscape/Wave4_Staging/
+RealEscape/Wave5_Staging/

@@ -52,18 +52,24 @@ def _remove_white_bg_floodfill(
     px = rgba.load()
 
     # Material-specific tuning so studio shadows disappear 100% without ever nibbling silver corners or glass
-    is_rect_card = any(k in prop_name for k in ("director_card", "train_ticket"))
-    is_silver_prop = any(k in prop_name for k in ("tweezers", "key_blade", "ticket_punch", "padlock_key", "fuse"))
+    is_rect_card = any(k in prop_name for k in ("director_card", "train_ticket", "blank_paper", "exposed_paper", "litmus_vial"))
+    is_bright_reel = any(k in prop_name for k in ("torn_reel", "repaired_reel"))
+    is_silver_prop = any(k in prop_name for k in ("tweezers", "key_blade", "ticket_punch", "padlock_key", "fuse", "shear_pin", "ink_tin", "dry_brayer", "egg_stem", "egg_gear_key", "blowpipe", "counter_bar"))
     is_glass_lens = any(k in prop_name for k in ("monocle", "magnifier"))
-    is_amber_bottle = "turpentine" in prop_name
-    is_spoked_metal = any(k in prop_name for k in ("copper_valve", "brass_gear"))
+    is_amber_bottle = any(k in prop_name for k in ("turpentine", "splice_kit"))
+    is_dark_shadow_prop = any(k in prop_name for k in ("heat_gun", "inked_brayer", "hatch_wheel", "assembled_wheel", "counterweight", "tuning_hook"))
+    is_spoked_metal = any(k in prop_name for k in ("copper_valve", "brass_gear", "hatch_wheel", "assembled_wheel", "stage_key", "counterweight", "egg_pinion", "faberge_key", "blue_key", "gold_key", "harbor_key", "sextant_arm"))
 
     if is_rect_card:
         eff_luma, eff_sat = 238, 12
+    elif is_bright_reel:
+        eff_luma, eff_sat = 232, 12
     elif is_silver_prop:
-        eff_luma, eff_sat = 222, 14
+        eff_luma, eff_sat = 192, 14
     elif is_amber_bottle:
         eff_luma, eff_sat = 148, 56  # Amber glass casts a faint warm pinkish shadow on white backdrop
+    elif is_dark_shadow_prop:
+        eff_luma, eff_sat = 165, 22
     else:
         eff_luma, eff_sat = shadow_luma, sat_thresh
 
@@ -122,7 +128,7 @@ def _remove_white_bg_floodfill(
                     t = min(1.0, max(0.0, (mn - 170) / 70.0))
                     glass_a = int(195 - t * 90)
                     px[x, y] = (int(r * 0.90), int(g * 0.96), min(255, int(b * 1.02)), glass_a)
-    elif not is_rect_card and not is_silver_prop and not is_amber_bottle:
+    elif not is_rect_card and not is_silver_prop and not is_amber_bottle and not is_bright_reel:
         hole_luma = 158 if is_spoked_metal else 184
         hole_sat = 38 if is_spoked_metal else 18
         seed_luma = 205 if is_spoked_metal else 230
@@ -155,8 +161,8 @@ def _remove_white_bg_floodfill(
                         for hx, hy in hole_cells:
                             bg_mask[hy * w + hx] = 1
 
-    # Also knock out pure-white bow holes on silver keys/ticket punch (>236)
-    if is_silver_prop and "fuse" not in prop_name:
+    # Also knock out pure-white bow/loop holes on silver keys, ticket punch, and bright aluminum film reels (>234)
+    if (is_silver_prop or is_bright_reel) and "fuse" not in prop_name:
         hole_visited = bytearray(w * h)
         for y in range(1, h - 1):
             for x in range(1, w - 1):
@@ -309,7 +315,8 @@ def make_lighting_variant(src_path: Path, dst_path: Path, mode: str) -> None:
     """
     Programmatically grades a lit 1280x720 photo into a 100%-geometry-consistent
     mood/lighting variant (0 extra AI calls!).
-    Modes: dark_outage, moonlit, golden_sunlit, red_safelight, emerald_vault, dusty_dim
+    Modes: dark_outage, moonlit, golden_sunlit, red_safelight, emerald_vault,
+           orbital_alarm, uv_blacklight, kiln_cool, warm_highlight
     """
     img = Image.open(src_path).convert("RGB")
     if img.size != (1280, 720):
@@ -352,7 +359,6 @@ def make_lighting_variant(src_path: Path, dst_path: Path, mode: str) -> None:
             ny = y / H
             for x in range(W):
                 nx = x / W
-                # Two soft diagonal shafts
                 beam1 = max(0.0, 1.0 - abs((nx - 0.25) - ny * 0.45) * 4.5)
                 beam2 = max(0.0, 1.0 - abs((nx - 0.56) - ny * 0.42) * 5.0)
                 strength = min(1.0, (beam1 * 0.85 + beam2 * 0.65) * (1.0 - ny * 0.35))
@@ -368,6 +374,45 @@ def make_lighting_variant(src_path: Path, dst_path: Path, mode: str) -> None:
         b = gray.point(lambda v: int(v * 0.14))
         img = Image.merge("RGB", (r, g, b))
         img = ImageEnhance.Brightness(img).enhance(0.75)
+    elif mode == "orbital_alarm":
+        # Orbital space station red-amber cabin alarm lighting from neutral safe shot
+        img = ImageEnhance.Brightness(img).enhance(0.72)
+        img = ImageEnhance.Contrast(img).enhance(1.18)
+        r, g, b = img.split()
+        r = r.point(lambda v: min(255, int(v * 1.32 + 22)))
+        g = g.point(lambda v: int(v * 0.54))
+        b = b.point(lambda v: int(v * 0.48))
+        img = Image.merge("RGB", (r, g, b))
+    elif mode == "uv_blacklight":
+        # Blackout studio under 365nm UV ultraviolet inspection light
+        img = ImageEnhance.Color(img).enhance(0.42)
+        img = ImageEnhance.Brightness(img).enhance(0.40)
+        img = ImageEnhance.Contrast(img).enhance(1.26)
+        r, g, b = img.split()
+        r = r.point(lambda v: min(255, int(v * 0.78 + 14)))
+        g = g.point(lambda v: int(v * 0.52))
+        b = b.point(lambda v: min(255, int(v * 1.62 + 34)))
+        img = Image.merge("RGB", (r, g, b))
+    elif mode == "kiln_cool":
+        # Murano glassblowing studio cooled from molten orange glow to crisp teal-amber daylight
+        img = ImageEnhance.Color(img).enhance(0.78)
+        img = ImageEnhance.Brightness(img).enhance(0.92)
+        img = ImageEnhance.Contrast(img).enhance(1.06)
+        r, g, b = img.split()
+        r = r.point(lambda v: int(v * 0.74))
+        g = g.point(lambda v: min(255, int(v * 0.96)))
+        b = b.point(lambda v: min(255, int(v * 1.24 + 10)))
+        img = Image.merge("RGB", (r, g, b))
+    elif mode == "warm_highlight":
+        # Subtle warm illuminated focal shift when a cabinet/lamp/mechanism activates
+        img = ImageEnhance.Brightness(img).enhance(1.08)
+        img = ImageEnhance.Contrast(img).enhance(1.06)
+        img = ImageEnhance.Color(img).enhance(1.12)
+        r, g, b = img.split()
+        r = r.point(lambda v: min(255, int(v * 1.07)))
+        g = g.point(lambda v: min(255, int(v * 1.02)))
+        b = b.point(lambda v: int(v * 0.92))
+        img = Image.merge("RGB", (r, g, b))
     elif mode == "emerald_vault":
         # Subtle green active-security glow shift
         img = ImageEnhance.Brightness(img).enhance(1.05)
@@ -437,30 +482,39 @@ def install_directory(src_dir: Path, is_props: bool = False) -> int:
 
 
 def verify_all_assets() -> int:
-    """Checks that every image/prop referenced in Swift & Web exists on disk."""
-    store_swift = (REALESCAPE_ROOT / "RealEscape" / "Engine" / "RealEscapeStore.swift").read_text()
+    """Checks that every image/prop referenced across ALL Swift & Web wave files exists on disk."""
+    engine_dir = REALESCAPE_ROOT / "RealEscape" / "Engine"
+    store_files = sorted(engine_dir.glob("RealEscapeStore*.swift"))
+    store_swift = "\n".join(p.read_text() for p in store_files)
     models_swift = (REALESCAPE_ROOT / "RealEscape" / "Models" / "GameModels.swift").read_text()
-    web_html = (WEB_IMG_DIR.parent / "index.html").read_text()
+
+    web_root = WEB_IMG_DIR.parent
+    web_files = [web_root / "index.html"] + sorted(web_root.glob("wave*.js"))
+    web_src = "\n".join(p.read_text() for p in web_files if p.exists())
 
     xcassets_names = {p.stem for p in XCASSETS_DIR.glob("*.imageset")}
     web_scene_names = {p.stem for p in WEB_IMG_DIR.glob("*.jpg")}
     web_prop_names = {p.stem for p in (WEB_IMG_DIR / "props").glob("*.png")} if (WEB_IMG_DIR / "props").exists() else set()
 
-    # Extract scene refs strictly from return "..." in currentPhotoName / previewImage
-    photo_block = ""
-    m_photo = re.search(r"var currentPhotoName: String \{(.+?)// MARK: - Hybrid", store_swift, re.S)
-    if m_photo:
-        photo_block += m_photo.group(1)
+    # Extract scene refs strictly from photo return/preview expressions across ALL Swift store files + GameModels
+    photo_chunks = []
+    for p in store_files:
+        txt = p.read_text()
+        for m in re.finditer(r"var currentPhotoName[A-Za-z0-9]*: String\?? \{(.+?)(?:// MARK:|\n    var |\n    func |\Z)", txt, re.S):
+            photo_chunks.append(m.group(1))
     m_prev = re.search(r"var previewImage: String \{(.+?)\n    \}", models_swift, re.S)
     if m_prev:
-        photo_block += "\n" + m_prev.group(1)
+        photo_chunks.append(m_prev.group(1))
+    photo_block = "\n".join(photo_chunks)
 
     swift_scene_refs = set(re.findall(r'(?:return|\?|:)\s*"((?:re|r\d+)_[a-z0-9_]+)"', photo_block))
     swift_prop_refs = set(re.findall(r'"(prop_[a-z0-9_]+)"', store_swift + "\n" + models_swift))
 
-    # Extract scene & prop refs from Web HTML
-    web_scene_refs = set(re.findall(r'((?:re|r\d+)_[a-z0-9_]+)\.jpg', web_html))
-    web_prop_refs = set(re.findall(r'(prop_[a-z0-9_]+)\.png', web_html))
+    # Extract scene & prop refs from Web HTML + wave*.js
+    web_scene_refs = set(re.findall(r'((?:re|r\d+)_[a-z0-9_]+)\.jpg', web_src))
+    for m in re.finditer(r"ROOM_IMAGES\s*[:=]\s*\{(.+?)\n\s*\}", web_src, re.S):
+        web_scene_refs.update(re.findall(r"'((?:re|r\d+)_[a-z0-9_]+)'", m.group(1)))
+    web_prop_refs = set(re.findall(r'(prop_[a-z0-9_]+)(?:\.png|[\'"])', web_src))
 
     missing_xc_scenes = sorted(swift_scene_refs - xcassets_names)
     missing_xc_props = sorted(swift_prop_refs - xcassets_names)
@@ -480,7 +534,7 @@ def verify_all_assets() -> int:
         ("MISSING WEB PROPS", missing_web_props),
     ]:
         if lst:
-            print(f"  !! {label}: {lst}")
+            print(f"  !! {label} ({len(lst)}): {lst[:20]}{' ...' if len(lst) > 20 else ''}")
             errors += len(lst)
 
     if errors == 0:
@@ -504,7 +558,7 @@ def main() -> int:
     p_light = sub.add_parser("make-lighting", help="Generate consistent lighting variant from base photo")
     p_light.add_argument("src", type=Path)
     p_light.add_argument("dst", type=Path)
-    p_light.add_argument("--mode", required=True, choices=["dark_outage", "moonlit", "golden_sunlit", "red_safelight", "emerald_vault"])
+    p_light.add_argument("--mode", required=True, choices=["dark_outage", "moonlit", "golden_sunlit", "red_safelight", "emerald_vault", "orbital_alarm", "uv_blacklight", "kiln_cool", "warm_highlight"])
 
     p_inst = sub.add_parser("install-dir", help="Install scenes or props to Assets.xcassets and Web")
     p_inst.add_argument("src_dir", type=Path)

@@ -16,6 +16,24 @@ enum RoomID: Int, CaseIterable, Identifiable {
     case room8 = 8
     case room9 = 9
     case room10 = 10
+    case room11 = 11
+    case room12 = 12
+    case room13 = 13
+    case room14 = 14
+    case room15 = 15
+    case room16 = 16
+    case room17 = 17
+    case room18 = 18
+    case room19 = 19
+    case room20 = 20
+    case room21 = 21
+    case room22 = 22
+    case room23 = 23
+    case room24 = 24
+    case room25 = 25
+    case room26 = 26
+    case room27 = 27
+    case room28 = 28
 
     var id: Int { rawValue }
 
@@ -28,12 +46,8 @@ enum RoomID: Int, CaseIterable, Identifiable {
         case .room2: return "★★☆☆☆"
         case .room3: return "★★★☆☆"
         case .room4: return "★★★☆☆"
-        case .room5: return "★★★★☆"
-        case .room6: return "★★★★☆"
-        case .room7: return "★★★★☆"
-        case .room8: return "★★★★★"
-        case .room9: return "★★★★★"
-        case .room10: return "★★★★★"
+        case .room5, .room6, .room7: return "★★★★☆"
+        default: return "★★★★★"
         }
     }
 
@@ -49,6 +63,24 @@ enum RoomID: Int, CaseIterable, Identifiable {
         case .room8: return "Lv.8 Expert"
         case .room9: return "Lv.9 Expert+"
         case .room10: return "Lv.10 Grandmaster"
+        case .room11: return "Lv.11 Hard+"
+        case .room12: return "Lv.12 Hard+"
+        case .room13: return "Lv.13 Hard+"
+        case .room14: return "Lv.14 Very Hard"
+        case .room15: return "Lv.15 Very Hard"
+        case .room16: return "Lv.16 Very Hard"
+        case .room17: return "Lv.17 Very Hard"
+        case .room18: return "Lv.18 Expert"
+        case .room19: return "Lv.19 Expert"
+        case .room20: return "Lv.20 Expert+"
+        case .room21: return "Lv.21 Expert+"
+        case .room22: return "Lv.22 Expert+"
+        case .room23: return "Lv.23 Master"
+        case .room24: return "Lv.24 Master"
+        case .room25: return "Lv.25 Master"
+        case .room26: return "Lv.26 Master+"
+        case .room27: return "Lv.27 Master+"
+        case .room28: return "Lv.28 Grandmaster"
         }
     }
 
@@ -64,6 +96,24 @@ enum RoomID: Int, CaseIterable, Identifiable {
         case .room8: return "Lv.8 专家"
         case .room9: return "Lv.9 专家+"
         case .room10: return "Lv.10 宗师"
+        case .room11: return "Lv.11 烧脑"
+        case .room12: return "Lv.12 烧脑"
+        case .room13: return "Lv.13 烧脑"
+        case .room14: return "Lv.14 高难"
+        case .room15: return "Lv.15 高难"
+        case .room16: return "Lv.16 高难"
+        case .room17: return "Lv.17 高难"
+        case .room18: return "Lv.18 专家"
+        case .room19: return "Lv.19 专家"
+        case .room20: return "Lv.20 专家+"
+        case .room21: return "Lv.21 专家+"
+        case .room22: return "Lv.22 专家+"
+        case .room23: return "Lv.23 大师"
+        case .room24: return "Lv.24 大师"
+        case .room25: return "Lv.25 大师"
+        case .room26: return "Lv.26 大师+"
+        case .room27: return "Lv.27 大师+"
+        case .room28: return "Lv.28 宗师"
         }
     }
 
@@ -79,6 +129,24 @@ enum RoomID: Int, CaseIterable, Identifiable {
         case .room8: return "The Parisian Painter's Loft"
         case .room9: return "The Victorian Conservatory"
         case .room10: return "The Grand Bank Vault"
+        case .room11: return "Kyoto Zen Tea Room"
+        case .room12: return "Venice Opera Dressing Room"
+        case .room13: return "1950s Cinema Projection Booth"
+        case .room14: return "Alpine Cable-Car Control Room"
+        case .room15: return "Victorian Letterpress Printshop"
+        case .room16: return "Sahara Cartographer's Tent"
+        case .room17: return "Deep-Sea Bathysphere Pod"
+        case .room18: return "Gothic Cathedral Bell Tower"
+        case .room19: return "Analog Photo Darkroom"
+        case .room20: return "Orbital Airlock Chamber"
+        case .room21: return "Florentine Violin Workshop"
+        case .room22: return "Royal Poison Archive"
+        case .room23: return "Vienna Grand Piano Salon"
+        case .room24: return "Baroque Marble Studio"
+        case .room25: return "Imperial Fabergé Studio"
+        case .room26: return "Murano Glassblowing Studio"
+        case .room27: return "Oxford Scriptorium"
+        case .room28: return "Dutch Cartography Hall"
         }
     }
 
@@ -94,6 +162,24 @@ enum RoomID: Int, CaseIterable, Identifiable {
         case .room8: return "巴黎画室阁楼"
         case .room9: return "维多利亚温室"
         case .room10: return "大银行金库密室"
+        case .room11: return "京都禅意茶室"
+        case .room12: return "威尼斯歌剧院化妆间"
+        case .room13: return "1950年代电影放映室"
+        case .room14: return "阿尔卑斯缆车控制室"
+        case .room15: return "维多利亚活字印刷坊"
+        case .room16: return "撒哈拉测绘师帐篷"
+        case .room17: return "深海潜水球声呐舱"
+        case .room18: return "哥特教堂钟楼"
+        case .room19: return "胶片冲洗暗房"
+        case .room20: return "轨道空间站气闸舱"
+        case .room21: return "佛罗伦萨制琴工坊"
+        case .room22: return "皇家毒物档案室"
+        case .room23: return "维也纳钢琴沙龙"
+        case .room24: return "巴洛克大理石工坊"
+        case .room25: return "帝国法贝热金匠坊"
+        case .room26: return "穆拉诺玻璃工坊"
+        case .room27: return "牛津古籍抄本室"
+        case .room28: return "荷兰航海制图厅"
         }
     }
 
@@ -109,6 +195,24 @@ enum RoomID: Int, CaseIterable, Identifiable {
         case .room8: return "Loft 814 · Montmartre Studio"
         case .room9: return "Glasshouse 903 · Kew Conservatory"
         case .room10: return "Vault 1000 · Sovereign Reserve"
+        case .room11: return "Chashitsu 11 · Kyoto Pavilion"
+        case .room12: return "Loge 12 · Teatro La Fenice"
+        case .room13: return "Booth 13 · Noir 35mm Cinema"
+        case .room14: return "Summit 14 · 3,200m Cable Station"
+        case .room15: return "Press 15 · Fleet Street Foundry"
+        case .room16: return "Camp 16 · Sahara Survey Tent"
+        case .room17: return "Pod 17 · Abyssal Sonar Sphere"
+        case .room18: return "Belfry 18 · Cathedral Spire"
+        case .room19: return "Darkroom 19 · Silver-Halide Lab"
+        case .room20: return "Airlock 20 · LEO Orbital Module"
+        case .room21: return "Bottega 21 · Oltrarno Luthier"
+        case .room22: return "Archive 22 · Habsburg Court"
+        case .room23: return "Salon 23 · Bösendorfer Hall"
+        case .room24: return "Studio 24 · Carrara Conservation"
+        case .room25: return "Atelier 25 · St. Petersburg Vault"
+        case .room26: return "Fornace 26 · Venetian Lagoon"
+        case .room27: return "Scriptorium 27 · Chained Library"
+        case .room28: return "Hall 28 · VOC Amsterdam Quay"
         }
     }
 
@@ -124,6 +228,24 @@ enum RoomID: Int, CaseIterable, Identifiable {
         case .room8: return "814 阁楼 · 蒙马特天窗画室"
         case .room9: return "903 温室 · 维多利亚玻璃花房"
         case .room10: return "1000 金库 · 银行行长核心金库"
+        case .room11: return "11 室 · 京都枯山水茶室"
+        case .room12: return "12 室 · 威尼斯歌剧后台"
+        case .room13: return "13 室 · 复古 35mm 放映间"
+        case .room14: return "14 室 · 阿尔卑斯雪峰中控室"
+        case .room15: return "15 室 · 舰队街活字印刷坊"
+        case .room16: return "16 室 · 撒哈拉探险测绘帐篷"
+        case .room17: return "17 室 · 深海潜水球声呐舱"
+        case .room18: return "18 室 · 哥特大教堂钟楼"
+        case .room19: return "19 室 · 银盐胶片暗房"
+        case .room20: return "20 室 · 近地轨道气闸舱"
+        case .room21: return "21 室 · 佛罗伦萨大师制琴坊"
+        case .room22: return "22 室 · 哈布斯堡皇家毒物档案"
+        case .room23: return "23 室 · 维也纳洛可可琴厅"
+        case .room24: return "24 室 · 罗马大理石修复工坊"
+        case .room25: return "25 室 · 圣彼得堡法贝热金坊"
+        case .room26: return "26 室 · 穆拉诺玻璃吹制窑"
+        case .room27: return "27 室 · 牛津链锁古籍室"
+        case .room28: return "28 室 · 阿姆斯特丹航海大厅"
         }
     }
 
@@ -143,6 +265,24 @@ enum RoomID: Int, CaseIterable, Identifiable {
         case .room8: return "r8_room_main"
         case .room9: return "r9_room_main"
         case .room10: return "r10_room_main"
+        case .room11: return "r11_room_main"
+        case .room12: return "r12_room_main"
+        case .room13: return "r13_room_main"
+        case .room14: return "r14_room_dark"
+        case .room15: return "r15_room_main"
+        case .room16: return "r16_room_main"
+        case .room17: return "r17_room_alarm"
+        case .room18: return "r18_room_main"
+        case .room19: return "r19_room_white"
+        case .room20: return "r20_room_alarm"
+        case .room21: return "r21_room_main"
+        case .room22: return "r22_room_main"
+        case .room23: return "r23_room_main"
+        case .room24: return "r24_room_main"
+        case .room25: return "r25_room_main"
+        case .room26: return "r26_room_hot"
+        case .room27: return "r27_room_main"
+        case .room28: return "r28_room_main"
         }
     }
 }
@@ -220,6 +360,53 @@ enum OverlayType: Equatable {
     case polybiusMatrix
     case bullionMagnify
     case bankerScale
+    // Wave 2 (Rooms 11-18) Hardcore Interactive Puzzles
+    case r11Goban
+    case r12Corset
+    case r12VanityMirrors
+    case r12AriaScore
+    case inspectFilmReel
+    case r13PortholeSlates
+    case r14DualBus
+    case r14MorseWindow
+    case r15LeadType
+    case r15LetterLock
+    case inspectBrayer
+    case r15ProofGauge
+    case r16Hourglass
+    case r16Hieroglyphs
+    case r16AzimuthLock
+    case r17Manifold
+    case r17SonarGrid
+    case inspectHatchWheel
+    case r18Sundial
+    case r18BellRopes
+    // Wave 3 (Rooms 19-28) Expert & Grandmaster Interactive Puzzles
+    case r19Switchboard
+    case r19Enlarger
+    case r19ChemicalTrays
+    case r20LogicBoard
+    case r20GasPanel
+    case r21Clamps
+    case r21CaliperRack
+    case r21Strings
+    case r22LitmusLab
+    case r22Pharmacopoeia
+    case r23Metronome
+    case r23Keyboard
+    case r24StatueUV
+    case r24GoldenDividers
+    case r24TorqueLever
+    case inspectEggKey
+    case r25AlloySlips
+    case r25KaratWheel
+    case r26AnnealingKiln
+    case r26MuranoPrisms
+    case r27IlluminatedFolio
+    case r27CaesarDisk
+    case r27ReliquaryLock
+    case r28BlaeuChart
+    case r28Sextant
     case hint
     case roomMenu
     case victory
@@ -491,6 +678,300 @@ enum ItemCatalog {
             descEN: "Assembled Titanium-and-Brass Grand Vault Master Key! Fits the heavy lower steel keyhole of the circular bank vault door.",
             descZH: "完整组装的钛钢黄铜金库总钥匙！可插入圆形大金库门底部的重型锁孔。",
             sfSymbol: "key.horizontal.fill", tint: Color(red: 0.98, green: 0.82, blue: 0.36), propAsset: "prop_vault_master_key"
+        ),
+
+        // Room 11 — Kyoto Zen Tea Room
+        "hibashiTongs": ItemDef(
+            id: "hibashiTongs", nameEN: "Hibashi Tongs", nameZH: "铁制火箸",
+            descEN: "Traditional Japanese forged-iron charcoal tongs from the tokonoma alcove. Use to rake glowing binchotan coals beneath the iron kettle.",
+            descZH: "壁龛木架上的传统日式锻铁火箸，用来拨起炭火烧沸铁壶产生水蒸气。",
+            sfSymbol: "flame.fill", tint: Color(red: 0.68, green: 0.72, blue: 0.76), propAsset: "prop_hibashi_tongs"
+        ),
+        "fusumaKey": ItemDef(
+            id: "fusumaKey", nameEN: "Fusuma Key", nameZH: "桧木暗锁匙",
+            descEN: "Traditional iron-and-hinoki sliding door mortise key unlocked from the kaya Go table.",
+            descZH: "从榧木围棋桌密码抽屉弹出的传统铁木推拉门暗锁钥匙。",
+            sfSymbol: "key.horizontal.fill", tint: Color(red: 0.84, green: 0.68, blue: 0.44), propAsset: "prop_fusuma_key"
+        ),
+
+        // Room 12 — Venice Opera Dressing Room
+        "mirrorWrench": ItemDef(
+            id: "mirrorWrench", nameEN: "Mirror Wrench", nameZH: "黄铜镜铰扳手",
+            descEN: "Ornate Venetian antique brass spanner freed from the untangled silk corset. Loosens the seized vanity mirror hinges.",
+            descZH: "解开丝带束腰后取出的威尼斯复古黄铜扳手，用于松开三折化妆镜卡死的铜铰链。",
+            sfSymbol: "wrench.fill", tint: Color(red: 0.92, green: 0.76, blue: 0.40), propAsset: "prop_mirror_wrench"
+        ),
+        "stageKey": ItemDef(
+            id: "stageKey", nameEN: "Stage Key", nameZH: "歌剧舞台金钥匙",
+            descEN: "Baroque gilded gold Venetian opera backstage key recovered from inside the carnival wall mask.",
+            descZH: "从威尼斯面具密码盒里取出的巴洛克镀金后台大门钥匙。",
+            sfSymbol: "key.horizontal.fill", tint: Color(red: 0.98, green: 0.82, blue: 0.36), propAsset: "prop_stage_key"
+        ),
+
+        // Room 13 — 1950s Cinema Projection Booth
+        "tornReel": ItemDef(
+            id: "tornReel", nameEN: "Snapped Reel", nameZH: "断裂 35mm 胶片盘",
+            descEN: "Vintage aluminum 35mm reel with 4 snapped film strips. Tap 🔍 and splice with Acetone Splice Kit!",
+            descZH: "四段断裂的 35mm 胶片盘！点 🔍 放大后，拿起「胶水剪接器」对齐声轨并按边码粘接！",
+            sfSymbol: "film.fill", tint: Color(red: 0.82, green: 0.86, blue: 0.92), propAsset: "prop_torn_reel"
+        ),
+        "spliceKit": ItemDef(
+            id: "spliceKit", nameEN: "Splice Kit", nameZH: "胶水剪接器",
+            descEN: "Amber bottle of acetone film cement and steel splicer block. Inspect Snapped Reel to cement the 4 strips!",
+            descZH: "琥珀瓶丙酮胶片胶水与钢制剪接台。放大「断裂胶片盘」后拿起本工具即可粘接修补！",
+            sfSymbol: "scissors", tint: Color(red: 0.90, green: 0.62, blue: 0.30), propAsset: "prop_splice_kit"
+        ),
+        "repairedReel": ItemDef(
+            id: "repairedReel", nameEN: "Spliced Reel", nameZH: "修复放映胶片盘",
+            descEN: "Cleanly spliced 35mm feature reel (K+0048→0096, 16 frames/ft). Mount onto the Simplex projector upper spindle!",
+            descZH: "已按序粘接修复的 35mm 正片胶片盘（每英尺 16 帧），可装上放映机主轴放映！",
+            sfSymbol: "film.circle.fill", tint: Color(red: 0.56, green: 0.92, blue: 0.72), propAsset: "prop_repaired_reel"
+        ),
+        "boothKey": ItemDef(
+            id: "boothKey", nameEN: "Booth Key", nameZH: "放映室防火门钥匙",
+            descEN: "Heavy steel fire-door deadbolt key dropped into the projector take-up tray once the reel rolled.",
+            descZH: "放映机转动后落入收片槽的重型钢制防火门钥匙。",
+            sfSymbol: "key.horizontal.fill", tint: Color(red: 0.84, green: 0.88, blue: 0.94), propAsset: "prop_silver_key"
+        ),
+
+        // Room 14 — Alpine Cable-Car Control Room
+        "heatGun": ItemDef(
+            id: "heatGun", nameEN: "220V Heat Gun", nameZH: "220V 工业热风枪",
+            descEN: "Vintage red industrial electric heat gun. Plug into a powered 220V outlet to melt thick Alpine ice off locks.",
+            descZH: "复古红色工业电热风枪。接通 220V 供电后即可吹化大门挂锁上的坚冰！",
+            sfSymbol: "wind.snow", tint: Color(red: 0.92, green: 0.34, blue: 0.30), propAsset: "prop_heat_gun"
+        ),
+        "stationKey": ItemDef(
+            id: "stationKey", nameEN: "Hatch Key", nameZH: "缆车站舱门钥匙",
+            descEN: "Heavy brass storm-padlock key unlocked from the Alpine steel utility locker via Morse code 4927.",
+            descZH: "通过摩斯密码 4927 从钢制工具柜取出的雪峰舱门挂锁钥匙。",
+            sfSymbol: "key.fill", tint: Color(red: 0.94, green: 0.78, blue: 0.40), propAsset: "prop_padlock_key"
+        ),
+
+        // Room 15 — Victorian Letterpress Printshop
+        "dryBrayer": ItemDef(
+            id: "dryBrayer", nameEN: "Dry Brayer", nameZH: "干橡胶油墨滚筒",
+            descEN: "Clean pale-rubber letterpress brayer roller unlocked from the KERN typecase. Tap 🔍 and ink with Ink Tin!",
+            descZH: "打开 KERN 活字柜取出的干橡胶滚筒。点 🔍 放大后拿起「印刷黑墨盒」蘸墨！",
+            sfSymbol: "paintbrush.fill", tint: Color(red: 0.88, green: 0.78, blue: 0.62), propAsset: "prop_dry_brayer"
+        ),
+        "inkTin": ItemDef(
+            id: "inkTin", nameEN: "Black Ink Tin", nameZH: "印刷黑墨盒",
+            descEN: "Open tin of glossy black Fleet Street letterpress ink. Inspect Dry Brayer and roll it in ink!",
+            descZH: "一罐乌黑发亮的舰队街活字印刷油墨。放大干橡胶滚筒后拿起墨盒即可蘸墨！",
+            sfSymbol: "drop.fill", tint: Color(red: 0.56, green: 0.60, blue: 0.66), propAsset: "prop_ink_tin"
+        ),
+        "inkedBrayer": ItemDef(
+            id: "inkedBrayer", nameEN: "Inked Brayer", nameZH: "蘸墨滚筒",
+            descEN: "Rubber printmaking brayer freshly coated in glossy black ink. Roll across the Albion proof press copper plate!",
+            descZH: "已均匀裹满黑油墨的印刷滚筒，可滚涂在阿尔比恩手扳印刷机铜版上印制清样！",
+            sfSymbol: "paintbrush.pointed.fill", tint: Color(red: 0.45, green: 0.85, blue: 0.68), propAsset: "prop_inked_brayer"
+        ),
+        "shopKey": ItemDef(
+            id: "shopKey", nameEN: "Shop Key", nameZH: "印刷坊铁门钥匙",
+            descEN: "Heavy Victorian forged-iron carriage door key released by the Albion press counterweight catch.",
+            descZH: "拉动印刷机手柄后从配重卡扣弹出的维多利亚锻铁大门钥匙。",
+            sfSymbol: "key.horizontal.fill", tint: Color(red: 0.78, green: 0.80, blue: 0.84), propAsset: "prop_loft_key"
+        ),
+
+        // Room 16 — Sahara Cartographer's Tent
+        "compassNeedle": ItemDef(
+            id: "compassNeedle", nameEN: "Compass Needle", nameZH: "磁化罗盘指针",
+            descEN: "Precision blued-steel and brass diamond compass needle from the expedition trunk. Seat onto the azimuth pedestal pivot.",
+            descZH: "从探险皮箱里取出的蓝钢黄铜磁化指针，可装上方位罗盘中心宝石轴。",
+            sfSymbol: "safari.fill", tint: Color(red: 0.42, green: 0.68, blue: 0.96), propAsset: "prop_compass_needle"
+        ),
+        "campKey": ItemDef(
+            id: "campKey", nameEN: "Oasis Key", nameZH: "绿洲营门钥匙",
+            descEN: "Antique brass oasis pavilion exit key popped from the compass pedestal drawer after magnetic alignment.",
+            descZH: "校对三组磁方位角后从罗盘底座抽屉弹出的绿洲营门黄铜钥匙。",
+            sfSymbol: "key.fill", tint: Color(red: 0.95, green: 0.79, blue: 0.42), propAsset: "prop_chest_key"
+        ),
+
+        // Room 17 — Deep-Sea Bathysphere Pod
+        "shearPin": ItemDef(
+            id: "shearPin", nameEN: "Shear Pin", nameZH: "高强钢剪切销",
+            descEN: "Machined stainless-steel shear pin bolt from the hydrographer desk. Locks a cast-iron hatch wheel onto its hub!",
+            descZH: "测绘台上的不锈钢剪切销，找到铸铁手轮后放大手轮并插入锁死！",
+            sfSymbol: "bolt.horizontal.fill", tint: Color(red: 0.82, green: 0.86, blue: 0.90), propAsset: "prop_shear_pin"
+        ),
+        "hatchWheel": ItemDef(
+            id: "hatchWheel", nameEN: "Hatch Wheel", nameZH: "铸铁舱门手轮",
+            descEN: "Heavy cast-iron 4-spoke submarine wheel (missing its center shear pin). Tap 🔍 and insert Shear Pin!",
+            descZH: "重型四辐铸铁水密门手轮（缺少中心锁销）。点 🔍 放大后拿起「剪切销」组装！",
+            sfSymbol: "circle.dotted.circle", tint: Color(red: 0.68, green: 0.72, blue: 0.76), propAsset: "prop_hatch_wheel"
+        ),
+        "assembledWheel": ItemDef(
+            id: "assembledWheel", nameEN: "Pinned Wheel", nameZH: "装销水密手轮",
+            descEN: "Complete Pinned Hydraulic Hatch Wheel ready to mount onto the bathysphere's splined bulkhead spindle!",
+            descZH: "已锁紧剪切销的完整铸铁水密手轮，可装上潜水球圆形舱门花键轴旋开逃生！",
+            sfSymbol: "gearshape.circle.fill", tint: Color(red: 0.40, green: 0.92, blue: 0.70), propAsset: "prop_assembled_wheel"
+        ),
+
+        // Room 18 — Gothic Cathedral Bell Tower
+        "louvreCrank": ItemDef(
+            id: "louvreCrank", nameEN: "Louvre Crank", nameZH: "锻铁百叶摇柄",
+            descEN: "Heavy wrought-iron square-drive crank from the bell-tower winch ledge. Opens the stained-glass storm louvre.",
+            descZH: "钟楼绞盘台上的重型锻铁摇柄，用来摇开玫瑰花窗防风铁百叶。",
+            sfSymbol: "dial.high.fill", tint: Color(red: 0.76, green: 0.78, blue: 0.82), propAsset: "prop_vent_crank"
+        ),
+        "counterweight": ItemDef(
+            id: "counterweight", nameEN: "Lead Weight", nameZH: "八角铅配重块",
+            descEN: "Heavy antique cast-lead octagonal bell-tower counterweight dropped after ringing 4-1-5-3-2. Hook to the trapdoor pulley!",
+            descZH: "按序敲响五口古钟后落下的八角铅配重块，挂到地窖活板门滑轮钩上即可拉起逃生！",
+            sfSymbol: "scalemass.fill", tint: Color(red: 0.66, green: 0.70, blue: 0.76), propAsset: "prop_counterweight"
+        ),
+
+        // Room 19 — Silver-Halide Darkroom
+        "blankPaper": ItemDef(
+            id: "blankPaper", nameEN: "Photo Paper", nameZH: "未曝光相纸",
+            descEN: "Unexposed 8×10 silver-halide photographic paper from the light-tight box. Expose under the Durst enlarger at exact lens height & time!",
+            descZH: "暗箱里取出的未曝光 8×10 银盐相纸，需在放大机下以精确像距与时间曝光！",
+            sfSymbol: "doc.fill", tint: Color(red: 0.94, green: 0.92, blue: 0.86), propAsset: "prop_blank_paper"
+        ),
+        "exposedPaper": ItemDef(
+            id: "exposedPaper", nameEN: "Exposed Sheet", nameZH: "潜影相纸",
+            descEN: "Latent silver-halide sheet exposed under the enlarger. Immerse strictly in Developer → Stop Bath → Fixer!",
+            descZH: "已曝光的潜影相纸，必须严格按「显影液 → 停显液 → 定影液」顺序浸洗才能显影！",
+            sfSymbol: "photo.fill", tint: Color(red: 0.88, green: 0.56, blue: 0.42), propAsset: "prop_exposed_paper"
+        ),
+
+        // Room 20 — Orbital Space Station Airlock
+        "blueKey": ItemDef(
+            id: "blueKey", nameEN: "Blue Flight Key", nameZH: "蓝色指令钥匙",
+            descEN: "Anodized cobalt-blue orbital launch-authorization key released by the IEEE Boolean logic circuit.",
+            descZH: "通过 IEEE 布尔逻辑电路解锁弹出的钴蓝色轨道指令钥匙，用于气闸双钥匙左侧锁孔。",
+            sfSymbol: "key.fill", tint: Color(red: 0.34, green: 0.64, blue: 0.98), propAsset: "prop_blue_key"
+        ),
+        "goldKey": ItemDef(
+            id: "goldKey", nameEN: "Gold Flight Key", nameZH: "金色气压钥匙",
+            descEN: "Machined gold-anodized orbital equalization key released once the 3-gas Dalton manifold hit 21/75/4.",
+            descZH: "道尔顿三轴混气校准至 21/75/4 后弹出的阳极金气压钥匙，用于气闸双钥匙右侧锁孔。",
+            sfSymbol: "key.fill", tint: Color(red: 0.96, green: 0.80, blue: 0.34), propAsset: "prop_gold_key"
+        ),
+
+        // Room 21 — Florentine Master Luthier's Workshop
+        "brassCaliper": ItemDef(
+            id: "brassCaliper", nameEN: "Brass Caliper", nameZH: "黄铜游标卡尺",
+            descEN: "Antique Florentine brass vernier caliper freed from the hide-glue clamps. Measures F-hole height-to-width ratios.",
+            descZH: "按序松开木胶夹后取出的佛罗伦萨黄铜游标卡尺，用于精确测量四把提琴的 F 孔高宽比。",
+            sfSymbol: "ruler.fill", tint: Color(red: 0.92, green: 0.76, blue: 0.40), propAsset: "prop_brass_caliper"
+        ),
+        "luthierKey": ItemDef(
+            id: "luthierKey", nameEN: "Atelier Key", nameZH: "琴坊大门钥匙",
+            descEN: "Hand-forged Florentine brass mortise key recovered from the Stradivarius case lockbox.",
+            descZH: "从制琴大师密码盒里取出的佛罗伦萨黄铜大门钥匙。",
+            sfSymbol: "key.horizontal.fill", tint: Color(red: 0.95, green: 0.78, blue: 0.42), propAsset: "prop_atelier_key"
+        ),
+
+        // Room 22 — Imperial Toxicology Archive
+        "litmusKit": ItemDef(
+            id: "litmusKit", nameEN: "Litmus Vial", nameZH: "石蕊试剂管",
+            descEN: "Glass dropper vial of universal pH litmus reagent from the Habsburg ledger drawer. Reveals hidden pH hues of the 4 poisons.",
+            descZH: "帝国药典抽屉里找到的通用石蕊酸碱指示剂，滴入四瓶毒液可显色区分 pH 强弱顺序。",
+            sfSymbol: "testtube.2", tint: Color(red: 0.64, green: 0.44, blue: 0.92), propAsset: "prop_litmus_vial"
+        ),
+        "archiveKey": ItemDef(
+            id: "archiveKey", nameEN: "Archive Key", nameZH: "档案室铁钥匙",
+            descEN: "Heavy wrought-iron Habsburg imperial archive exit key unlocked from the apothecary chest.",
+            descZH: "破解皇室药衡换算密码后从铁木药柜弹出的档案室重型铁钥匙。",
+            sfSymbol: "key.horizontal.fill", tint: Color(red: 0.80, green: 0.76, blue: 0.70), propAsset: "prop_cellar_key"
+        ),
+
+        // Room 23 — Vienna Concert Pianist's Salon
+        "tuningHook": ItemDef(
+            id: "tuningHook", nameEN: "Tuning Hook", nameZH: "调音扳钩",
+            descEN: "Ebony-and-steel Bösendorfer piano tuning hammer & damper hook from the metronome cabinet. Unlatches the locked fallboard.",
+            descZH: "节拍器底座弹出的乌木钢制钢琴调音扳钩，用来挑开锁住的博兰斯勒三角钢琴琴盖。",
+            sfSymbol: "music.note", tint: Color(red: 0.84, green: 0.78, blue: 0.66), propAsset: "prop_tuning_hook"
+        ),
+        "salonKey": ItemDef(
+            id: "salonKey", nameEN: "Salon Key", nameZH: "琴厅镀金钥匙",
+            descEN: "Rococo gilded bronze salon exit key released from the grand piano's hidden resonance drawer.",
+            descZH: "在三角钢琴弹奏正确五音旋律后从共鸣箱暗格弹出的洛可可镀金大门钥匙。",
+            sfSymbol: "key.horizontal.fill", tint: Color(red: 0.98, green: 0.82, blue: 0.38), propAsset: "prop_stage_key"
+        ),
+
+        // Room 24 — Roman Sculptor's Marble Studio
+        "counterBar": ItemDef(
+            id: "counterBar", nameEN: "Iron Weight", nameZH: "6kg 铸铁配重",
+            descEN: "Stamped 6 kg cast-iron sculptor's counterweight unlocked via the Golden Ratio dividers. Hang at the exact lever notch to lift 18 kg!",
+            descZH: "黄金分割密码箱里取出的 6 kg 铸铁配重块，挂在杠杆正确刻度处可撬起 18 kg 石门栓！",
+            sfSymbol: "scalemass.fill", tint: Color(red: 0.68, green: 0.72, blue: 0.78), propAsset: "prop_counter_bar"
+        ),
+        "studioKey": ItemDef(
+            id: "studioKey", nameEN: "Courtyard Key", nameZH: "雕塑庭院钥匙",
+            descEN: "Heavy Roman forged-iron courtyard gate key freed once the marble lintel bolt lifted.",
+            descZH: "杠杆撬起 18 kg 大理石门栓后露出的罗马锻铁庭院钥匙。",
+            sfSymbol: "key.horizontal.fill", tint: Color(red: 0.78, green: 0.84, blue: 0.80), propAsset: "prop_gate_key"
+        ),
+
+        // Room 25 — Fabergé Imperial Jeweler's Vault
+        "eggPinion": ItemDef(
+            id: "eggPinion", nameEN: "Gold Pinion", nameZH: "法贝热金齿轮",
+            descEN: "Micro-milled 24K gold winding pinion recovered from the Guilloché enamel bench. Attach to the Imperial Egg Key Stem!",
+            descZH: "珐琅工作台找到的 24K 金微雕驱动齿轮，放大「蛋钥匙主轴」后拿起本齿轮拼装！",
+            sfSymbol: "gearshape.fill", tint: Color(red: 0.98, green: 0.82, blue: 0.34), propAsset: "prop_egg_pinion"
+        ),
+        "eggStem": ItemDef(
+            id: "eggStem", nameEN: "Egg Key Stem", nameZH: "蛋钥匙主轴",
+            descEN: "Jeweled platinum Fabergé winding stem (missing its gold pinion gear). Tap 🔍 and attach the Gold Pinion!",
+            descZH: "缺少末端齿轮的铂金法贝热上链主轴。点 🔍 放大后拿起「法贝热金齿轮」拼装！",
+            sfSymbol: "key.viewfinder", tint: Color(red: 0.86, green: 0.90, blue: 0.96), propAsset: "prop_egg_stem"
+        ),
+        "eggGearKey": ItemDef(
+            id: "eggGearKey", nameEN: "Egg Wind Key", nameZH: "完整蛋形上链匙",
+            descEN: "Assembled Imperial Fabergé Gear Key! Wind the jeweled egg on the display pedestal to pop its secret assay lid.",
+            descZH: "完整组装的皇家法贝热齿轮上链匙！插进展示台彩蛋底座即可旋开暗盖。",
+            sfSymbol: "crown.fill", tint: Color(red: 0.98, green: 0.84, blue: 0.40), propAsset: "prop_egg_gear_key"
+        ),
+        "fabergeKey": ItemDef(
+            id: "fabergeKey", nameEN: "Vault Key", nameZH: "皇家金库钥匙",
+            descEN: "Heavy Romanov gilt-steel vault exit key unlocked via the 24K weighted-alloy karat wheel.",
+            descZH: "破解四组加权 K 金纯度轮盘后取出的圣彼得堡皇家金库大门钥匙。",
+            sfSymbol: "key.horizontal.fill", tint: Color(red: 0.98, green: 0.80, blue: 0.32), propAsset: "prop_faberge_key"
+        ),
+
+        // Room 26 — Murano Glassblower's Furnace
+        "blowpipe": ItemDef(
+            id: "blowpipe", nameEN: "Iron Blowpipe", nameZH: "穆拉诺吹玻璃铁管",
+            descEN: "Long hollow Venetian steel punty & blowpipe cooled beside the annealing kiln. Reach into the prism niche safely.",
+            descZH: "退火窑旁冷却的威尼斯长钢吹管，用来钩取高温窑架上的棱镜插销或拨动护栅。",
+            sfSymbol: "wand.and.stars", tint: Color(red: 0.78, green: 0.82, blue: 0.88), propAsset: "prop_blowpipe"
+        ),
+        "canalKey": ItemDef(
+            id: "canalKey", nameEN: "Canal Gate Key", nameZH: "运河铁门钥匙",
+            descEN: "Salt-weathered Venetian forged-iron canal dock key released by the Murano RGB prism lockbox.",
+            descZH: "破解穆拉诺 RGB 三色棱镜加色密码后弹出的威尼斯运河码头铁门钥匙。",
+            sfSymbol: "key.horizontal.fill", tint: Color(red: 0.76, green: 0.82, blue: 0.86), propAsset: "prop_loft_key"
+        ),
+
+        // Room 27 — Oxford Medieval Chained Scriptorium
+        "claspPin": ItemDef(
+            id: "claspPin", nameEN: "Brass Clasp Pin", nameZH: "黄铜书扣插销",
+            descEN: "Tapered medieval brass codex clasp pin hidden inside the oak reading lectin. Releases the chained illuminated folio.",
+            descZH: "橡木讲台暗格里藏着的锥形黄铜书扣插销，可解开铁链锁住的泥金手抄本。",
+            sfSymbol: "pin.fill", tint: Color(red: 0.90, green: 0.74, blue: 0.40), propAsset: "prop_clasp_pin"
+        ),
+        "scriptoriumKey": ItemDef(
+            id: "scriptoriumKey", nameEN: "Cloister Key", nameZH: "修道院大门钥匙",
+            descEN: "Heavy Gothic oak-and-iron cloister door key recovered from the VEIL reliquary casket.",
+            descZH: "拼出圣物匣密文 VEIL 后取出的牛津哥特修道院铁木大门钥匙。",
+            sfSymbol: "key.horizontal.fill", tint: Color(red: 0.84, green: 0.68, blue: 0.44), propAsset: "prop_fusuma_key"
+        ),
+
+        // Room 28 — Dutch East India Cartography Hall
+        "sextantArm": ItemDef(
+            id: "sextantArm", nameEN: "Sextant Arm", nameZH: "黄铜六分仪游标臂",
+            descEN: "Engraved brass Vernier index arm with index mirror from the VOC teak chest. Mount onto the brass sextant to sight the equinox sun!",
+            descZH: "东印度公司柚木箱里找到的黄铜六分仪游标臂，装上六分仪即可观测春分太阳高度角！",
+            sfSymbol: "angle", tint: Color(red: 0.94, green: 0.78, blue: 0.40), propAsset: "prop_sextant_arm"
+        ),
+        "harborKey": ItemDef(
+            id: "harborKey", nameEN: "Harbor Key", nameZH: "港口大厅总钥匙",
+            descEN: "Massive VOC brass-and-iron Amsterdam harbor gate key unlocked by dead-reckoning coordinates 6031.",
+            descZH: "推算春分天文定位与航迹坐标 6031 后从航海仪宝箱取出的阿姆斯特丹港口大门钥匙。",
+            sfSymbol: "key.horizontal.fill", tint: Color(red: 0.96, green: 0.80, blue: 0.42), propAsset: "prop_harbor_key"
         )
     ]
 }

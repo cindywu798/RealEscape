@@ -1,0 +1,146 @@
+{
+  "wave": 3,
+  "rooms": "19-28",
+  "prop_sheet_4": {
+    "filename": "re_prop_sheet_4",
+    "grid": "4x4",
+    "names": [
+      "prop_blank_paper",
+      "prop_exposed_paper",
+      "prop_blue_key",
+      "prop_gold_key",
+      "prop_brass_caliper",
+      "prop_litmus_vial",
+      "prop_tuning_hook",
+      "prop_counter_bar",
+      "prop_egg_pinion",
+      "prop_egg_stem",
+      "prop_egg_gear_key",
+      "prop_faberge_key",
+      "prop_blowpipe",
+      "prop_clasp_pin",
+      "prop_sextant_arm",
+      "prop_harbor_key"
+    ],
+    "note": "Make prop_blank_paper warm archival cream rag (#EFE6D2) tucked slightly out of a dark charcoal light-tight envelope corner so white-bg floodfill never eats it; prop_exposed_paper warm sepia-ivory with faint developing silver sheen."
+  },
+  "rooms_plan": {
+    "19": {
+      "ai_base": ["r19_room_white", "r19_bench_white", "r19_enlarger_white", "r19_trays_white", "r19_door_closed"],
+      "ai_edit": [["r19_door_open", "r19_door_closed"]],
+      "pil": [
+        ["r19_room_red", "r19_room_white", "red_safelight"],
+        ["r19_bench_red", "r19_bench_white", "red_safelight"],
+        ["r19_enlarger_red", "r19_enlarger_white", "red_safelight"],
+        ["r19_trays_red", "r19_trays_white", "red_safelight"]
+      ]
+    },
+    "20": {
+      "ai_base": ["r20_room_safe", "r20_locker_safe", "r20_gas_safe", "r20_cupola_safe", "r20_airlock_closed"],
+      "ai_edit": [["r20_airlock_open", "r20_airlock_closed"]],
+      "pil": [
+        ["r20_room_alarm", "r20_room_safe", "orbital_alarm"],
+        ["r20_locker_alarm", "r20_locker_safe", "orbital_alarm"],
+        ["r20_gas_alarm", "r20_gas_safe", "orbital_alarm"],
+        ["r20_cupola_alarm", "r20_cupola_safe", "orbital_alarm"]
+      ]
+    },
+    "21": {
+      "ai_base": ["r21_room_main", "r21_bench_clamped", "r21_rack_idle", "r21_pegbox_idle", "r21_door_closed"],
+      "ai_edit": [
+        ["r21_bench_open", "r21_bench_clamped"],
+        ["r21_pegbox_open", "r21_pegbox_idle"],
+        ["r21_door_open", "r21_door_closed"]
+      ],
+      "pil": [
+        ["r21_room_changed", "r21_room_main", "golden_sunlit"]
+      ]
+    },
+    "22": {
+      "ai_base": ["r22_room_main", "r22_table_idle", "r22_ledger_idle", "r22_leadcab_closed", "r22_door_closed"],
+      "ai_edit": [
+        ["r22_leadcab_open", "r22_leadcab_closed"],
+        ["r22_door_open", "r22_door_closed"]
+      ],
+      "pil": [
+        ["r22_table_litmus", "r22_table_idle", "warm_highlight"],
+        ["r22_room_changed", "r22_room_main", "warm_highlight"]
+      ]
+    },
+    "23": {
+      "ai_base": ["r23_room_main", "r23_mantel_idle", "r23_keyboard_idle", "r23_soundboard_idle", "r23_door_closed"],
+      "ai_edit": [
+        ["r23_soundboard_open", "r23_soundboard_idle"],
+        ["r23_door_open", "r23_door_closed"]
+      ],
+      "pil": [
+        ["r23_mantel_active", "r23_mantel_idle", "warm_highlight"],
+        ["r23_room_changed", "r23_room_main", "golden_sunlit"]
+      ]
+    },
+    "24": {
+      "ai_base": ["r24_room_main", "r24_statue_day", "r24_dividers_idle", "r24_pedestal_locked", "r24_door_closed"],
+      "ai_edit": [
+        ["r24_pedestal_open", "r24_pedestal_locked"],
+        ["r24_door_open", "r24_door_closed"]
+      ],
+      "pil": [
+        ["r24_room_uv", "r24_room_main", "uv_blacklight"],
+        ["r24_statue_uv", "r24_statue_day", "uv_blacklight"]
+      ]
+    },
+    "25": {
+      "ai_base": ["r25_room_main", "r25_bench_idle", "r25_egg_closed", "r25_safe_closed", "r25_door_closed"],
+      "ai_edit": [
+        ["r25_egg_open", "r25_egg_closed"],
+        ["r25_safe_open", "r25_safe_closed"],
+        ["r25_door_open", "r25_door_closed"]
+      ],
+      "pil": [
+        ["r25_room_changed", "r25_room_main", "warm_highlight"]
+      ]
+    },
+    "26": {
+      "ai_base": ["r26_room_hot", "r26_kiln_hot", "r26_prisms_idle", "r26_furnace_idle", "r26_door_closed"],
+      "ai_edit": [
+        ["r26_door_open", "r26_door_closed"]
+      ],
+      "pil": [
+        ["r26_room_cool", "r26_room_hot", "kiln_cool"],
+        ["r26_kiln_cool", "r26_kiln_hot", "kiln_cool"],
+        ["r26_prisms_lit", "r26_prisms_idle", "golden_sunlit"]
+      ]
+    },
+    "27": {
+      "ai_base": ["r27_room_main", "r27_codex_chained", "r27_desk_wheel", "r27_reliquary_closed", "r27_door_closed"],
+      "ai_edit": [
+        ["r27_codex_open", "r27_codex_chained"],
+        ["r27_reliquary_open", "r27_reliquary_closed"],
+        ["r27_door_open", "r27_door_closed"]
+      ],
+      "pil": [
+        ["r27_room_changed", "r27_room_main", "golden_sunlit"]
+      ]
+    },
+    "28": {
+      "ai_base": ["r28_room_main", "r28_chart_idle", "r28_window_closed", "r28_maptube_closed", "r28_door_closed"],
+      "ai_edit": [
+        ["r28_window_open", "r28_window_closed"],
+        ["r28_maptube_open", "r28_maptube_closed"],
+        ["r28_door_open", "r28_door_closed"]
+      ],
+      "pil": [
+        ["r28_room_changed", "r28_room_main", "golden_sunlit"]
+      ]
+    }
+  },
+  "totals": {
+    "wave2_remaining_ai": 10,
+    "prop_sheet_4_ai": 1,
+    "wave3_ai_base": 50,
+    "wave3_ai_edit": 21,
+    "wave3_pil_variants": 21,
+    "total_wave3_scenes": 92,
+    "grand_total_ai_calls_window": 82
+  }
+}

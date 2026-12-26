@@ -1,0 +1,114 @@
+{
+  "wave": 4,
+  "rooms": "29-38",
+  "act": "Act 4: Industrial & Maritime Marvels",
+  "prop_sheets": {
+    "re_prop_sheet_5": {
+      "grid": "4x4",
+      "names": [
+        "prop_tin_plate",
+        "prop_tongs_plate",
+        "prop_detent_key",
+        "prop_spoke_pin",
+        "prop_rudder_key",
+        "prop_brass_wingnut",
+        "prop_kelvin_ball",
+        "prop_kelvin_mounted",
+        "prop_splicing_foil",
+        "prop_torn_tape",
+        "prop_spliced_tape",
+        "prop_interlock_plug",
+        "prop_deadman_grip",
+        "prop_deadman_key",
+        "prop_bus_fuse",
+        "prop_breaker_handle"
+      ]
+    },
+    "re_prop_sheet_6": {
+      "grid": "3x3",
+      "names": [
+        "prop_fused_breaker",
+        "prop_wick_cartridge",
+        "prop_brass_chimney",
+        "prop_argand_burner",
+        "prop_copper_ingot",
+        "prop_empty_crucible",
+        "prop_loaded_crucible",
+        "prop_molten_crucible",
+        "prop_copper_key"
+      ]
+    }
+  },
+  "rooms_plan": {
+    "29": {
+      "ai_base": ["r29_room_main", "r29_bunker_idle", "r29_firebox_closed", "r29_manifold_idle", "r29_throttle_idle", "r29_door_closed"],
+      "ai_edit": [["r29_firebox_open", "r29_firebox_closed"], ["r29_door_open", "r29_door_closed"]],
+      "pil": [["r29_room_changed", "r29_room_main", "warm_highlight"]]
+    },
+    "30": {
+      "ai_base": ["r30_room_main", "r30_chart_idle", "r30_ballast_idle", "r30_barometer_closed", "r30_rudder_idle", "r30_hatch_closed"],
+      "ai_edit": [["r30_barometer_open", "r30_barometer_closed"], ["r30_hatch_open", "r30_hatch_closed"]],
+      "pil": [["r30_room_leveled", "r30_room_main", "golden_sunlit"]]
+    },
+    "31": {
+      "ai_base": ["r31_room_main", "r31_flags_idle", "r31_chart_idle", "r31_telegraph_closed", "r31_binnacle_idle", "r31_door_closed"],
+      "ai_edit": [["r31_telegraph_open", "r31_telegraph_closed"], ["r31_door_open", "r31_door_closed"]],
+      "pil": [["r31_room_cleared", "r31_room_main", "golden_sunlit"]]
+    },
+    "32": {
+      "ai_base": ["r32_room_offair", "r32_desk_idle", "r32_reel_idle", "r32_tubes_idle", "r32_console_offair", "r32_door_closed"],
+      "ai_edit": [["r32_door_open", "r32_door_closed"]],
+      "pil": [
+        ["r32_room_onair", "r32_room_offair", "orbital_alarm"],
+        ["r32_console_onair", "r32_console_offair", "orbital_alarm"]
+      ]
+    },
+    "33": {
+      "ai_base": ["r33_room_main", "r33_timetable_idle", "r33_relay_closed", "r33_mimic_idle", "r33_levers_idle", "r33_door_closed"],
+      "ai_edit": [["r33_relay_open", "r33_relay_closed"], ["r33_door_open", "r33_door_closed"]],
+      "pil": [["r33_room_cleared", "r33_room_main", "emerald_vault"]]
+    },
+    "34": {
+      "ai_base": ["r34_room_lit", "r34_flowchart_idle", "r34_penstocks_idle", "r34_synchro_lit", "r34_breaker_idle", "r34_door_closed"],
+      "ai_edit": [["r34_door_open", "r34_door_closed"]],
+      "pil": [
+        ["r34_room_dark", "r34_room_lit", "dark_outage"],
+        ["r34_synchro_dark", "r34_synchro_lit", "dark_outage"]
+      ]
+    },
+    "35": {
+      "ai_base": ["r35_room_lit", "r35_bench_idle", "r35_almanac_idle", "r35_fresnel_lit", "r35_clockwork_idle", "r35_hatch_closed"],
+      "ai_edit": [["r35_hatch_open", "r35_hatch_closed"]],
+      "pil": [
+        ["r35_room_dark", "r35_room_lit", "dark_outage"],
+        ["r35_fresnel_dark", "r35_fresnel_lit", "dark_outage"]
+      ]
+    },
+    "36": {
+      "ai_base": ["r36_room_lit", "r36_cart_idle", "r36_fuel_idle", "r36_kneeboard_idle", "r36_dash_lit", "r36_canopy_closed"],
+      "ai_edit": [["r36_canopy_open", "r36_canopy_closed"]],
+      "pil": [
+        ["r36_room_dark", "r36_room_lit", "dark_outage"],
+        ["r36_dash_dark", "r36_dash_lit", "dark_outage"]
+      ]
+    },
+    "37": {
+      "ai_base": ["r37_room_main", "r37_ingots_idle", "r37_damper_idle", "r37_crucible_idle", "r37_mold_closed", "r37_door_closed"],
+      "ai_edit": [["r37_mold_open", "r37_mold_closed"], ["r37_door_open", "r37_door_closed"]],
+      "pil": [["r37_room_blast", "r37_room_main", "warm_highlight"]]
+    },
+    "38": {
+      "ai_base": ["r38_room_main", "r38_window_idle", "r38_logbook_idle", "r38_gearbox_idle", "r38_semaphore_stop", "r38_door_closed"],
+      "ai_edit": [["r38_semaphore_clear", "r38_semaphore_stop"], ["r38_door_open", "r38_door_closed"]],
+      "pil": [["r38_room_cleared", "r38_room_main", "golden_sunlit"]]
+    }
+  },
+  "totals": {
+    "prop_sheets_ai": 2,
+    "wave4_ai_base": 60,
+    "wave4_ai_edit": 16,
+    "wave4_pil_variants": 14,
+    "total_wave4_scenes": 90,
+    "grand_total_ai_calls_window": 78
+  }
+}
