@@ -10,3 +10,6 @@ DerivedData/
 *.mobileprovision
 xcuserdata/
 *.xcuserstate
+
+wip_props/
+wip_rooms_5_10/

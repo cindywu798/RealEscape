@@ -7,6 +7,9 @@ on:
       - 'README.md'
       - 'WebPreview/**'
       - 'docs/**'
+      - 'design/**'
+      - 'wip_rooms_5_10/**'
+      - 'scripts/hybrid_assets.py'
       - '.github/workflows/asc-maintenance.yml'
   workflow_dispatch:
 

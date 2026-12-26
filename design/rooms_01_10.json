@@ -1,0 +1,1182 @@
+[
+  {
+    "id": 1,
+    "act": 1,
+    "act_name": "Foundations & Classic Mysteries",
+    "difficulty_tier": "Easy",
+    "difficulty_score": 10,
+    "title_en": "The Sunlit Suite",
+    "title_zh": "阳光套房",
+    "setting_en": "Modern Scandinavian warm oak & beige linen living room (Suite 408)",
+    "setting_zh": "现代北欧暖橡木与亚麻窗帘客厅（408套房）",
+    "lighting_mood": "Soft filtered daylight through closed curtains → bright warm afternoon sunbeams",
+    "wide_shot_initial": "re_room_main_closed.jpg (left linen curtains completely closed)",
+    "wide_shot_changed": "re_room_main.jpg (left linen curtains parted wide open)",
+    "zoom_spots": [
+      "curtain",
+      "sofa",
+      "rug",
+      "cabinet",
+      "door"
+    ],
+    "items": [
+      {
+        "id": "screwdriver",
+        "name_en": "Screwdriver",
+        "name_zh": "一字螺丝刀",
+        "found_in": "curtain",
+        "used_on": "rug"
+      },
+      {
+        "id": "drawerKey",
+        "name_en": "Drawer Key",
+        "name_zh": "黄铜抽屉钥匙",
+        "found_in": "sofa",
+        "used_on": "cabinet"
+      },
+      {
+        "id": "navyCard",
+        "name_en": "Navy Card",
+        "name_zh": "深蓝密纹卡",
+        "found_in": "rug",
+        "used_on": "inspectCard"
+      },
+      {
+        "id": "uvLight",
+        "name_en": "UV Torch",
+        "name_zh": "紫外线手电",
+        "found_in": "cabinet",
+        "used_on": "inspectCard"
+      },
+      {
+        "id": "masterKey",
+        "name_en": "Master Key",
+        "name_zh": "公寓总钥匙",
+        "found_in": "cabinet",
+        "used_on": "door"
+      }
+    ],
+    "toolbox_combines": [
+      {
+        "item_a": "navyCard",
+        "item_b": "uvLight",
+        "result": "Reveal 4827",
+        "mechanic": "Inspect Navy Card, pick UV Torch manually, tap card"
+      }
+    ],
+    "two_step_actions": [
+      {
+        "target": "rug floor hatch",
+        "step1_state": "re_rug_unscrewed.jpg (4 screws lying beside plate)",
+        "step2_result": "re_rug_hatch_open.jpg"
+      },
+      {
+        "target": "walnut drawer",
+        "step1_state": "re_cabinet_key_in.jpg (brass key inserted)",
+        "step2_result": "re_cabinet_open.jpg"
+      },
+      {
+        "target": "exit door",
+        "step1_state": "re_door_key_in.jpg (master key with leather fob inserted)",
+        "step2_result": "re_door_open.jpg"
+      }
+    ],
+    "core_puzzles": [
+      {
+        "name": "UV Invisible Safe Code",
+        "type": "UV fluorescence inspection",
+        "clues": [
+          "Housekeeping windowsill memo",
+          "Blank Navy Card"
+        ],
+        "deduction_steps": "Shine UV Torch manually on inspected Navy Card to illuminate 4827.",
+        "exact_solution": "4827"
+      }
+    ],
+    "walkthrough_order": [
+      "Pull curtains -> Screwdriver",
+      "Shift mustard pillow -> Drawer Key",
+      "Peel rug -> 2-step Screwdriver -> Navy Card",
+      "Cabinet -> 2-step Drawer Key -> UV Torch",
+      "Inspect Card + UV Torch -> 4827 -> Safe -> Master Key",
+      "Door -> 2-step Master Key -> Escape"
+    ],
+    "photo_count": 22,
+    "photo_manifest": [
+      "re_room_main_closed.jpg",
+      "re_room_main.jpg",
+      "re_curtain_closed.jpg",
+      "re_curtain_open.jpg",
+      "re_curtain_empty.jpg",
+      "re_sofa_closed.jpg",
+      "re_sofa_lifted.jpg",
+      "re_sofa_empty.jpg",
+      "re_rug_flat.jpg",
+      "re_rug_lifted.jpg",
+      "re_rug_unscrewed.jpg",
+      "re_rug_hatch_open.jpg",
+      "re_rug_hatch_empty.jpg",
+      "re_cabinet_closeup.jpg",
+      "re_cabinet_key_in.jpg",
+      "re_cabinet_open.jpg",
+      "re_cabinet_empty.jpg",
+      "re_safe_open.jpg",
+      "re_safe_empty.jpg",
+      "re_door_closed.jpg",
+      "re_door_key_in.jpg",
+      "re_door_open.jpg"
+    ],
+    "status": "LIVE_BUILD_1"
+  },
+  {
+    "id": 2,
+    "act": 1,
+    "act_name": "Foundations & Classic Mysteries",
+    "difficulty_tier": "Medium",
+    "difficulty_score": 18,
+    "title_en": "The Architect's Study",
+    "title_zh": "建筑师书房",
+    "setting_en": "Mid-century dark walnut paneled study with fireplace mantel and concealed wall safe",
+    "setting_zh": "复古胡桃木墙板书房，配壁炉座钟与画后暗保险箱",
+    "lighting_mood": "Warm amber afternoon lamp light",
+    "wide_shot_initial": "r2_room_main.jpg (framed watercolor hanging straight)",
+    "wide_shot_changed": "r2_room_painting_open.jpg (painting swung open exposing recessed safe)",
+    "zoom_spots": [
+      "desk",
+      "books",
+      "clock",
+      "box",
+      "paint",
+      "door"
+    ],
+    "items": [
+      {
+        "id": "letterOpener",
+        "name_en": "Letter Opener",
+        "name_zh": "黄铜拆信刀",
+        "found_in": "desk",
+        "used_on": "paint"
+      },
+      {
+        "id": "windingKey",
+        "name_en": "Winding Key",
+        "name_zh": "发条钥匙",
+        "found_in": "books",
+        "used_on": "clock"
+      },
+      {
+        "id": "silverKey",
+        "name_en": "Silver Key",
+        "name_zh": "银质小钥匙",
+        "found_in": "clock",
+        "used_on": "box"
+      },
+      {
+        "id": "crankHandle",
+        "name_en": "Safe Handle",
+        "name_zh": "保险箱转轮",
+        "found_in": "box",
+        "used_on": "paint"
+      },
+      {
+        "id": "studyKey",
+        "name_en": "Study Key",
+        "name_zh": "书房总钥匙",
+        "found_in": "paint",
+        "used_on": "door"
+      }
+    ],
+    "toolbox_combines": [],
+    "two_step_actions": [
+      {
+        "target": "mantel clock",
+        "step1_state": "r2_clock_key_in.jpg",
+        "step2_result": "r2_clock_open.jpg"
+      },
+      {
+        "target": "mahogany box",
+        "step1_state": "r2_box_key_in.jpg",
+        "step2_result": "r2_box_open.jpg"
+      },
+      {
+        "target": "wall painting clasp",
+        "step1_state": "r2_paint_prying.jpg",
+        "step2_result": "r2_paint_open.jpg"
+      },
+      {
+        "target": "wall vault & door",
+        "step1_state": "r2_safe_handle_in.jpg / r2_door_key_in.jpg",
+        "step2_result": "r2_safe_open.jpg / r2_door_open.jpg"
+      }
+    ],
+    "core_puzzles": [
+      {
+        "name": "3-Clue Symbol Algebra",
+        "type": "Simultaneous equations across 3 spots",
+        "clues": [
+          "Bookcase: ▲=6, ▲+●=11",
+          "Clock: ●+■=9",
+          "Box: ◆=■×2"
+        ],
+        "deduction_steps": "▲=6 -> ●=5 -> ■=4 -> ◆=8 -> 6548.",
+        "exact_solution": "6548"
+      }
+    ],
+    "walkthrough_order": [
+      "Desk -> Letter Opener",
+      "Books -> Winding Key + Eq1",
+      "Clock 2-step -> Silver Key + Eq2",
+      "Box 2-step -> Safe Handle + Eq3",
+      "Paint 2-step -> Attach Handle -> Dial 6548 -> Study Key",
+      "Door 2-step -> Escape"
+    ],
+    "photo_count": 25,
+    "photo_manifest": [
+      "r2_room_main.jpg",
+      "r2_room_painting_open.jpg",
+      "r2_desk_closed.jpg",
+      "r2_desk_open.jpg",
+      "r2_desk_empty.jpg",
+      "r2_books_closed.jpg",
+      "r2_books_open.jpg",
+      "r2_books_empty.jpg",
+      "r2_clock_closed.jpg",
+      "r2_clock_key_in.jpg",
+      "r2_clock_open.jpg",
+      "r2_clock_empty.jpg",
+      "r2_box_closed.jpg",
+      "r2_box_key_in.jpg",
+      "r2_box_open.jpg",
+      "r2_box_empty.jpg",
+      "r2_paint_closed.jpg",
+      "r2_paint_prying.jpg",
+      "r2_paint_open.jpg",
+      "r2_safe_handle_in.jpg",
+      "r2_safe_open.jpg",
+      "r2_safe_empty.jpg",
+      "r2_door_closed.jpg",
+      "r2_door_key_in.jpg",
+      "r2_door_open.jpg"
+    ],
+    "status": "LIVE_BUILD_1"
+  },
+  {
+    "id": 3,
+    "act": 1,
+    "act_name": "Foundations & Classic Mysteries",
+    "difficulty_tier": "Hard",
+    "difficulty_score": 25,
+    "title_en": "The Apothecary Atelier",
+    "title_zh": "复古药草工坊",
+    "setting_en": "Emerald-tiled European herbarium with specimen glass cabinet and alchemist bench",
+    "setting_zh": "祖母绿釉面瓷砖复古药草工坊与标本玻璃柜",
+    "lighting_mood": "Moody natural daylight against glossy emerald tiles",
+    "wide_shot_initial": "r3_room_main.jpg (glass cabinet chained with brass padlock)",
+    "wide_shot_changed": "r3_room_cabinet_open.jpg (padlock cut and glass door open)",
+    "zoom_spots": [
+      "shelf",
+      "drawers",
+      "cab",
+      "bench",
+      "door"
+    ],
+    "items": [
+      {
+        "id": "flintLighter",
+        "name_en": "Flint Lighter",
+        "name_zh": "黄铜打火机",
+        "found_in": "shelf",
+        "used_on": "inspectLamp"
+      },
+      {
+        "id": "boltCutters",
+        "name_en": "Bolt Cutters",
+        "name_zh": "铁制断线钳",
+        "found_in": "drawers",
+        "used_on": "cab"
+      },
+      {
+        "id": "spiritLamp",
+        "name_en": "Spirit Lamp",
+        "name_zh": "未点燃酒精灯",
+        "found_in": "cab",
+        "used_on": "inspectLamp"
+      },
+      {
+        "id": "litLamp",
+        "name_en": "Lit Lamp",
+        "name_zh": "燃亮酒精灯",
+        "found_in": "combine",
+        "used_on": "bench"
+      },
+      {
+        "id": "skeletonKey",
+        "name_en": "Skeleton Key",
+        "name_zh": "复古镂空钥匙",
+        "found_in": "bench",
+        "used_on": "door"
+      }
+    ],
+    "toolbox_combines": [
+      {
+        "item_a": "spiritLamp",
+        "item_b": "flintLighter",
+        "result": "litLamp",
+        "mechanic": "Inspect Spirit Lamp, pick Flint Lighter, tap wick to ignite"
+      }
+    ],
+    "two_step_actions": [
+      {
+        "target": "specimen cabinet padlock",
+        "step1_state": "r3_cab_cutting.jpg",
+        "step2_result": "r3_cab_open.jpg"
+      },
+      {
+        "target": "parchment easel",
+        "step1_state": "r3_bench_heating.jpg",
+        "step2_result": "parchmentReveal (385)"
+      },
+      {
+        "target": "arched emerald door",
+        "step1_state": "r3_door_key_in.jpg",
+        "step2_result": "r3_door_open.jpg"
+      }
+    ],
+    "core_puzzles": [
+      {
+        "name": "4-Drawer Botanical Sequence",
+        "type": "Ordered drawer catch",
+        "clues": [
+          "Windowsill botanical recipe"
+        ],
+        "deduction_steps": "Clove -> Sage -> Mint -> Lavender.",
+        "exact_solution": "clove,sage,mint,lavender"
+      },
+      {
+        "name": "Thermal Lemon-Ink Reveal",
+        "type": "Item ignition + thermal reveal",
+        "clues": [
+          "Blank parchment + Spirit Lamp + Lighter"
+        ],
+        "deduction_steps": "Ignite lamp, heat parchment to scorch 385.",
+        "exact_solution": "385"
+      }
+    ],
+    "walkthrough_order": [
+      "Shutters -> Flint Lighter + Recipe",
+      "Drawers order -> Bolt Cutters",
+      "Cabinet 2-step cutters -> Spirit Lamp",
+      "Ignite Lamp -> Workbench heat -> 385 -> Canister -> Skeleton Key",
+      "Door 2-step -> Escape"
+    ],
+    "photo_count": 19,
+    "photo_manifest": [
+      "r3_room_main.jpg",
+      "r3_room_cabinet_open.jpg",
+      "r3_shelf_closed.jpg",
+      "r3_shelf_open.jpg",
+      "r3_shelf_empty.jpg",
+      "r3_drawers_closed.jpg",
+      "r3_drawers_open.jpg",
+      "r3_drawers_empty.jpg",
+      "r3_cab_locked.jpg",
+      "r3_cab_cutting.jpg",
+      "r3_cab_open.jpg",
+      "r3_cab_empty.jpg",
+      "r3_bench_idle.jpg",
+      "r3_bench_heating.jpg",
+      "r3_bench_open.jpg",
+      "r3_bench_empty.jpg",
+      "r3_door_closed.jpg",
+      "r3_door_key_in.jpg",
+      "r3_door_open.jpg"
+    ],
+    "status": "LIVE_BUILD_1"
+  },
+  {
+    "id": 4,
+    "act": 1,
+    "act_name": "Foundations & Classic Mysteries",
+    "difficulty_tier": "Master",
+    "difficulty_score": 32,
+    "title_en": "The Midnight Observatory",
+    "title_zh": "午夜观星密室",
+    "setting_en": "Dark navy paneled rooftop observatory during a power outage",
+    "setting_zh": "停电中的深蓝木板屋顶午夜观星密室",
+    "lighting_mood": "Cool silvery moonlight outage → warm golden chandelier restoration",
+    "wide_shot_initial": "r4_room_dark.jpg (power outage dark room)",
+    "wide_shot_changed": "r4_room_lit.jpg (full golden chandelier & scanner power restored)",
+    "zoom_spots": [
+      "trunk",
+      "breaker",
+      "globe",
+      "scope",
+      "vault",
+      "door"
+    ],
+    "items": [
+      {
+        "id": "ceramicFuse",
+        "name_en": "Power Fuse",
+        "name_zh": "陶瓷保险丝",
+        "found_in": "trunk",
+        "used_on": "breaker"
+      },
+      {
+        "id": "eyepieceLens",
+        "name_en": "Eyepiece",
+        "name_zh": "黄铜目镜",
+        "found_in": "globe",
+        "used_on": "scope"
+      },
+      {
+        "id": "rfidCard",
+        "name_en": "RFID Keycard",
+        "name_zh": "金黑门禁卡",
+        "found_in": "vault",
+        "used_on": "door"
+      }
+    ],
+    "toolbox_combines": [],
+    "two_step_actions": [
+      {
+        "target": "breaker fuse",
+        "step1_state": "r4_breaker_fuse_in.jpg",
+        "step2_result": "r4_breaker_powered.jpg"
+      },
+      {
+        "target": "telescope eyepiece",
+        "step1_state": "r4_scope_lens_in.jpg",
+        "step2_result": "starScope (9163)"
+      },
+      {
+        "target": "penthouse RFID door",
+        "step1_state": "r4_door_card_in.jpg (green LED)",
+        "step2_result": "r4_door_open.jpg"
+      }
+    ],
+    "core_puzzles": [
+      {
+        "name": "15A Circuit Load Balance",
+        "type": "Subset-sum electrical switches",
+        "clues": [
+          "2A, 4A, 5A, 8A breakers; target 15A"
+        ],
+        "deduction_steps": "2 + 5 + 8 = 15A restores room power.",
+        "exact_solution": "2A+5A+8A"
+      },
+      {
+        "name": "Star Magnitude Order",
+        "type": "Visual size/brightness ranking",
+        "clues": [
+          "Starfield eyepiece brightest -> dimmest"
+        ],
+        "deduction_steps": "9 (largest) -> 1 -> 6 -> 3 (dimmest) = 9163.",
+        "exact_solution": "9163"
+      }
+    ],
+    "walkthrough_order": [
+      "Trunk -> Ceramic Fuse",
+      "Breaker -> Insert Fuse -> 2+5+8=15A -> Power ON",
+      "Globe -> Eyepiece",
+      "Telescope 2-step -> Read 9163",
+      "Powered Vault 9163 -> RFID Card",
+      "Door 2-step scan -> Escape"
+    ],
+    "photo_count": 22,
+    "photo_manifest": [
+      "r4_room_dark.jpg",
+      "r4_room_lit.jpg",
+      "r4_trunk_closed.jpg",
+      "r4_trunk_open.jpg",
+      "r4_trunk_empty.jpg",
+      "r4_breaker_closed.jpg",
+      "r4_breaker_open.jpg",
+      "r4_breaker_fuse_in.jpg",
+      "r4_breaker_powered.jpg",
+      "r4_globe_closed.jpg",
+      "r4_globe_open.jpg",
+      "r4_globe_empty.jpg",
+      "r4_scope_no_lens.jpg",
+      "r4_scope_lens_in.jpg",
+      "r4_vault_dark.jpg",
+      "r4_vault_powered.jpg",
+      "r4_vault_open.jpg",
+      "r4_vault_empty.jpg",
+      "r4_door_dark.jpg",
+      "r4_door_powered.jpg",
+      "r4_door_card_in.jpg",
+      "r4_door_open.jpg"
+    ],
+    "status": "LIVE_BUILD_1"
+  },
+  {
+    "id": 5,
+    "act": 1,
+    "act_name": "Foundations & Classic Mysteries",
+    "difficulty_tier": "Hard",
+    "difficulty_score": 36,
+    "title_en": "The Tuscan Wine Cellar",
+    "title_zh": "托斯卡纳酒窖",
+    "setting_en": "Vaulted limestone vineyard cellar with harvest crate, wine rack, oak barrel, iron strongbox, and arched cellar gate",
+    "setting_zh": "托斯卡纳拱石酒窖，配葡萄园木箱、酒架、橡木大桶、锻铁箱与石拱铁门",
+    "lighting_mood": "Warm lantern sconce glow on ancient limestone",
+    "wide_shot_initial": "r5_room_main.jpg (oak barrel front closed)",
+    "wide_shot_changed": "r5_room_barrel_open.jpg (oak barrel hidden front hatch swung open)",
+    "zoom_spots": [
+      "crate",
+      "bottle",
+      "strongbox",
+      "barrel",
+      "door"
+    ],
+    "items": [
+      {
+        "id": "corkscrew",
+        "name_en": "Brass Corkscrew",
+        "name_zh": "黄铜开瓶器",
+        "found_in": "crate",
+        "used_on": "bottle"
+      },
+      {
+        "id": "spigotWrench",
+        "name_en": "Iron Wrench",
+        "name_zh": "桶阀铁扳手",
+        "found_in": "strongbox",
+        "used_on": "barrel"
+      },
+      {
+        "id": "cellarKey",
+        "name_en": "Cellar Key",
+        "name_zh": "酒窖铁钥匙",
+        "found_in": "barrel",
+        "used_on": "door"
+      }
+    ],
+    "toolbox_combines": [],
+    "two_step_actions": [
+      {
+        "target": "gold-foil wine bottle",
+        "step1_state": "r5_bottle_corkscrew.jpg",
+        "step2_result": "r5_bottle_open.jpg (scroll rule)"
+      },
+      {
+        "target": "oak barrel brass spigot",
+        "step1_state": "r5_barrel_wrench.jpg",
+        "step2_result": "r5_barrel_open.jpg"
+      },
+      {
+        "target": "iron-studded oak gate",
+        "step1_state": "r5_door_key_in.jpg",
+        "step2_result": "r5_door_open.jpg"
+      }
+    ],
+    "core_puzzles": [
+      {
+        "name": "Roman Vintage Reversal Cipher",
+        "type": "Roman numeral decoding + chronological sort + reversal",
+        "clues": [
+          "Crate ledger: MCMLXXXIV, MCMXCI, MCMLXXXVII, MCMXCIII (no Arabic)",
+          "Uncorked bottle scroll: Take units digit in chronological order, then reverse"
+        ],
+        "deduction_steps": "MCMLXXXIV=1984(4), MCMLXXXVII=1987(7), MCMXCI=1991(1), MCMXCIII=1993(3) -> chronological 4713 -> reversed = 3174.",
+        "exact_solution": "3174"
+      }
+    ],
+    "walkthrough_order": [
+      "Crate -> Corkscrew + Roman Ledger",
+      "Bottle 2-step Corkscrew -> Scroll Rule",
+      "Decode 3174 -> Strongbox -> Spigot Wrench",
+      "Barrel 2-step Wrench -> Cellar Key",
+      "Gate 2-step Cellar Key -> Escape"
+    ],
+    "photo_count": 15,
+    "photo_manifest": [
+      "r5_room_main.jpg",
+      "r5_room_barrel_open.jpg",
+      "r5_crate_closed.jpg",
+      "r5_crate_open.jpg",
+      "r5_crate_empty.jpg",
+      "r5_bottle_closed.jpg",
+      "r5_bottle_corkscrew.jpg",
+      "r5_bottle_open.jpg",
+      "r5_strongbox_closed.jpg",
+      "r5_strongbox_open.jpg",
+      "r5_strongbox_empty.jpg",
+      "r5_barrel_closed.jpg",
+      "r5_barrel_wrench.jpg",
+      "r5_barrel_open.jpg",
+      "r5_barrel_empty.jpg"
+    ],
+    "status": "BUILD_2_SCHEDULED"
+  },
+  {
+    "id": 6,
+    "act": 1,
+    "act_name": "Foundations & Classic Mysteries",
+    "difficulty_tier": "Hard+",
+    "difficulty_score": 38,
+    "title_en": "The Orient Express Dining Car",
+    "title_zh": "东方快车餐车",
+    "setting_en": "1920s Art-Deco inlaid mahogany luxury night train dining cabin",
+    "setting_zh": "1920年代装饰艺术红木东方快车夜行餐车",
+    "lighting_mood": "Warm amber brass table lamps + icy moonlit Alpine snow peaks once curtain opens",
+    "wide_shot_initial": "r6_room_main.jpg (burgundy velvet window curtains closed)",
+    "wide_shot_changed": "r6_room_curtain_open.jpg (curtains parted showing snowy Alps at night)",
+    "zoom_spots": [
+      "curtain",
+      "cloche",
+      "suitcase",
+      "bar",
+      "door"
+    ],
+    "items": [
+      {
+        "id": "ticketPunch",
+        "name_en": "Ticket Punch",
+        "name_zh": "列车检票钳",
+        "found_in": "curtain",
+        "used_on": "inspectTicket"
+      },
+      {
+        "id": "barKey",
+        "name_en": "Bar Key",
+        "name_zh": "吧台小钥匙",
+        "found_in": "cloche",
+        "used_on": "bar"
+      },
+      {
+        "id": "trainTicket",
+        "name_en": "1st-Class Ticket",
+        "name_zh": "头等车票",
+        "found_in": "suitcase",
+        "used_on": "inspectTicket"
+      },
+      {
+        "id": "carriageKey",
+        "name_en": "Carriage Key",
+        "name_zh": "车厢通行钥匙",
+        "found_in": "bar",
+        "used_on": "door"
+      }
+    ],
+    "toolbox_combines": [
+      {
+        "item_a": "trainTicket",
+        "item_b": "ticketPunch",
+        "result": "Punched Route Mask",
+        "mechanic": "Inspect Ticket, pick Ticket Punch manually, tap to punch extraction rule"
+      }
+    ],
+    "two_step_actions": [
+      {
+        "target": "Art-Deco bar cabinet",
+        "step1_state": "r6_bar_key_in.jpg",
+        "step2_result": "r6_bar_open.jpg"
+      },
+      {
+        "target": "sliding corridor door",
+        "step1_state": "r6_door_key_in.jpg",
+        "step2_result": "r6_door_open.jpg"
+      }
+    ],
+    "core_puzzles": [
+      {
+        "name": "Alpine Timetable Arrival Arithmetic + Punch Mask",
+        "type": "Time addition across midnight + reverse digit extraction",
+        "clues": [
+          "Timetable: Vienna Dep 20:15, +3h25m Zurich, +2h40m Milan, +1h50m Venice",
+          "Punched ticket mask: Minutes tens-digit in RETURN order Venice->Milan->Zurich->Vienna"
+        ],
+        "deduction_steps": "Vienna 20:15 -> Zurich 23:40 -> Milan 02:20 -> Venice 04:10. Return minutes tens-digits: 10(1), 20(2), 40(4), 15(1) -> 1241.",
+        "exact_solution": "1241"
+      }
+    ],
+    "walkthrough_order": [
+      "Curtain -> Ticket Punch + Timetable",
+      "Cloche -> Bar Key",
+      "Suitcase -> Ticket",
+      "Punch Ticket -> Deduce 1241",
+      "Bar 2-step Bar Key -> Lockbox 1241 -> Carriage Key",
+      "Door 2-step -> Escape"
+    ],
+    "photo_count": 15,
+    "photo_manifest": [
+      "r6_room_main.jpg",
+      "r6_room_curtain_open.jpg",
+      "r6_curtain_closed.jpg",
+      "r6_curtain_open.jpg",
+      "r6_curtain_empty.jpg",
+      "r6_cloche_closed.jpg",
+      "r6_cloche_open.jpg",
+      "r6_cloche_empty.jpg",
+      "r6_suitcase_closed.jpg",
+      "r6_suitcase_open.jpg",
+      "r6_suitcase_empty.jpg",
+      "r6_bar_closed.jpg",
+      "r6_bar_key_in.jpg",
+      "r6_bar_open.jpg",
+      "r6_door_closed.jpg"
+    ],
+    "status": "BUILD_2_SCHEDULED"
+  },
+  {
+    "id": 7,
+    "act": 1,
+    "act_name": "Foundations & Classic Mysteries",
+    "difficulty_tier": "Very Hard",
+    "difficulty_score": 40,
+    "title_en": "The Master Horologist's Workshop",
+    "title_zh": "瑞士钟表工坊",
+    "setting_en": "Alpine timber-paneled Swiss antique watchmaker's atelier",
+    "setting_zh": "瑞士原木护墙板古董钟表匠工坊",
+    "lighting_mood": "Golden alpine morning workshop daylight",
+    "wide_shot_initial": "r7_room_main.jpg (wall pendulum clock stopped & closed)",
+    "wide_shot_changed": "r7_room_clock_open.jpg (wall clock running with secret lower drawer popped open)",
+    "zoom_spots": [
+      "bench",
+      "tray",
+      "clock",
+      "chest",
+      "door"
+    ],
+    "items": [
+      {
+        "id": "tweezers",
+        "name_en": "Steel Tweezers",
+        "name_zh": "精密钢镊子",
+        "found_in": "bench",
+        "used_on": "tray"
+      },
+      {
+        "id": "brassGear",
+        "name_en": "Escapement Gear",
+        "name_zh": "黄铜擒纵齿轮",
+        "found_in": "tray",
+        "used_on": "clock"
+      },
+      {
+        "id": "chestKey",
+        "name_en": "Chest Key",
+        "name_zh": "工具箱钥匙",
+        "found_in": "clock",
+        "used_on": "chest"
+      },
+      {
+        "id": "atelierKey",
+        "name_en": "Atelier Key",
+        "name_zh": "工坊大门钥匙",
+        "found_in": "chest",
+        "used_on": "door"
+      }
+    ],
+    "toolbox_combines": [],
+    "two_step_actions": [
+      {
+        "target": "wall pendulum clock",
+        "step1_state": "r7_clock_gear_in.jpg",
+        "step2_result": "r7_clock_running.jpg"
+      },
+      {
+        "target": "watchmaker tool chest",
+        "step1_state": "r7_chest_key_in.jpg",
+        "step2_result": "r7_chest_open.jpg"
+      },
+      {
+        "target": "oak shop door",
+        "step1_state": "r7_door_key_in.jpg",
+        "step2_result": "r7_door_open.jpg"
+      }
+    ],
+    "core_puzzles": [
+      {
+        "name": "3-Gear Meshing Ratio",
+        "type": "Interactive ascending tooth-count spindle placement",
+        "clues": [
+          "6T Small, 8T Medium, 12T Large gears"
+        ],
+        "deduction_steps": "Arrange 6T -> 8T -> 12T on drive shafts to engage escapement.",
+        "exact_solution": "6-8-12"
+      },
+      {
+        "name": "Mirror-Reversed Clock + Drift Calibration",
+        "type": "Horizontal mirror clock reflection + time subtraction",
+        "clues": [
+          "Mirrored clock dial visually reads 08:25",
+          "Workbench log: Clock runs +18 min fast"
+        ],
+        "deduction_steps": "Mirror of 08:25 = 12:00 - 08:25 = 03:35; subtract 18 min fast drift = 03:17.",
+        "exact_solution": "0317"
+      }
+    ],
+    "walkthrough_order": [
+      "Bench -> Tweezers + Drift Log",
+      "Tray -> Uncover -> Tweezers -> Brass Gear",
+      "Clock -> Mount Gear -> Align 6-8-12 -> Chest Key + Mirror Dial",
+      "Chest 2-step -> Chronometer 0317 -> Atelier Key",
+      "Door 2-step -> Escape"
+    ],
+    "photo_count": 15,
+    "photo_manifest": [
+      "r7_room_main.jpg",
+      "r7_room_clock_open.jpg",
+      "r7_bench_closed.jpg",
+      "r7_bench_open.jpg",
+      "r7_bench_empty.jpg",
+      "r7_tray_closed.jpg",
+      "r7_tray_uncovered.jpg",
+      "r7_tray_empty.jpg",
+      "r7_clock_closed.jpg",
+      "r7_clock_gear_in.jpg",
+      "r7_clock_running.jpg",
+      "r7_clock_empty.jpg",
+      "r7_chest_closed.jpg",
+      "r7_chest_key_in.jpg",
+      "r7_door_closed.jpg"
+    ],
+    "status": "BUILD_2_SCHEDULED"
+  },
+  {
+    "id": 8,
+    "act": 1,
+    "act_name": "Foundations & Classic Mysteries",
+    "difficulty_tier": "Expert",
+    "difficulty_score": 42,
+    "title_en": "The Parisian Painter's Loft",
+    "title_zh": "巴黎画室阁楼",
+    "setting_en": "Skylit Montmartre top-floor artist loft with timber beams & paint-splattered brick wall",
+    "setting_zh": "蒙马特顶楼天窗油画工作室",
+    "lighting_mood": "Crisp Parisian skylight daylight",
+    "wide_shot_initial": "r8_room_main.jpg (easel canvas covered under cream dropcloth)",
+    "wide_shot_changed": "r8_room_easel_open.jpg (dropcloth removed revealing vivid Mondrian oil canvas)",
+    "zoom_spots": [
+      "cart",
+      "easel",
+      "crate",
+      "lockbox",
+      "door"
+    ],
+    "items": [
+      {
+        "id": "paletteKnife",
+        "name_en": "Palette Knife",
+        "name_zh": "调色刮刀",
+        "found_in": "cart",
+        "used_on": "crate"
+      },
+      {
+        "id": "turpentine",
+        "name_en": "Turpentine",
+        "name_zh": "松节油溶剂",
+        "found_in": "crate",
+        "used_on": "lockbox"
+      },
+      {
+        "id": "loftKey",
+        "name_en": "Loft Key",
+        "name_zh": "阁楼铁钥匙",
+        "found_in": "lockbox",
+        "used_on": "door"
+      }
+    ],
+    "toolbox_combines": [],
+    "two_step_actions": [
+      {
+        "target": "wax-sealed shipping crate",
+        "step1_state": "r8_crate_prying.jpg",
+        "step2_result": "r8_crate_open.jpg"
+      },
+      {
+        "target": "paint-encrusted wall safe",
+        "step1_state": "r8_box_solvent.jpg",
+        "step2_result": "r8_box_clean.jpg"
+      },
+      {
+        "target": "black steel loft door",
+        "step1_state": "r8_door_key_in.jpg",
+        "step2_result": "r8_door_open.jpg"
+      }
+    ],
+    "core_puzzles": [
+      {
+        "name": "Unnumbered Canvas Counting + Color-Mixing Algebra",
+        "type": "Visual block counting + chromatic arithmetic",
+        "clues": [
+          "Canvas squares (no numbers): 3 Red, 4 Blue, 5 Yellow, 2 Black",
+          "Pigment note: Orange=R+Y, Green=B+Y, Purple=R+B, Slate=Y-K",
+          "Cleaned wall safe color dots: 🟠 🟢 🟣 ⚫"
+        ],
+        "deduction_steps": "Orange=3+5=8, Green=4+5=9, Purple=3+4=7, Slate=5-2=3 -> 8973.",
+        "exact_solution": "8973"
+      }
+    ],
+    "walkthrough_order": [
+      "Easel -> Remove Dropcloth & Count Colors",
+      "Cart -> Palette Knife + Pigment Ledger",
+      "Crate 2-step Palette Knife -> Turpentine",
+      "Wall Safe 2-step Turpentine -> Enter 8973 -> Loft Key",
+      "Steel Door 2-step -> Escape"
+    ],
+    "photo_count": 15,
+    "photo_manifest": [
+      "r8_room_main.jpg",
+      "r8_room_easel_open.jpg",
+      "r8_cart_closed.jpg",
+      "r8_cart_open.jpg",
+      "r8_cart_empty.jpg",
+      "r8_easel_covered.jpg",
+      "r8_easel_open.jpg",
+      "r8_crate_closed.jpg",
+      "r8_crate_prying.jpg",
+      "r8_crate_open.jpg",
+      "r8_crate_empty.jpg",
+      "r8_box_dirty.jpg",
+      "r8_box_solvent.jpg",
+      "r8_box_clean.jpg",
+      "r8_door_closed.jpg"
+    ],
+    "status": "BUILD_2_SCHEDULED"
+  },
+  {
+    "id": 9,
+    "act": 1,
+    "act_name": "Foundations & Classic Mysteries",
+    "difficulty_tier": "Expert+",
+    "difficulty_score": 43,
+    "title_en": "The Victorian Conservatory",
+    "title_zh": "维多利亚玻璃温室",
+    "setting_en": "Wrought-iron and glass botanical greenhouse with marble wall fountain",
+    "setting_zh": "维多利亚锻铁玻璃花房与雕花大理石喷泉",
+    "lighting_mood": "Diffused overcast morning light → brilliant golden afternoon sunbeams through open roof vents",
+    "wide_shot_initial": "r9_room_main.jpg (overcast closed glass roof louvers)",
+    "wide_shot_changed": "r9_room_sunlit.jpg (cranked open glass roof pouring golden sunbeams across orchids)",
+    "zoom_spots": [
+      "bench",
+      "pot",
+      "vent",
+      "fountain",
+      "door"
+    ],
+    "items": [
+      {
+        "id": "trowel",
+        "name_en": "Garden Trowel",
+        "name_zh": "黄铜花铲",
+        "found_in": "bench",
+        "used_on": "pot"
+      },
+      {
+        "id": "ventCrank",
+        "name_en": "Vent Crank",
+        "name_zh": "天窗摇柄",
+        "found_in": "pot",
+        "used_on": "vent"
+      },
+      {
+        "id": "copperValve",
+        "name_en": "Copper Valve",
+        "name_zh": "红铜水阀轮",
+        "found_in": "vent",
+        "used_on": "fountain"
+      },
+      {
+        "id": "gateKey",
+        "name_en": "Gate Key",
+        "name_zh": "温室铁门钥匙",
+        "found_in": "fountain",
+        "used_on": "door"
+      }
+    ],
+    "toolbox_combines": [],
+    "two_step_actions": [
+      {
+        "target": "orchid ceramic planter",
+        "step1_state": "r9_pot_digging.jpg",
+        "step2_result": "r9_pot_found.jpg"
+      },
+      {
+        "target": "iron pillar vent gear",
+        "step1_state": "r9_vent_crank_in.jpg",
+        "step2_result": "r9_vent_open.jpg"
+      },
+      {
+        "target": "marble fountain & iron gate",
+        "step1_state": "r9_fountain_valve_in.jpg / r9_door_key_in.jpg",
+        "step2_result": "r9_fountain_filled.jpg / r9_door_open.jpg"
+      }
+    ],
+    "core_puzzles": [
+      {
+        "name": "3x3 Rotating Copper Pipe Routing",
+        "type": "Spatial graph path connection",
+        "clues": [
+          "Connect Valve inlet (0,0) to Fountain spout (2,2)"
+        ],
+        "deduction_steps": "Rotate copper straight/elbow tiles into an unbroken pressurized loop to fill basin and float capsule.",
+        "exact_solution": "connected_path"
+      },
+      {
+        "name": "Einstein Botanical Sunlight Algebra",
+        "type": "Linear word-problem system",
+        "clues": [
+          "Cactus = Orchid + 3h; Fern = Bonsai / 2; Bonsai = (Fern + Orchid)/2; Total sum = 21h"
+        ],
+        "deduction_steps": "Let Fern=F -> Bonsai=2F -> Orchid=3F -> Cactus=3F+3. Sum 9F+3=21 -> F=2, B=4, O=6, C=9 -> 2469.",
+        "exact_solution": "2469"
+      }
+    ],
+    "walkthrough_order": [
+      "Bench -> Trowel + Logic Clues",
+      "Pot 2-step Trowel -> Vent Crank",
+      "Pillar 2-step Vent Crank -> Sunbeams + Copper Valve",
+      "Fountain 2-step Valve -> 3x3 Pipe Puzzle -> Floating Capsule 2469 -> Gate Key",
+      "Gate 2-step -> Escape"
+    ],
+    "photo_count": 15,
+    "photo_manifest": [
+      "r9_room_main.jpg",
+      "r9_room_sunlit.jpg",
+      "r9_bench_full.jpg",
+      "r9_bench_empty.jpg",
+      "r9_pot_closed.jpg",
+      "r9_pot_digging.jpg",
+      "r9_pot_found.jpg",
+      "r9_pot_empty.jpg",
+      "r9_vent_no_crank.jpg",
+      "r9_vent_crank_in.jpg",
+      "r9_vent_open.jpg",
+      "r9_vent_empty.jpg",
+      "r9_fountain_dry.jpg",
+      "r9_fountain_valve_in.jpg",
+      "r9_fountain_filled.jpg"
+    ],
+    "status": "BUILD_2_SCHEDULED"
+  },
+  {
+    "id": 10,
+    "act": 1,
+    "act_name": "Foundations & Classic Mysteries",
+    "difficulty_tier": "Grandmaster",
+    "difficulty_score": 44,
+    "title_en": "The Grand Bank Director's Vault",
+    "title_zh": "大银行金库密室",
+    "setting_en": "1930s Art-Deco dark green marble & gold-inlaid private bank vault chamber",
+    "setting_zh": "1930年代装饰艺术墨绿大理石镶金大银行金库",
+    "lighting_mood": "Dramatic golden Art-Deco spotlights on emerald marble and brushed steel",
+    "wide_shot_initial": "r10_room_main.jpg (wall shutter down, vault top bar glowing red)",
+    "wide_shot_changed": "r10_room_shutter_open.jpg (wall security shutter rolled up + vault top bar glowing emerald green)",
+    "zoom_spots": [
+      "desk",
+      "bullion",
+      "scale",
+      "terminal",
+      "door"
+    ],
+    "items": [
+      {
+        "id": "monocle",
+        "name_en": "Gold Loupe",
+        "name_zh": "金框放大镜",
+        "found_in": "desk",
+        "used_on": "bullion"
+      },
+      {
+        "id": "keyBlade",
+        "name_en": "Key Blade",
+        "name_zh": "钛钢钥匙齿杆",
+        "found_in": "scale",
+        "used_on": "inspectKeyBlade"
+      },
+      {
+        "id": "directorCard",
+        "name_en": "Director Card",
+        "name_zh": "行长门禁卡",
+        "found_in": "terminal",
+        "used_on": "door"
+      },
+      {
+        "id": "keyBow",
+        "name_en": "Key Grip Bow",
+        "name_zh": "雕花钥匙握柄",
+        "found_in": "terminal",
+        "used_on": "inspectKeyBlade"
+      },
+      {
+        "id": "vaultMasterKey",
+        "name_en": "Vault Key",
+        "name_zh": "金库总钥匙",
+        "found_in": "combine",
+        "used_on": "door"
+      }
+    ],
+    "toolbox_combines": [
+      {
+        "item_a": "keyBlade",
+        "item_b": "keyBow",
+        "result": "vaultMasterKey",
+        "mechanic": "Inspect Titanium Key Blade, pick Brass Key Grip Bow manually, tap to forge Vault Master Key"
+      }
+    ],
+    "two_step_actions": [
+      {
+        "target": "gold bullion micro-engraving",
+        "step1_state": "r10_bullion_loupe.jpg",
+        "step2_result": "bullionMagnify (B3·D1·A4)"
+      },
+      {
+        "target": "circular bank vault dual-lock",
+        "step1_state": "r10_door_card_in.jpg -> r10_door_key_in.jpg",
+        "step2_result": "r10_door_open.jpg"
+      }
+    ],
+    "core_puzzles": [
+      {
+        "name": "4x4 Polybius Coordinate Cipher",
+        "type": "Matrix lookup",
+        "clues": [
+          "Bullion 10x loupe: B3 · D1 · A4",
+          "Desk 4x4 Polybius digit grid"
+        ],
+        "deduction_steps": "Look up B3=7, D1=4, A4=1 for first 3 digits.",
+        "exact_solution": "741"
+      },
+      {
+        "name": "Mensa Two-Pan Subtraction Balance Scale",
+        "type": "Two-sided counterweight balancing",
+        "clues": [
+          "Left pan fixed 53g ingot; weights 7g, 15g, 28g, 47g toggle OFF/LEFT/RIGHT",
+          "Plaque: Digit 4 = Balanced Pan Weight - 67"
+        ],
+        "deduction_steps": "Left: 53+7+15 = 75g; Right: 47+28 = 75g. Balanced! Digit 4 = 75 - 67 = 8 -> Full terminal code 7418.",
+        "exact_solution": "7418"
+      }
+    ],
+    "walkthrough_order": [
+      "Desk -> Gold Loupe + Polybius Matrix",
+      "Bullion 2-step Loupe -> B3·D1·A4 = 741",
+      "Scale Two-Pan 53+7+15=47+28=75g -> Key Blade + Digit 4 (8)",
+      "Terminal 7418 -> Director Card + Key Bow",
+      "Forge Vault Master Key",
+      "Circular Vault Door: Card -> Key -> Wheel -> Grand Escape"
+    ],
+    "photo_count": 15,
+    "photo_manifest": [
+      "r10_room_main.jpg",
+      "r10_room_shutter_open.jpg",
+      "r10_desk_closed.jpg",
+      "r10_desk_open.jpg",
+      "r10_desk_empty.jpg",
+      "r10_bullion_idle.jpg",
+      "r10_bullion_loupe.jpg",
+      "r10_scale_closed.jpg",
+      "r10_scale_open.jpg",
+      "r10_scale_empty.jpg",
+      "r10_term_closed.jpg",
+      "r10_term_open.jpg",
+      "r10_door_closed.jpg",
+      "r10_door_card_in.jpg",
+      "r10_door_key_in.jpg"
+    ],
+    "status": "BUILD_2_SCHEDULED"
+  }
+]

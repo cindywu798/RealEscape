@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 
 struct ContentView: View {
     @EnvironmentObject var store: RealEscapeStore
@@ -57,7 +58,7 @@ struct ContentView: View {
                     .font(.system(size: 14, weight: .semibold))
                     .foregroundColor(.white)
                     .lineLimit(1)
-                Text("\(store.currentRoom.stars) · \(store.L(store.currentRoom.diffEN, store.currentRoom.diffZH))  (\(store.completedRooms.count)/4)")
+                Text("\(store.currentRoom.stars) · \(store.L(store.currentRoom.diffEN, store.currentRoom.diffZH))  (\(store.completedRooms.count)/\(RoomID.allCases.count))")
                     .font(.system(size: 10.5, weight: .medium))
                     .foregroundColor(.white.opacity(0.6))
                     .lineLimit(1)
@@ -118,6 +119,23 @@ struct ContentView: View {
                         .id(store.currentPhotoName)
                         .transition(.opacity)
                         .animation(.easeInOut(duration: 0.24), value: store.currentPhotoName)
+
+                    // Hybrid Photorealistic Prop Overlays (vanish cleanly on pickup; animate 90° turn on Step 2!)
+                    ForEach(store.currentSceneProps) { prop in
+                        let isTurning = store.turningPropID == prop.id
+                        Image(prop.assetName)
+                            .resizable()
+                            .aspectRatio(contentMode: .fit)
+                            .frame(width: frameW * prop.width, height: frameH * prop.height)
+                            .rotationEffect(.degrees(prop.rotation + (isTurning ? prop.turnDegrees : 0)))
+                            .scaleEffect(isTurning ? 1.04 : 1.0)
+                            .shadow(color: .black.opacity(prop.shadowOpacity), radius: prop.isInsertedLock ? 10 : 6, x: 0, y: 4)
+                            .position(x: frameW * prop.x, y: frameH * prop.y)
+                            .allowsHitTesting(false)
+                            .transition(.scale(scale: prop.isInsertedLock ? 1.22 : 0.85).combined(with: .opacity))
+                            .animation(.spring(response: 0.28, dampingFraction: 0.72), value: isTurning)
+                    }
+                    .animation(.easeOut(duration: 0.20), value: store.currentSceneProps)
 
                     // Invisible organic hitboxes directly on furniture & locks
                     ForEach(store.currentHitZones) { hz in
@@ -313,10 +331,18 @@ struct ContentView: View {
                     store.selectInventoryItem(item.id)
                 } label: {
                     VStack(spacing: 5) {
-                        Image(systemName: item.sfSymbol)
-                            .font(.system(size: 26))
-                            .foregroundColor(item.tint)
-                            .frame(height: 30)
+                        if let propAsset = item.propAsset, UIImage(named: propAsset) != nil {
+                            Image(propAsset)
+                                .resizable()
+                                .aspectRatio(contentMode: .fit)
+                                .frame(width: 36, height: 34)
+                                .shadow(color: .black.opacity(0.45), radius: 3, y: 2)
+                        } else {
+                            Image(systemName: item.sfSymbol)
+                                .font(.system(size: 26))
+                                .foregroundColor(item.tint)
+                                .frame(height: 30)
+                        }
                         Text(item.name(store.lang))
                             .font(.system(size: 10, weight: .semibold))
                             .foregroundColor(.white)

@@ -1,0 +1,2155 @@
+[
+  {
+    "id": 47,
+    "act": 6,
+    "act_name": "Mid-Century Science & Espionage",
+    "difficulty_tier": "Expert",
+    "difficulty_score": 73,
+    "title_en": "The Tremor Listening Post",
+    "title_zh": "1960年代地震监听哨",
+    "setting_en": "1964 subterranean USGS seismic monitoring post in Alaska with olive-drab steel consoles, glass-hooded smoked-paper Helicon drum recorder, backlit regional fault triangulation wall map, and locked steel chart cabinet",
+    "setting_zh": "1964年阿拉斯加地下地质地震监听哨，配橄榄绿钢制控制台、玻璃罩熏黑滚筒地震记录仪、背光区域断层三角定位图与带锁钢制图纸柜",
+    "lighting_mood": "Cool fluorescent console hum and dim amber instrument gauges -> crisp backlit green regional fault map glow",
+    "wide_shot_initial": "r47_room_main.jpg (regional wall fault map hinged flush against steel bulkhead, chart cabinet locked)",
+    "wide_shot_changed": "r47_room_map_open.jpg (hinged wall fault map swung open exposing backlit emergency relay recess and key hook)",
+    "zoom_spots": [
+      "console",
+      "drum",
+      "cabinet",
+      "map",
+      "door"
+    ],
+    "items": [
+      {
+        "id": "vernierLoupe",
+        "name_en": "Vernier Scale Loupe",
+        "name_zh": "游标刻度放大镜",
+        "found_in": "console",
+        "used_on": "drum"
+      },
+      {
+        "id": "brassDividers",
+        "name_en": "Brass Drafting Dividers",
+        "name_zh": "黄铜绘图分规",
+        "found_in": "cabinet",
+        "used_on": "inspectDividers"
+      },
+      {
+        "id": "calibratedDividers",
+        "name_en": "Vernier Triangulation Dividers",
+        "name_zh": "游标三角分规",
+        "found_in": "combine",
+        "used_on": "map"
+      },
+      {
+        "id": "bunkerKey",
+        "name_en": "Seismic Post Exit Key",
+        "name_zh": "监听哨钢门钥匙",
+        "found_in": "map",
+        "used_on": "door"
+      }
+    ],
+    "toolbox_combines": [
+      {
+        "item_a": "brassDividers",
+        "item_b": "vernierLoupe",
+        "result": "calibratedDividers",
+        "mechanic": "Inspect Brass Drafting Dividers, manually select Vernier Scale Loupe from toolbox, and tap the arc clamp to lock the calibrated distance scale onto the dividers"
+      }
+    ],
+    "two_step_actions": [
+      {
+        "target": "smoked-paper seismograph drum hood",
+        "step1_state": "r47_drum_loupe_in.jpg (Vernier Scale Loupe seated squarely on the glass hood rail)",
+        "step2_result": "drumMagnify (slides vernier hairline to read baseline-corrected peak amplitudes and P/S arrival timestamps)"
+      },
+      {
+        "target": "steel seismic post bulkhead door",
+        "step1_state": "r47_door_key_in.jpg (heavy steel exit key inserted into deadbolt cylinder)",
+        "step2_result": "r47_door_open.jpg (deadbolt thrown and olive-drab bunker door swung open)"
+      }
+    ],
+    "core_puzzles": [
+      {
+        "name": "Smoked-Drum Seismograph Peak Reading",
+        "type": "Baseline-offset trace measurement & frequency sorting",
+        "clues": [
+          "Console Calibration Plaque: Zero-line drift = +2 mm; TRUE peak = recorded crest minus 2 mm; ignore uncalibrated microseism noise below 0.5 Hz; enter 4-digit Chart Cabinet code in ascending frequency order (1 Hz, 2 Hz, 4 Hz, 8 Hz)",
+          "Smoked-drum traces viewed via Vernier Scale Loupe (printed out of order): 4 Hz crest = 9 mm, 1 Hz crest = 6 mm, 8 Hz crest = 11 mm, 2 Hz crest = 5 mm, 0.2 Hz noise spike = 4 mm"
+        ],
+        "deduction_steps": "Ignore 0.2 Hz microseism noise. Subtract the +2 mm baseline drift from each calibrated band: 1 Hz -> 6-2=4, 2 Hz -> 5-2=3, 4 Hz -> 9-2=7, 8 Hz -> 11-2=9. Ordering strictly by 1 Hz -> 2 Hz -> 4 Hz -> 8 Hz yields the unique 4-digit cabinet lock code 4379.",
+        "exact_solution": "4379"
+      },
+      {
+        "name": "P-Wave vs S-Wave Arrival Lag Triangulation",
+        "type": "Crustal wave velocity & 3-circle Cartesian intersection",
+        "clues": [
+          "USGS Field Manual on console: Crustal velocities v_P = 6.0 km/s, v_S = 3.6 km/s, giving d = (t_S - t_P) / (1/3.6 - 1/6.0) = 9 * delta_t km; Fault Map scale: 1 grid unit = 18 km (radius r = d / 18 = delta_t / 2 units)",
+          "Smoked-drum arrival timestamps: Station Alpha at (3,3) P=03:14:15.0 / S=03:14:25.0; Station Bravo at (7,10) P=03:14:12.0 / S=03:14:20.0; Station Charlie at (10,6) P=03:14:09.0 / S=03:14:15.0"
+        ],
+        "deduction_steps": "Compute S-P lag and map radius for each station: Alpha delta_t=10.0s -> d=90 km -> r=5 grid units around (3,3); Bravo delta_t=8.0s -> d=72 km -> r=4 grid units around (7,10); Charlie delta_t=6.0s -> d=54 km -> r=3 grid units around (10,6). All three circles are centered at non-collinear stations and intersect at the single unique integer grid point (7,6): sqrt((7-3)^2+(6-3)^2)=5, sqrt((7-7)^2+(6-10)^2)=4, sqrt((7-10)^2+(6-6)^2)=3. Pinning epicenter (7,6) with Calibrated Dividers trips the behind-map relay.",
+        "exact_solution": "(7,6)"
+      }
+    ],
+    "walkthrough_order": [
+      "Console -> collect Vernier Scale Loupe + read calibration & velocity plaque",
+      "Drum -> 2-step manual Vernier Scale Loupe -> read frequency peaks (4379) and Alpha/Bravo/Charlie P/S timestamps",
+      "Cabinet -> dial 4379 -> collect Brass Drafting Dividers",
+      "Toolbox Combine -> inspect Brass Drafting Dividers + manually select Vernier Scale Loupe -> Calibrated Dividers",
+      "Map -> apply Calibrated Dividers + triangulate unique epicenter (7,6) -> hinged wall map swings open (wide shot updates) -> collect Seismic Post Exit Key",
+      "Door -> 2-step manual Exit Key -> Escape"
+    ],
+    "photo_count": 15,
+    "photo_manifest": [
+      "r47_room_main.jpg",
+      "r47_room_map_open.jpg",
+      "r47_console_full.jpg",
+      "r47_console_empty.jpg",
+      "r47_drum_idle.jpg",
+      "r47_drum_loupe_in.jpg",
+      "r47_cabinet_locked.jpg",
+      "r47_cabinet_open.jpg",
+      "r47_cabinet_empty.jpg",
+      "r47_map_closed.jpg",
+      "r47_map_open.jpg",
+      "r47_map_empty.jpg",
+      "r47_door_closed.jpg",
+      "r47_door_key_in.jpg",
+      "r47_door_open.jpg"
+    ]
+  },
+  {
+    "id": 48,
+    "act": 6,
+    "act_name": "Mid-Century Science & Espionage",
+    "difficulty_tier": "Expert",
+    "difficulty_score": 73,
+    "title_en": "Hut Six Cipher Room",
+    "title_zh": "密码破译六号木屋",
+    "setting_en": "1943 blackout timber cryptanalysis hut with green banker's lamp, oak table holding a 3-rotor reciprocal Enigma-style cipher machine and steckerbrett plugboard, intercepted teleprinter tape, and locked dark-brown bakelite cipher box",
+    "setting_zh": "1943年灯火管制木结构密码破译木屋，配绿色银行家台灯、三转子互反恩尼格玛密码机与插线板、截获电传纸带与深棕电木密码盒",
+    "lighting_mood": "Dim green banker's lamp cutting through blackout hut shadows -> warm glowing amber rotor lampboard and open cipher panel",
+    "wide_shot_initial": "r48_room_main.jpg (blackout shutters sealed, rotor lampboard unlit, bakelite cipher box locked on oak table)",
+    "wide_shot_changed": "r48_room_panel_open.jpg (rotor lampboard glowing amber and front plugboard relay compartment popped open)",
+    "zoom_spots": [
+      "desk",
+      "plugboard",
+      "rotor",
+      "bakelite",
+      "door"
+    ],
+    "items": [
+      {
+        "id": "patchCable",
+        "name_en": "Braided Stecker Patch Cable",
+        "name_zh": "编织插线板跳线",
+        "found_in": "desk",
+        "used_on": "plugboard"
+      },
+      {
+        "id": "keyBit",
+        "name_en": "Milled Brass Key Shaft",
+        "name_zh": "精铣黄铜钥匙杆",
+        "found_in": "plugboard",
+        "used_on": "inspectKeyBit"
+      },
+      {
+        "id": "keyBow",
+        "name_en": "Bakelite Key Grip Bow",
+        "name_zh": "电木钥匙握柄",
+        "found_in": "bakelite",
+        "used_on": "inspectKeyBit"
+      },
+      {
+        "id": "hutMasterKey",
+        "name_en": "Hut Six Master Key",
+        "name_zh": "六号木屋总钥匙",
+        "found_in": "combine",
+        "used_on": "door"
+      }
+    ],
+    "toolbox_combines": [
+      {
+        "item_a": "keyBit",
+        "item_b": "keyBow",
+        "result": "hutMasterKey",
+        "mechanic": "Inspect Milled Brass Key Shaft, manually select Bakelite Key Grip Bow from toolbox, and tap threaded collar to screw together Hut Six Master Key"
+      }
+    ],
+    "two_step_actions": [
+      {
+        "target": "steckerbrett plugboard V-Q pair",
+        "step1_state": "r48_plugboard_step1.jpg (left jack of Braided Stecker Patch Cable seated into socket V)",
+        "step2_result": "r48_plugboard_linked.jpg (right jack seated into socket Q, energizing rotor lampboard and springing front brass tray holding Milled Brass Key Shaft)"
+      },
+      {
+        "target": "blackout timber exit door",
+        "step1_state": "r48_door_key_in.jpg (assembled Hut Six Master Key inserted into mortise lock)",
+        "step2_result": "r48_door_open.jpg (mortise bolt retracted and timber door pulled ajar)"
+      }
+    ],
+    "core_puzzles": [
+      {
+        "name": "Crib-Word Missing Stecker Plugboard Deduction",
+        "type": "Reciprocal Enigma involution & crib alignment",
+        "clues": [
+          "Desk Daily Keysheet: A=0..Z=25; 3 shift rotors start at R1=04, R2=11, R3=19 (sum K1 = (4+11+19) mod 26 = 8, stepping +1 per letter so K_i = 7+i); reciprocal Atbash reflector yields rotor core E_K(x) = (25 - x - 2K) mod 26; plugboard swaps pairs before and after rotor core",
+          "Known active plugboard pairs: A<->M and E<->T; exactly ONE additional disjoint plug pair is unplugged",
+          "Intercepted 8-letter tape: NQPK-OLHJ; Intelligence Crib guarantees positions 1-4 decrypt to WAVE"
+        ],
+        "deduction_steps": "Test crib WAVE at K=8,9,10,11 (giving 25-2K mod 26 = 9,7,5,3): Pos 1: W(22)->(9-22) mod 26=13=N (matches N). Pos 4: E(4)->plug(E<->T)->T(19)->(3-19) mod 26=10=K (matches K). Pos 2: A(0)->plug(A<->M)->M(12)->(7-12) mod 26=21=V, yet ciphertext is Q -> forces plug Q<->V. Pos 3 independently confirms: V(21)->plug(Q<->V)->Q(16)->(5-16) mod 26=15=P (matches P!). Exhaustive check over all remaining unused letter pairs confirms Q<->V is the unique valid plugboard pair.",
+        "exact_solution": "Q<->V"
+      },
+      {
+        "name": "3-Rotor Bakelite Cipher Box Decryption",
+        "type": "Stepping reciprocal polyalphabetic decryption",
+        "clues": [
+          "Remaining intercepted ciphertext positions 5-8: O L H J",
+          "Continuing rotor step counts: K5=12 (c=1), K6=13 (c=25), K7=14 (c=23), K8=15 (c=21) with complete plugboard A<->M, E<->T, Q<->V"
+        ],
+        "deduction_steps": "Decrypt each ciphertext letter through the completed reciprocal machine: Pos 5 (1-x): O(14)->(1-14) mod 26=13=N. Pos 6 (25-x): L(11)->(25-11)=14=O. Pos 7 (23-x): H(7)->(23-7)=16=Q->plug(Q<->V)->V. Pos 8 (21-x): J(9)->(21-9)=12=M->plug(A<->M)->A. Plaintext keyword is uniquely NOVA, unlocking the 4-wheel bakelite cipher box.",
+        "exact_solution": "NOVA"
+      }
+    ],
+    "walkthrough_order": [
+      "Desk -> collect Braided Stecker Patch Cable + read Daily Keysheet and intercepted tape NQPK-OLHJ with crib WAVE",
+      "Deduce unique missing Stecker pair Q<->V from crib positions 2 & 3",
+      "Plugboard -> 2-step manual Patch Cable into V then Q -> rotor lampboard energizes (wide shot updates) + collect Milled Brass Key Shaft",
+      "Rotor -> decrypt positions 5-8 (OLHJ) using active Q<->V plug -> NOVA",
+      "Bakelite -> dial NOVA -> collect Bakelite Key Grip Bow",
+      "Toolbox Combine -> inspect Key Shaft + manually select Key Grip Bow -> Hut Six Master Key",
+      "Door -> 2-step manual Master Key -> Escape"
+    ],
+    "photo_count": 15,
+    "photo_manifest": [
+      "r48_room_main.jpg",
+      "r48_room_panel_open.jpg",
+      "r48_desk_full.jpg",
+      "r48_desk_empty.jpg",
+      "r48_plugboard_open.jpg",
+      "r48_plugboard_step1.jpg",
+      "r48_plugboard_linked.jpg",
+      "r48_plugboard_empty.jpg",
+      "r48_rotor_idle.jpg",
+      "r48_bakelite_locked.jpg",
+      "r48_bakelite_open.jpg",
+      "r48_bakelite_empty.jpg",
+      "r48_door_closed.jpg",
+      "r48_door_key_in.jpg",
+      "r48_door_open.jpg"
+    ]
+  },
+  {
+    "id": 49,
+    "act": 6,
+    "act_name": "Mid-Century Science & Espionage",
+    "difficulty_tier": "Expert",
+    "difficulty_score": 74,
+    "title_en": "System/68 Tape Vault",
+    "title_zh": "1968大型机磁带室",
+    "setting_en": "1968 raised-floor university mainframe room with IBM-blue twin 9-track magnetic tape drives, Hollerith punch-card hopper, toggle-switch operator console, and magnetic-badge cleanroom exit",
+    "setting_zh": "1968年高校架空地板大型机机房，配IBM蓝双立式九轨磁带机、霍勒里斯穿孔卡片槽、拨动开关主控台与磁卡门禁防尘门",
+    "lighting_mood": "Cold acoustic-tile fluorescent hum with red PARITY HALT beacon -> spinning tape reels and green SYS READY indicator",
+    "wide_shot_initial": "r49_room_main.jpg (left 9-track tape drive plexiglass bay empty, red PARITY HALT light glowing)",
+    "wide_shot_changed": "r49_room_ready.jpg (10.5-inch magnetic tape reel spinning behind plexiglass, green SYS READY beacon lit)",
+    "zoom_spots": [
+      "hopper",
+      "terminal",
+      "tapedrive",
+      "console",
+      "door"
+    ],
+    "items": [
+      {
+        "id": "writeRing",
+        "name_en": "Write-Enable Ring",
+        "name_zh": "塑料写允许环",
+        "found_in": "hopper",
+        "used_on": "inspectTapeReel"
+      },
+      {
+        "id": "magTapeReel",
+        "name_en": "10.5-Inch Magnetic Tape Reel",
+        "name_zh": "10.5英寸磁带盘",
+        "found_in": "terminal",
+        "used_on": "inspectTapeReel"
+      },
+      {
+        "id": "writableTapeReel",
+        "name_en": "Armed Magnetic Tape Reel",
+        "name_zh": "装环磁带盘",
+        "found_in": "combine",
+        "used_on": "tapedrive"
+      },
+      {
+        "id": "operatorCard",
+        "name_en": "System Operator Punch Badge",
+        "name_zh": "系统操作员穿孔磁卡",
+        "found_in": "console",
+        "used_on": "door"
+      }
+    ],
+    "toolbox_combines": [
+      {
+        "item_a": "magTapeReel",
+        "item_b": "writeRing",
+        "result": "writableTapeReel",
+        "mechanic": "Inspect 10.5-Inch Magnetic Tape Reel, manually select Write-Enable Ring from toolbox, and tap rear hub groove to satisfy 'NO RING, NO WRITE' interlock"
+      }
+    ],
+    "two_step_actions": [
+      {
+        "target": "9-track vertical magnetic tape drive",
+        "step1_state": "r49_tapedrive_mounted.jpg (Armed Magnetic Tape Reel seated onto upper supply spindle)",
+        "step2_result": "r49_room_ready.jpg (leader threaded across vacuum columns, plexiglass latched, tape boots and prints OCTAL 536 on console)"
+      },
+      {
+        "target": "mainframe cleanroom exit door",
+        "step1_state": "r49_door_card_in.jpg (System Operator Punch Badge inserted into brass card slot)",
+        "step2_result": "r49_door_open.jpg (magnetic bolt released and cleanroom steel door swung open)"
+      }
+    ],
+    "core_puzzles": [
+      {
+        "name": "8-Bit ASCII Punch-Card 2D Parity Error Correction",
+        "type": "Binary ASCII decoding with row/column even-parity correction",
+        "clues": [
+          "Hopper Card Spec: Each row encodes [P | 64 32 16 8 4 2 1] where P is EVEN parity bit (total 1-bits per 8-bit row must be even) and bits 64..1 are 7-bit ASCII ('0'=48 .. '9'=57); Row 5 is column-wise EVEN parity (LRC); exactly ONE chad-stuck bit is flipped",
+          "Card matrix: Row 1 = 1 0 1 1 0 1 1 1; Row 2 = 1 0 1 1 0 0 1 0; Row 3 = 0 0 1 1 1 1 0 1; Row 4 = 1 0 1 1 0 1 0 0; LRC Row 5 = 1 0 0 0 1 0 0 0"
+        ],
+        "deduction_steps": "Check row parity sums: Row 1 has 6 ones (even), Row 2 has 4 ones (even), Row 3 has 5 ones (ODD -> bad row!), Row 4 has 4 ones (even). Check column sums including LRC: Cols 0..4,6,7 are all even, while Col 5 (bit value 4) has 1+0+1+1+0 = 3 ones (ODD -> bad col!). Intersecting Row 3 and Col 5 uniquely locates the corrupted bit; flipping it from 1 to 0 restores Row 3 to 0 0 1 1 1 0 0 1 (decimal 57 = ASCII '9'). Converting all four corrected 7-bit ASCII rows gives 55('7'), 50('2'), 57('9'), 52('4') -> 7294.",
+        "exact_solution": "7294"
+      },
+      {
+        "name": "Front-Panel Octal-to-Binary Boot Switch Register",
+        "type": "Base-8 to 9-bit binary switch encoding",
+        "clues": [
+          "Mounted 9-track tape prints header message on console CRT: LOAD BOOT REGISTER OCTAL 536",
+          "Console panel features 9 heavy red/white toggle switches grouped in three 3-bit octal triads [4 2 1] [4 2 1] [4 2 1]"
+        ],
+        "deduction_steps": "Convert each octal digit directly into its 3-bit binary triad: 5 = 101 (4+1), 3 = 011 (2+1), 6 = 110 (4+2). Setting the 9 front-panel toggle switches to 101 011 110 (decimal 350) clears the halt register and ejects the System Operator Punch Badge.",
+        "exact_solution": "101011110"
+      }
+    ],
+    "walkthrough_order": [
+      "Hopper -> collect Write-Enable Ring + examine jammed 5x8 Hollerith punch card",
+      "Correct single parity error at (Row 3, Col 5) and decode 7-bit ASCII -> 7294",
+      "Terminal -> enter 7294 -> open under-desk tape vault -> collect 10.5-Inch Magnetic Tape Reel",
+      "Toolbox Combine -> inspect Magnetic Tape Reel + manually select Write-Enable Ring -> Armed Magnetic Tape Reel",
+      "Tape Drive -> 2-step manual Armed Tape Reel -> mount and thread tape (wide shot updates to SYS READY) -> displays OCTAL 536",
+      "Console -> flip 9 binary boot switches to 101 011 110 -> collect System Operator Punch Badge",
+      "Door -> 2-step manual Operator Badge -> Escape"
+    ],
+    "photo_count": 15,
+    "photo_manifest": [
+      "r49_room_main.jpg",
+      "r49_room_ready.jpg",
+      "r49_hopper_full.jpg",
+      "r49_hopper_empty.jpg",
+      "r49_terminal_locked.jpg",
+      "r49_terminal_open.jpg",
+      "r49_terminal_empty.jpg",
+      "r49_tapedrive_empty.jpg",
+      "r49_tapedrive_mounted.jpg",
+      "r49_console_switches.jpg",
+      "r49_console_open.jpg",
+      "r49_console_empty.jpg",
+      "r49_door_closed.jpg",
+      "r49_door_card_in.jpg",
+      "r49_door_open.jpg"
+    ]
+  },
+  {
+    "id": 50,
+    "act": 6,
+    "act_name": "Mid-Century Science & Espionage",
+    "difficulty_tier": "Expert",
+    "difficulty_score": 74,
+    "title_en": "Subterranean Radiosonde Vault",
+    "title_zh": "地下气象气球实验室",
+    "setting_en": "1962 concrete subterranean meteorological launch cavern with deflated white latex weather balloon on a brass counterweight rig, compressed helium manifold, glass-cased North Atlantic isobar synoptic map, and mercury Fortin brass barometer",
+    "setting_zh": "1962年地下混凝土气象探空气球洞库，配黄铜配重架上的瘪乳胶气球、氦气汇流阀、玻璃罩北大西洋等压线天气图与水银福廷黄铜气压计",
+    "lighting_mood": "Damp industrial overhead caged lamps -> bright gantry spotlight illuminating inflated white balloon and brass counterweight plate",
+    "wide_shot_initial": "r50_room_main.jpg (deflated weather balloon slumped on gantry cradle, counterweight resting on floor)",
+    "wide_shot_changed": "r50_room_inflated.jpg (inflated helium balloon pulling counterweight taut to ceiling, exposing engraved brass pressure plaque)",
+    "zoom_spots": [
+      "chart",
+      "gantry",
+      "manifold",
+      "barometer",
+      "door"
+    ],
+    "items": [
+      {
+        "id": "valveWheel",
+        "name_en": "Cast-Iron Valve Handwheel",
+        "name_zh": "铸铁气阀手轮",
+        "found_in": "chart",
+        "used_on": "inspectValve"
+      },
+      {
+        "id": "teflonRing",
+        "name_en": "Copper Seal Gasket",
+        "name_zh": "紫铜密封垫圈",
+        "found_in": "gantry",
+        "used_on": "inspectValve"
+      },
+      {
+        "id": "sealedValve",
+        "name_en": "Sealed Regulator Valve",
+        "name_zh": "密封调压阀轮",
+        "found_in": "combine",
+        "used_on": "manifold"
+      },
+      {
+        "id": "bulkheadKey",
+        "name_en": "Cavern Bulkhead Key",
+        "name_zh": "洞库防爆门钥匙",
+        "found_in": "barometer",
+        "used_on": "door"
+      }
+    ],
+    "toolbox_combines": [
+      {
+        "item_a": "valveWheel",
+        "item_b": "teflonRing",
+        "result": "sealedValve",
+        "mechanic": "Inspect Cast-Iron Valve Handwheel, manually select Copper Seal Gasket from toolbox, and tap valve collar to seat leak-proof helium seal"
+      }
+    ],
+    "two_step_actions": [
+      {
+        "target": "compressed helium regulator manifold",
+        "step1_state": "r50_manifold_valve_in.jpg (Sealed Regulator Valve seated onto helium regulator stem)",
+        "step2_result": "r50_manifold_open.jpg (regulator dialed to 5000 kPa and opened, inflating balloon and hoisting gantry counterweight)"
+      },
+      {
+        "target": "subterranean meteorological bulkhead door",
+        "step1_state": "r50_door_key_in.jpg (Cavern Bulkhead Key inserted into brass escutcheon)",
+        "step2_result": "r50_door_open.jpg (bulkhead door unlatched and swung outward)"
+      }
+    ],
+    "core_puzzles": [
+      {
+        "name": "Ideal-Gas Helium Buoyancy Balance",
+        "type": "Archimedes molar buoyancy & PV=nRT pressure calculation",
+        "clues": [
+          "Gantry Brass Plaque: Cavern standard T = 300 K, P_atm = 100 kPa -> RT = 2500 L*kPa/mol; M_air = 29 g/mol, M_He = 4 g/mol -> net buoyant lift = 25 g per mole of He",
+          "Balloon + radiosonde dry tare mass = 750 g; ceiling counterweight trip-switch requires exact net upward lift = 2250 g; fixed transfer cylinder volume V = 60 L"
+        ],
+        "deduction_steps": "Total gross buoyant lift required = tare (750 g) + counterweight trip force (2250 g) = 3000 g. Dividing by net lift per mole (29 - 4 = 25 g/mol) gives required helium n = 3000 / 25 = 120 mol. By the Ideal Gas Law P = (n * R * T) / V = (120 * 2500) / 60 = 5000 kPa (50 bar). Dialing the regulator to 5000 kPa inflates the balloon precisely to trip the counterweight without bursting.",
+        "exact_solution": "5000"
+      },
+      {
+        "name": "Isobar Pressure Gradient Map & Brass Barometer Release",
+        "type": "Synoptic pressure-gradient computation & ranking",
+        "clues": [
+          "Wall Synoptic Isobar Chart: Four sectors with pressure drops over horizontal spans (gradient G = delta_P / distance in hPa per 100 km): Sector 1 (North) 1004->992 hPa over 300 km; Sector 2 (East) 1012->992 hPa over 200 km; Sector 3 (South) 1008->996 hPa over 150 km; Sector 4 (West) 1000->988 hPa over 240 km",
+          "Raised Counterweight Plaque (revealed after inflating balloon): Low-Pressure Eye = 988 hPa; set Fortin Brass Barometer vernier to [Eye + G1 + G2 + G3 + G4] hPa and set sector vents from steepest to calmest gradient"
+        ],
+        "deduction_steps": "Calculate each sector's gradient G in hPa/100km: Sector 1 = 12/3 = 4.0; Sector 2 = 20/2 = 10.0; Sector 3 = 12/1.5 = 8.0; Sector 4 = 12/2.4 = 5.0. Steepest-to-calmest sector order is uniquely 2-3-4-1 (10.0 > 8.0 > 5.0 > 4.0). Sum of gradients = 4 + 10 + 8 + 5 = 27. Target barometer cistern setting = 988 + 27 = 1015 hPa. Setting 2341 and 1015 releases the mercury cistern catch holding the Cavern Bulkhead Key.",
+        "exact_solution": "1015 / 2341"
+      }
+    ],
+    "walkthrough_order": [
+      "Chart -> collect Cast-Iron Valve Handwheel + inspect 4-sector North Atlantic isobar map",
+      "Gantry -> collect Copper Seal Gasket + read ideal-gas buoyancy plaque",
+      "Toolbox Combine -> inspect Valve Handwheel + manually select Copper Seal Gasket -> Sealed Regulator Valve",
+      "Manifold -> 2-step manual Sealed Valve + dial 5000 kPa -> balloon inflates (wide shot updates), exposing counterweight Eye plaque & freeing barometer pin",
+      "Barometer -> set steepest-to-calmest vents 2341 & Fortin vernier 1015 hPa -> collect Cavern Bulkhead Key",
+      "Door -> 2-step manual Bulkhead Key -> Escape"
+    ],
+    "photo_count": 15,
+    "photo_manifest": [
+      "r50_room_main.jpg",
+      "r50_room_inflated.jpg",
+      "r50_chart_full.jpg",
+      "r50_chart_empty.jpg",
+      "r50_gantry_full.jpg",
+      "r50_gantry_empty.jpg",
+      "r50_manifold_idle.jpg",
+      "r50_manifold_valve_in.jpg",
+      "r50_manifold_open.jpg",
+      "r50_barometer_locked.jpg",
+      "r50_barometer_open.jpg",
+      "r50_barometer_empty.jpg",
+      "r50_door_closed.jpg",
+      "r50_door_key_in.jpg",
+      "r50_door_open.jpg"
+    ]
+  },
+  {
+    "id": 51,
+    "act": 6,
+    "act_name": "Mid-Century Science & Espionage",
+    "difficulty_tier": "Expert",
+    "difficulty_score": 75,
+    "title_en": "The Chancellery Safe Room",
+    "title_zh": "大使馆机密密室",
+    "setting_en": "1966 Vienna diplomatic embassy walnut-paneled safe room with crimson velvet drapes, ambassador's leather desk, desktop Kodak-style microfiche reader, bound diplomatic protocol shelf, and carved marble hearth hiding a cast-iron extraction chute",
+    "setting_zh": "1966年维也纳外交使馆胡桃木护墙板密室，配深红天鹅绒帷幔、大使真皮书桌、桌面缩微胶片阅读器、外交礼宾书架与内藏铁质逃生暗道的雕花大理石壁炉",
+    "lighting_mood": "Warm chandelier shadows over dark walnut -> focused amber microfiche projection glow and lit brick hearth passage",
+    "wide_shot_initial": "r51_room_main.jpg (microfiche viewer dark, cast-iron fireplace backplate sealed shut)",
+    "wide_shot_changed": "r51_room_chute_open.jpg (microfiche viewer glowing amber and cast-iron fireback pivoted inward revealing lit masonry chute)",
+    "zoom_spots": [
+      "desk",
+      "bookshelf",
+      "viewer",
+      "hearth",
+      "chute"
+    ],
+    "items": [
+      {
+        "id": "microficheCard",
+        "name_en": "Diplomatic Microfiche Film",
+        "name_zh": "外交缩微平片",
+        "found_in": "desk",
+        "used_on": "inspectCarrier"
+      },
+      {
+        "id": "glassCarrier",
+        "name_en": "Microfiche Glass Carrier",
+        "name_zh": "缩微玻璃载片夹",
+        "found_in": "hearth",
+        "used_on": "inspectCarrier"
+      },
+      {
+        "id": "loadedMicrofiche",
+        "name_en": "Framed Microfiche Carrier",
+        "name_zh": "装帧缩微载片",
+        "found_in": "combine",
+        "used_on": "viewer"
+      },
+      {
+        "id": "chuteCrank",
+        "name_en": "Iron Flue Ratchet Crank",
+        "name_zh": "烟道棘轮摇柄",
+        "found_in": "hearth",
+        "used_on": "chute"
+      }
+    ],
+    "toolbox_combines": [
+      {
+        "item_a": "glassCarrier",
+        "item_b": "microficheCard",
+        "result": "loadedMicrofiche",
+        "mechanic": "Inspect Microfiche Glass Carrier, manually select Diplomatic Microfiche Film from toolbox, and tap hinged glass platen to sandwich film flat"
+      }
+    ],
+    "two_step_actions": [
+      {
+        "target": "desktop microfiche optical reader",
+        "step1_state": "r51_viewer_loaded.jpg (Framed Microfiche Carrier slid into optical glass platen)",
+        "step2_result": "r51_viewer_lit.jpg (amber halogen lamp powered and focus wheel tuned, projecting 6 diplomatic cable frames)"
+      },
+      {
+        "target": "concealed cast-iron fireplace chute",
+        "step1_state": "r51_chute_crank_in.jpg (Iron Flue Ratchet Crank seated onto square gear arbor behind hearth ash plate)",
+        "step2_result": "r51_chute_open.jpg (crank rotated 180 degrees pivoting cast-iron fireback inward to reveal illuminated extraction chute)"
+      }
+    ],
+    "core_puzzles": [
+      {
+        "name": "Microfiche Cable Classification Filtering",
+        "type": "Multi-attribute optical document filtering & chronological ordering",
+        "clues": [
+          "Desk Dispatch Memo: Filter projected microfiche frames strictly for CLASS: TOP SECRET AND DEST: VIENNA; ignore CONFIDENTIAL or GENEVA/BERN decoys; order valid Page-Line-Word (P-L-W) indices chronologically Mar -> Jun -> Sep -> Dec",
+          "6 projected microfiche frames: [Jun 12 | TOP SECRET | VIENNA -> 27-1-5], [Apr 03 | CONFIDENTIAL | VIENNA -> 14-1-4], [Dec 08 | TOP SECRET | VIENNA -> 68-2-4], [Aug 19 | TOP SECRET | BERN -> 42-2-1], [Mar 04 | TOP SECRET | VIENNA -> 14-2-3], [Sep 22 | TOP SECRET | VIENNA -> 42-3-2]"
+        ],
+        "deduction_steps": "Eliminate Apr 03 (CONFIDENTIAL) and Aug 19 (DEST: BERN). Sort the 4 surviving TOP SECRET VIENNA dispatches chronologically: Mar 04 (14-2-3), Jun 12 (27-1-5), Sep 22 (42-3-2), Dec 08 (68-2-4).",
+        "exact_solution": "14-2-3, 27-1-5, 42-3-2, 68-2-4"
+      },
+      {
+        "name": "Treatise on Vienna Protocol Book-Cipher Lookup",
+        "type": "Page-Line-Word Ottendorf book cipher",
+        "clues": [
+          "Open pages of Treatise on Vienna Protocol on bookshelf (pure space-separated words, 1-indexed):",
+          "Page 14 Line 2: 'Couriers report seven sealed pouches across border checkpoints.'",
+          "Page 27 Line 1: 'Every treaty requires exactly four witnessed wax signatures.'",
+          "Page 42 Line 3: 'Count nine marble tiles beneath the eastern hearth.'",
+          "Page 68 Line 2: 'Pull the iron two times to release chains.'"
+        ],
+        "deduction_steps": "Look up each filtered P-L-W triplet: (14,2,3) = 'seven' (7); (27,1,5) = 'four' (4); (42,3,2) = 'nine' (9); (68,2,4) = 'two' (2). Concatenating in chronological order produces the unique 4-digit hearth mantel code 7492.",
+        "exact_solution": "7492"
+      }
+    ],
+    "walkthrough_order": [
+      "Desk -> collect Diplomatic Microfiche Film + read filtering dispatch memo",
+      "Hearth -> collect Microfiche Glass Carrier from marble mantel",
+      "Toolbox Combine -> inspect Glass Carrier + manually select Microfiche Film -> Framed Microfiche Carrier",
+      "Viewer -> 2-step manual Framed Microfiche -> project 6 cables and filter to 14-2-3, 27-1-5, 42-3-2, 68-2-4",
+      "Bookshelf -> perform Page-Line-Word lookup in Treatise on Vienna Protocol -> seven, four, nine, two -> 7492",
+      "Hearth -> enter 7492 on concealed mantel dial -> open brass cubby -> collect Iron Flue Ratchet Crank",
+      "Chute -> 2-step manual Flue Crank -> pivot cast-iron fireback open (wide shot updates) -> Escape"
+    ],
+    "photo_count": 15,
+    "photo_manifest": [
+      "r51_room_main.jpg",
+      "r51_room_chute_open.jpg",
+      "r51_desk_full.jpg",
+      "r51_desk_empty.jpg",
+      "r51_bookshelf_open.jpg",
+      "r51_viewer_dark.jpg",
+      "r51_viewer_loaded.jpg",
+      "r51_viewer_lit.jpg",
+      "r51_hearth_full.jpg",
+      "r51_hearth_empty.jpg",
+      "r51_hearth_unlocked.jpg",
+      "r51_hearth_cubby_empty.jpg",
+      "r51_chute_closed.jpg",
+      "r51_chute_crank_in.jpg",
+      "r51_chute_open.jpg"
+    ]
+  },
+  {
+    "id": 52,
+    "act": 6,
+    "act_name": "Mid-Century Science & Espionage",
+    "difficulty_tier": "Expert",
+    "difficulty_score": 75,
+    "title_en": "NORAD Sector Four Bunker",
+    "title_zh": "冷战雷达指挥地堡",
+    "setting_en": "1969 reinforced concrete underground radar command bunker with glowing green-phosphor PPI circular CRT radar scope, laminated polar plotting table, dual-operator red acrylic safety-key consoles spaced 2 meters apart, and massive spoked steel blast door",
+    "setting_zh": "1969年钢筋混凝土地下雷达指挥地堡，配绿磷光圆屏PPI雷达显示器、极坐标标绘台、相距两米的双人红色安全钥匙发射台与手轮钢制防爆门",
+    "lighting_mood": "Pulsing crimson DEFCON lockdown klaxon and green CRT glow -> steady emerald BLAST OVERRIDE illumination",
+    "wide_shot_initial": "r52_room_main.jpg (red DEFCON LOCKDOWN beacon lit above sealed blast door, pneumatic locking pin engaged)",
+    "wide_shot_changed": "r52_room_override.jpg (green BLAST DOOR UNLOCKED status bar glowing across dual console, pneumatic blast pin retracted)",
+    "zoom_spots": [
+      "radar",
+      "plotTable",
+      "locker",
+      "dualConsole",
+      "door"
+    ],
+    "items": [
+      {
+        "id": "launchKeyA",
+        "name_en": "Commander Key A",
+        "name_zh": "指挥官A号启动钥匙",
+        "found_in": "radar",
+        "used_on": "dualConsole"
+      },
+      {
+        "id": "extensionRod",
+        "name_en": "Telescoping Linkage Rod",
+        "name_zh": "伸缩机械同步连杆",
+        "found_in": "plotTable",
+        "used_on": "inspectLaunchKeyB"
+      },
+      {
+        "id": "launchKeyB",
+        "name_en": "Deputy Officer Key B",
+        "name_zh": "副官B号启动钥匙",
+        "found_in": "locker",
+        "used_on": "inspectLaunchKeyB"
+      },
+      {
+        "id": "linkedLaunchKey",
+        "name_en": "Linkage-Armed Key B",
+        "name_zh": "连杆联动B号钥匙",
+        "found_in": "combine",
+        "used_on": "dualConsole"
+      }
+    ],
+    "toolbox_combines": [
+      {
+        "item_a": "launchKeyB",
+        "item_b": "extensionRod",
+        "result": "linkedLaunchKey",
+        "mechanic": "Inspect Deputy Officer Key B, manually select Telescoping Linkage Rod from toolbox, and tap slotted lever bow to bridge the 2-meter dual-operator span"
+      }
+    ],
+    "two_step_actions": [
+      {
+        "target": "dual-operator timed launch-key console",
+        "step1_state": "r52_console_keys_in.jpg (Commander Key A and Linkage-Armed Key B seated across stations A & B after entering 15040)",
+        "step2_result": "r52_console_armed.jpg (synchronized dual-turn lever pulled within 2.0-second tolerance, retracting blast door pneumatic lock)"
+      },
+      {
+        "target": "ribbed steel blast door handwheel",
+        "step1_state": "r52_door_unpinned.jpg (retracted pneumatic pin cleared and spoked steel handwheel spun 3 full counter-clockwise turns)",
+        "step2_result": "r52_door_open.jpg (heavy steel blast door hauled open into sunlit exit shaft)"
+      }
+    ],
+    "core_puzzles": [
+      {
+        "name": "Azimuth-Range Polar Intercept Extrapolation",
+        "type": "Polar-to-Cartesian constant-velocity vector extrapolation",
+        "clues": [
+          "PPI CRT Radar Scope (000 deg = North, 090 deg = East): Bogey travels at constant velocity; Sweep T=00 min is at (Range 80 km, Azimuth 000 deg); Sweep T=01 min is at (Range 40 km, Azimuth 060 deg)",
+          "Locker Security Label: Enter 6-digit T=02 min Intercept Vector [Azimuth 3 digits][Range 3 digits]"
+        ],
+        "deduction_steps": "Convert sweeps to Cartesian (x=East, y=North): P0 = (0, 80); P1 = (40*sin60, 40*cos60) = (20*sqrt(3), 20). Velocity per minute v = P1 - P0 = (+20*sqrt(3), -60). At T=02 min: P2 = P1 + v = (40*sqrt(3), -40). Range r2 = sqrt((40*sqrt(3))^2 + (-40)^2) = sqrt(4800 + 1600) = sqrt(6400) = 80 km exact. Azimuth in SE quadrant has sin(theta)=sqrt(3)/2 and cos(theta)=-1/2 -> 120 deg exact. Unique 6-digit intercept code: 120080.",
+        "exact_solution": "120080"
+      },
+      {
+        "name": "Bogey Course Heading & Closest Point of Approach Auth",
+        "type": "Vector bearing & perpendicular closest-approach geometry",
+        "clues": [
+          "Dual-Console Authorization Header: Enter 5-digit [True Course Heading (3 digits)][Closest Point of Approach Range in km (2 digits)] before turning synchronized launch keys",
+          "Velocity vector v = (+20*sqrt(3) km/min East, -60 km/min North); radar origin at (0,0)"
+        ],
+        "deduction_steps": "Compute true course heading from North: East component +20*sqrt(3), South component 60 -> tan(alpha from South) = (20*sqrt(3))/60 = 1/sqrt(3) -> 30 deg East of South = 150 deg exact. Check orthogonality at T=01 min: dot(P1, v) = (20*sqrt(3))*(20*sqrt(3)) + (20)*(-60) = 1200 - 1200 = 0, proving P1 at range 40 km is the exact Closest Point of Approach (CPA). Unique 5-digit auth code: 15040.",
+        "exact_solution": "15040"
+      }
+    ],
+    "walkthrough_order": [
+      "Radar -> collect Commander Key A + record T=00 (80 km, 000 deg) and T=01 (40 km, 060 deg)",
+      "Plot Table -> collect Telescoping Linkage Rod + extrapolate T=02 intercept -> 120 deg, 080 km (120080)",
+      "Locker -> enter 120080 -> collect Deputy Officer Key B",
+      "Toolbox Combine -> inspect Key B + manually select Telescoping Linkage Rod -> Linkage-Armed Key B",
+      "Dual Console -> enter Heading+CPA code 15040 -> 2-step manual Commander Key A & Linkage-Armed Key B simultaneous sync turn -> wide shot switches to green override",
+      "Door -> 2-step spin steel blast wheel & haul blast door open -> Escape"
+    ],
+    "photo_count": 15,
+    "photo_manifest": [
+      "r52_room_main.jpg",
+      "r52_room_override.jpg",
+      "r52_radar_full.jpg",
+      "r52_radar_empty.jpg",
+      "r52_plot_full.jpg",
+      "r52_plot_empty.jpg",
+      "r52_locker_locked.jpg",
+      "r52_locker_open.jpg",
+      "r52_locker_empty.jpg",
+      "r52_console_locked.jpg",
+      "r52_console_keys_in.jpg",
+      "r52_console_armed.jpg",
+      "r52_door_locked.jpg",
+      "r52_door_unpinned.jpg",
+      "r52_door_open.jpg"
+    ]
+  },
+  {
+    "id": 53,
+    "act": 6,
+    "act_name": "Mid-Century Science & Espionage",
+    "difficulty_tier": "Expert",
+    "difficulty_score": 76,
+    "title_en": "The Wilson Cloud Chamber",
+    "title_zh": "复古粒子云室实验室",
+    "setting_en": "1958 university basement nuclear physics laboratory with circular Wilson cloud chamber between brass Helmholtz magnet coils, vintage yellow Geiger-Muller counter bench, progressive shielding plate rack, and heavy lead-lined isotope safe",
+    "setting_zh": "1958年大学地下核物理实验室，配黄铜亥姆霍兹线圈间的圆形威尔逊云室、复古黄色盖革计数器台、渐进辐射屏蔽板架与重型铅衬同位素保险柜",
+    "lighting_mood": "Dark basement workbench with yellow Geiger dial glow -> vivid blue-white arc lamp illuminating white vapor particle tracks",
+    "wide_shot_initial": "r53_room_main.jpg (cloud chamber dark with Helmholtz coils unpowered, heavy lead isotope safe shut)",
+    "wide_shot_changed": "r53_room_magnet_on.jpg (cloud chamber brilliantly illuminated with curved vapor tracks, Helmholtz coil indicator lit)",
+    "zoom_spots": [
+      "rack",
+      "geiger",
+      "chamber",
+      "safe",
+      "door"
+    ],
+    "items": [
+      {
+        "id": "coilFuse",
+        "name_en": "Ceramic Coil Fuse",
+        "name_zh": "陶瓷高压线圈保险丝",
+        "found_in": "rack",
+        "used_on": "inspectFuse"
+      },
+      {
+        "id": "copperBusbar",
+        "name_en": "Copper Terminal Busbar",
+        "name_zh": "紫铜励磁汇流排",
+        "found_in": "geiger",
+        "used_on": "inspectFuse"
+      },
+      {
+        "id": "magnetBridge",
+        "name_en": "Fused Helmholtz Power Bridge",
+        "name_zh": "亥姆霍兹励磁桥",
+        "found_in": "combine",
+        "used_on": "chamber"
+      },
+      {
+        "id": "leadExitKey",
+        "name_en": "Shielded Lab Master Key",
+        "name_zh": "核物理实验室总钥匙",
+        "found_in": "safe",
+        "used_on": "door"
+      }
+    ],
+    "toolbox_combines": [
+      {
+        "item_a": "coilFuse",
+        "item_b": "copperBusbar",
+        "result": "magnetBridge",
+        "mechanic": "Inspect Ceramic Coil Fuse, manually select Copper Terminal Busbar from toolbox, and tap brass fuse clips to assemble Fused Helmholtz Power Bridge"
+      }
+    ],
+    "two_step_actions": [
+      {
+        "target": "Helmholtz magnet coil knife-switch terminal",
+        "step1_state": "r53_chamber_bridge_in.jpg (Fused Helmholtz Power Bridge clamped onto coil binding posts)",
+        "step2_result": "r53_chamber_lit.jpg (knife switch thrown, energizing inward B-field and arc lamp to reveal numbered particle tracks 2, 4, 7, 9)"
+      },
+      {
+        "target": "radiation-shielded steel laboratory door",
+        "step1_state": "r53_door_key_in.jpg (Shielded Lab Master Key inserted into lead-clad door cylinder)",
+        "step2_result": "r53_door_open.jpg (bolt retracted and heavy steel laboratory door opened)"
+      }
+    ],
+    "core_puzzles": [
+      {
+        "name": "Magnetic Curvature Lorentz Charge/Mass Sorting",
+        "type": "Lorentz force right-hand rule & radius-to-m/q classification",
+        "clues": [
+          "Cloud Chamber Plaque: Uniform magnetic field B points INTO the chamber (X); particles enter from bottom moving UPWARD (+y); Lorentz force F = q(v x B) deflects POSITIVE charges LEFT and NEGATIVE charges RIGHT; cyclotron radius r = mv / (|q|B) scales with m/|q|",
+          "Illuminated vapor tracks: Track #9 curves LEFT with wide thick arc (r = 8 cm); Track #4 curves LEFT with medium arc (r = 4 cm, half of #9); Track #7 curves RIGHT with tight thin arc (r = 2 cm); Track #2 shows an invisible straight path splitting into a symmetric V-shaped electron-positron pair fork"
+        ],
+        "deduction_steps": "Match each numbered track to its particle species: Track #7 bends RIGHT (negative) -> Beta-minus electron (beta-). Track #2 produces a neutral pair-production V-fork -> Gamma ray (gamma). Both #4 and #9 bend LEFT (positive); since an alpha particle (m=4, q=+2 -> m/q=2) has exactly twice the cyclotron radius of a proton (m=1, q=+1 -> m/q=1) at matched velocity, Track #9 (r=8 cm) = Alpha (alpha) and Track #4 (r=4 cm) = Proton (p+).",
+        "exact_solution": "9=Alpha, 4=Proton, 7=Beta-, 2=Gamma"
+      },
+      {
+        "name": "Geiger-Muller Shielding Penetration Order",
+        "type": "Nuclear attenuation physics & cross-reference ordering",
+        "clues": [
+          "Geiger Shielding Log (counts per minute behind progressive barriers; stopped threshold < 50 CPM): Alpha (5 MeV) drops to 15 CPM behind 0.1 mm Paper; Proton (10 MeV) penetrates Paper (1900 CPM) and drops to 16 CPM behind 1 mm Aluminum; Beta- (3 MeV) penetrates 1 mm Al (1400 CPM) and drops to 18 CPM behind 5 mm Copper; Gamma (1.3 MeV) penetrates Paper, Al, and Cu, dropping to 24 CPM behind 50 mm Lead",
+          "Lead Isotope Safe Dial Instruction: Enter the 4 cloud-chamber Track Numbers in order of INCREASING shielding required to stop them (Paper -> 1 mm Al -> 5 mm Cu -> 50 mm Pb)"
+        ],
+        "deduction_steps": "Order the four species by stopping barrier from weakest to most penetrating: 1st Paper -> Alpha (Track #9); 2nd 1 mm Aluminum -> 10 MeV Proton (Track #4); 3rd 5 mm Copper -> 3 MeV Beta- (Track #7); 4th 50 mm Lead -> 1.3 MeV Gamma (Track #2). Combining Track Numbers gives the unique 4-digit lead safe code 9472.",
+        "exact_solution": "9472"
+      }
+    ],
+    "walkthrough_order": [
+      "Rack -> collect Ceramic Coil Fuse + read progressive Geiger CPM shielding log",
+      "Geiger -> collect Copper Terminal Busbar + verify barrier thickness thresholds",
+      "Toolbox Combine -> inspect Ceramic Coil Fuse + manually select Copper Terminal Busbar -> Fused Helmholtz Power Bridge",
+      "Chamber -> 2-step manual Power Bridge -> energize B-field & arc lamp (wide shot updates) -> classify tracks #9 (Alpha), #4 (Proton), #7 (Beta-), #2 (Gamma)",
+      "Safe -> cross-reference Paper->Al->Cu->Pb shielding order -> dial 9472 -> collect Shielded Lab Master Key",
+      "Door -> 2-step manual Master Key -> Escape"
+    ],
+    "photo_count": 15,
+    "photo_manifest": [
+      "r53_room_main.jpg",
+      "r53_room_magnet_on.jpg",
+      "r53_rack_full.jpg",
+      "r53_rack_empty.jpg",
+      "r53_geiger_full.jpg",
+      "r53_geiger_empty.jpg",
+      "r53_chamber_dark.jpg",
+      "r53_chamber_bridge_in.jpg",
+      "r53_chamber_lit.jpg",
+      "r53_safe_locked.jpg",
+      "r53_safe_open.jpg",
+      "r53_safe_empty.jpg",
+      "r53_door_closed.jpg",
+      "r53_door_key_in.jpg",
+      "r53_door_open.jpg"
+    ]
+  },
+  {
+    "id": 54,
+    "act": 6,
+    "act_name": "Mid-Century Science & Espionage",
+    "difficulty_tier": "Expert",
+    "difficulty_score": 76,
+    "title_en": "Permafrost Seed Cryo-Vault",
+    "title_zh": "北极冻土种子低温库",
+    "setting_en": "Sub-permafrost Svalbard-inspired Arctic botanical seed cryo-vault with frosted brushed-aluminum 4x4 specimen drawer bays, blue-white LED cryo-thermostat, wall de-icer junction box, and frost-encrusted insulated blast hatch",
+    "setting_zh": "斯瓦尔巴群岛风格的永冻层北极植物种子低温库，配覆霜拉丝铝4x4标本抽屉阵、蓝白LED低温温控仪、除霜接线箱与结满厚霜的保温防爆舱门",
+    "lighting_mood": "Crisp glacial cyan frost lighting -> glowing amber de-icer coils melting frost into shimmering condensation droplets",
+    "wide_shot_initial": "r54_room_main.jpg (thick white rime frost sealing cryo blast door and badge reader, red vault lockout LEDs)",
+    "wide_shot_changed": "r54_room_defrosted.jpg (glowing amber de-icer coils around thawed blast door seam, emerald LEDs across 4x4 seed array)",
+    "zoom_spots": [
+      "cryoBench",
+      "thermostat",
+      "seedGrid",
+      "heater",
+      "door"
+    ],
+    "items": [
+      {
+        "id": "batteryPack",
+        "name_en": "24V Cryo Lithium Battery",
+        "name_zh": "24V耐寒锂电池组",
+        "found_in": "cryoBench",
+        "used_on": "inspectHeater"
+      },
+      {
+        "id": "heatCartridge",
+        "name_en": "Thermal De-Icer Cartridge",
+        "name_zh": "电热除霜芯",
+        "found_in": "thermostat",
+        "used_on": "inspectHeater"
+      },
+      {
+        "id": "poweredDeicer",
+        "name_en": "Powered Thermal De-Icer",
+        "name_zh": "通电除霜装置",
+        "found_in": "combine",
+        "used_on": "heater"
+      },
+      {
+        "id": "vaultKeycard",
+        "name_en": "Cryo-Override Keycard",
+        "name_zh": "低温库门禁卡",
+        "found_in": "seedGrid",
+        "used_on": "door"
+      }
+    ],
+    "toolbox_combines": [
+      {
+        "item_a": "heatCartridge",
+        "item_b": "batteryPack",
+        "result": "poweredDeicer",
+        "mechanic": "Inspect Thermal De-Icer Cartridge, manually select 24V Cryo Lithium Battery from toolbox, and tap insulated terminal socket to power the de-icer"
+      }
+    ],
+    "two_step_actions": [
+      {
+        "target": "wall door-seal thermal de-icer junction",
+        "step1_state": "r54_heater_plugged.jpg (Powered Thermal De-Icer clamped into door-frame bus socket)",
+        "step2_result": "r54_room_defrosted.jpg (amber toggle flipped, melting permafrost ice crust off the blast door card reader)"
+      },
+      {
+        "target": "thawed insulated cryo blast door",
+        "step1_state": "r54_door_card_in.jpg (Cryo-Override Keycard inserted into thawed steel card reader)",
+        "step2_result": "r54_door_open.jpg (pneumatic compression seal released and heavy insulated vault hatch opened)"
+      }
+    ],
+    "core_puzzles": [
+      {
+        "name": "Celsius-Kelvin Preservation Threshold Calibration",
+        "type": "Absolute temperature scale conversion & relational offset",
+        "clues": [
+          "Cryo-Bench Preservation Protocol (brass nameplate uses integer Kelvin standard K = C + 273):",
+          "Chamber 1 (Seed Bay) must hold exactly 18 deg C below freezing (0 deg C); Chamber 2 (Buffer Lock) must be 15 deg C warmer than Seed Bay; Chamber 3 (De-Icer Coil) must reach 39 deg C above freezing to fracture permafrost rime"
+        ],
+        "deduction_steps": "Compute each target in Celsius then convert via K = C + 273: Seed Bay = -18 C -> -18 + 273 = 255 K; Buffer Lock = -18 + 15 = -3 C -> -3 + 273 = 270 K; De-Icer Coil = +39 C -> 39 + 273 = 312 K. Dialing 255 / 270 / 312 K unlocks the thermostat thermal-probe compartment.",
+        "exact_solution": "255-270-312"
+      },
+      {
+        "name": "4x4 Orthogonal-Quadrant Latin Square Seed-Drawer Grid",
+        "type": "Constraint-satisfaction 4x4 Latin square with 2x2 sub-quadrant rule",
+        "clues": [
+          "Four heritage grains — Wheat (W), Rye (R), Barley (B), Oats (O) — must appear exactly once in every row, every column, AND every 2x2 aluminum quadrant",
+          "Six bolted specimen drawers are fixed in place (1-indexed Row,Col): (1,1)=W, (1,4)=O, (2,1)=R, (2,3)=W, (3,3)=O, (4,2)=R"
+        ],
+        "deduction_steps": "Force Wheat (W): present in (1,1) & (2,3), leaving Col 2 & Col 4 in Rows 3-4; since (4,2)=R, (3,2)=W and (4,4)=W. Force Oats (O): present in (1,4) & (3,3), so in top-left quadrant Row 1 has O and (2,1)=R -> (2,2)=O, leaving (4,1)=O. Force Rye (R): present in (2,1) & (4,2), so in Row 1 only (1,3)=R is open (since (1,4)=O), forcing (3,4)=R. Barley (B) uniquely fills the final four drawers (1,2), (2,4), (3,1), (4,3). Unique completed grid: Row 1 [W B R O], Row 2 [R O W B], Row 3 [B W O R], Row 4 [O R B W].",
+        "exact_solution": "WBRO / ROWB / BWOR / ORBW"
+      }
+    ],
+    "walkthrough_order": [
+      "Cryo Bench -> collect 24V Cryo Lithium Battery + read Celsius-Kelvin and Latin-square protocols",
+      "Thermostat -> enter 255 K / 270 K / 312 K -> collect Thermal De-Icer Cartridge",
+      "Toolbox Combine -> inspect Heat Cartridge + manually select Lithium Battery -> Powered Thermal De-Icer",
+      "Heater -> 2-step manual Powered De-Icer -> melt blast-door permafrost seal (wide shot updates)",
+      "Seed Grid -> solve unique 4x4 Latin-quadrant drawer grid (WBRO/ROWB/BWOR/ORBW) -> collect Cryo-Override Keycard",
+      "Door -> 2-step manual Keycard on thawed reader -> Escape"
+    ],
+    "photo_count": 15,
+    "photo_manifest": [
+      "r54_room_main.jpg",
+      "r54_room_defrosted.jpg",
+      "r54_bench_full.jpg",
+      "r54_bench_empty.jpg",
+      "r54_thermo_locked.jpg",
+      "r54_thermo_open.jpg",
+      "r54_thermo_empty.jpg",
+      "r54_grid_locked.jpg",
+      "r54_grid_open.jpg",
+      "r54_grid_empty.jpg",
+      "r54_heater_off.jpg",
+      "r54_heater_plugged.jpg",
+      "r54_door_frosted.jpg",
+      "r54_door_card_in.jpg",
+      "r54_door_open.jpg"
+    ]
+  },
+  {
+    "id": 55,
+    "act": 6,
+    "act_name": "Mid-Century Science & Espionage",
+    "difficulty_tier": "Expert",
+    "difficulty_score": 77,
+    "title_en": "The Rain-Slicked Casefile",
+    "title_zh": "1940年代黑色电影侦探事务所",
+    "setting_en": "1947 rainy Los Angeles noir private detective's office with frosted-glass corridor door, metal venetian blinds over amber neon streetlamp, mahogany desk with indented legal pad, pinboard evidence wall, and locked oak filing cabinet",
+    "setting_zh": "1947年雨夜洛杉矶黑色电影私家侦探事务所，配磨砂玻璃走廊门、透入琥珀霓虹灯光的金属百叶窗、带压痕便签纸的红木书桌、软木案情板与橡木档案柜",
+    "lighting_mood": "Moody rain-streaked shadows in near-darkness -> crisp 45-degree amber neon venetian-blind light bars slicing across caseboard",
+    "wide_shot_initial": "r55_room_main.jpg (metal venetian blinds tilted shut blocking amber neon streetlamp, cork caseboard dim)",
+    "wide_shot_changed": "r55_room_blinds_aligned.jpg (venetian blinds locked at 45 degrees projecting sharp amber neon stripes across opposite caseboard)",
+    "zoom_spots": [
+      "desk",
+      "blinds",
+      "board",
+      "cabinet",
+      "door"
+    ],
+    "items": [
+      {
+        "id": "indentedPad",
+        "name_en": "Indented Legal Notepad",
+        "name_zh": "压痕黄色便签纸",
+        "found_in": "desk",
+        "used_on": "inspectPad"
+      },
+      {
+        "id": "charcoalPencil",
+        "name_en": "4B Drafting Charcoal Pencil",
+        "name_zh": "4B软炭绘图铅笔",
+        "found_in": "board",
+        "used_on": "inspectPad"
+      },
+      {
+        "id": "revealedMemo",
+        "name_en": "Shaded Carbon-Impression Memo",
+        "name_zh": "显影炭笔压痕便条",
+        "found_in": "combine",
+        "used_on": "blinds"
+      },
+      {
+        "id": "officeExitKey",
+        "name_en": "Corridor Office Key",
+        "name_zh": "事务所走廊钥匙",
+        "found_in": "cabinet",
+        "used_on": "door"
+      }
+    ],
+    "toolbox_combines": [
+      {
+        "item_a": "indentedPad",
+        "item_b": "charcoalPencil",
+        "result": "revealedMemo",
+        "mechanic": "Inspect Indented Legal Notepad, manually select 4B Drafting Charcoal Pencil from toolbox, and rub sideways across the sheet to lift hidden carbon-impression instructions"
+      }
+    ],
+    "two_step_actions": [
+      {
+        "target": "metal venetian blind cord cleat & tilt dial",
+        "step1_state": "r55_blinds_unhooked.jpg (brass blind cord unhooked from wall cleat to free slat tilt mechanism)",
+        "step2_result": "r55_board_lit.jpg (slats angled to 45 degrees, aligning amber neon bars across corkboard to frame digits 8-3-1-6)"
+      },
+      {
+        "target": "frosted-glass detective corridor door",
+        "step1_state": "r55_door_key_in.jpg (Corridor Office Key inserted into brass night-latch cylinder)",
+        "step2_result": "r55_door_open.jpg (night-latch turned and frosted-glass office door swung into rainy hallway)"
+      }
+    ],
+    "core_puzzles": [
+      {
+        "name": "Carbon-Paper Pencil Rubbing & Venetian-Blind Shadow Alignment",
+        "type": "Forensic impression recovery & optical angle projection",
+        "clues": [
+          "Rubbed Legal Notepad reveals: 'SLAT ANGLE = 45 DEG - READ ONLY AMBER LIT BANDS TOP TO BOTTOM - SKIP RED-PINNED DECOYS'",
+          "At 45 degrees on corkboard, neon shadow bars mask distractions and highlight 6 digits: two pinned in red (4, 9) and four unpinned digits inside amber lit strips from top to bottom (8, 3, 1, 6)"
+        ],
+        "deduction_steps": "Set venetian blinds strictly to 45 degrees so neon light bands align horizontally with the corkboard grid. Discard red-pinned decoy digits 4 and 9, reading the four amber-lit digits top to bottom: 8-3-1-6 -> 8316, unlocking the top dossier drawer of the oak cabinet.",
+        "exact_solution": "8316"
+      },
+      {
+        "name": "Witness Timeline Contradiction Deduction",
+        "type": "Chronological alibi verification & multi-log contradiction",
+        "clues": [
+          "Hard Evidence Exhibits on corkboard (Pier/Dock 4 heist window 10:00-10:15 PM): [Exhibit #2 Ferry Manifest: only ferry departs Dock 4 at 9:45 PM, arrives Midtown 10:05 PM]; [Exhibit #7 Drawbridge Log: bridge RAISED/impassable 9:50-10:25 PM]; [Exhibit #5 Switchboard Slip: Dock 4 payphone called Midtown Hotel 10:02-10:07 PM]; [Exhibit #3 Weather Report: citywide rain began 10:10 PM]; [Exhibit #6 Hotel Register: Arthur checked in at 9:30 PM & stayed in lobby]",
+          "Sworn Affidavits (from 8316 drawer): Victor (#1) took 9:45 ferry and reached Midtown Hotel dry at 10:08; Clara (#4) stayed in Midtown Hotel from 9:55 and answered the 10:02-10:07 call; Arthur (#8) sat in hotel lobby from 9:30; Hugo (#9) claims he drove across the Drawbridge out of Dock 4 at 10:05 right after rain started at 10:00 and reached Midtown at 10:12",
+          "Strongbox Plaque: Enter the 3 Exhibit Numbers that refute the lying witness in chronological order of their start times, followed by the Liar's Suspect Number"
+        ],
+        "deduction_steps": "Verify all 4 statements: Victor's 9:45 ferry arrival (10:05) and dry entry (10:08 < 10:10 rain) check out; Clara's 10:02-10:07 call matches Switchboard Slip #5; Arthur matches Register #6. Hugo (#9) is uniquely caught in a triple contradiction: (1) Drawbridge Log #7 proves bridge was raised at 9:50-10:25 PM; (2) Switchboard Slip #5 at 10:02 proves a Dock 4 accomplice/caller was still trapped at Dock 4; (3) Weather Report #3 proves rain began at 10:10 PM, not 10:00 PM. Ordering the 3 refuting exhibits chronologically (9:50 -> #7, 10:02 -> #5, 10:10 -> #3) plus Hugo's ID (#9) yields 7539.",
+        "exact_solution": "7539"
+      }
+    ],
+    "walkthrough_order": [
+      "Desk -> collect Indented Legal Notepad",
+      "Board -> collect 4B Drafting Charcoal Pencil + inspect evidence exhibits",
+      "Toolbox Combine -> inspect Notepad + manually select 4B Charcoal Pencil -> rub to lift 45-degree blind clue",
+      "Blinds -> 2-step unhook cord cleat & tilt slats to 45 degrees (wide shot updates) -> Board reveals amber-lit 8316",
+      "Cabinet -> open top drawer with 8316 -> read 4 witness affidavits -> deduce Hugo (#9) refuted by Exhibits #7, #5, #3 -> dial 7539 on inner strongbox -> collect Corridor Office Key",
+      "Door -> 2-step manual Office Key -> Escape"
+    ],
+    "photo_count": 15,
+    "photo_manifest": [
+      "r55_room_main.jpg",
+      "r55_room_blinds_aligned.jpg",
+      "r55_desk_full.jpg",
+      "r55_desk_empty.jpg",
+      "r55_blinds_closed.jpg",
+      "r55_blinds_unhooked.jpg",
+      "r55_board_full.jpg",
+      "r55_board_empty.jpg",
+      "r55_board_lit.jpg",
+      "r55_cabinet_locked.jpg",
+      "r55_cabinet_open.jpg",
+      "r55_cabinet_empty.jpg",
+      "r55_door_closed.jpg",
+      "r55_door_key_in.jpg",
+      "r55_door_open.jpg"
+    ]
+  },
+  {
+    "id": 56,
+    "act": 6,
+    "act_name": "Mid-Century Science & Espionage",
+    "difficulty_tier": "Expert",
+    "difficulty_score": 77,
+    "title_en": "Studio B Control Room",
+    "title_zh": "1970年代模拟录音棚控制室",
+    "setting_en": "1974 cedar-slat analog recording control room with 8-channel walnut mixing console and glowing amber VU meters, Studer 2-inch master tape deck, quarter-inch TRS patch-bay matrix, outboard compressor rack, and heavy acoustic airlock door",
+    "setting_zh": "1974年雪松木条声学控制室，配八通道胡桃木调音台与琥珀色VU电平表、两英寸母带盘式机、6.35mm跳线矩阵板、机架压限器与重型隔音气密门",
+    "lighting_mood": "Warm tungsten dimmers and glowing red ON AIR lockdown lamp -> extinguished ON AIR light and green acoustic airlock status",
+    "wide_shot_initial": "r56_room_main.jpg (red ON AIR - LOCKDOWN light illuminated over acoustic door, patch bay disconnected)",
+    "wide_shot_changed": "r56_room_unlocked.jpg (ON AIR warning extinguished, amber VU meter bridge peaking cleanly, door relay lamp green)",
+    "zoom_spots": [
+      "tapeDeck",
+      "console",
+      "rack",
+      "patchBay",
+      "door"
+    ],
+    "items": [
+      {
+        "id": "bareCable",
+        "name_en": "Shielded Audio Cable",
+        "name_zh": "屏蔽音频线",
+        "found_in": "tapeDeck",
+        "used_on": "inspectCable"
+      },
+      {
+        "id": "trsPlug",
+        "name_en": "Brass 1/4-Inch TRS Plug",
+        "name_zh": "黄铜6.35mm音频插头",
+        "found_in": "rack",
+        "used_on": "inspectCable"
+      },
+      {
+        "id": "repairedPatchCable",
+        "name_en": "Soldered TRS Patch Cable",
+        "name_zh": "修复6.35mm跳线",
+        "found_in": "combine",
+        "used_on": "patchBay"
+      },
+      {
+        "id": "studioKey",
+        "name_en": "Acoustic Airlock Key",
+        "name_zh": "隔音气密门钥匙",
+        "found_in": "patchBay",
+        "used_on": "door"
+      }
+    ],
+    "toolbox_combines": [
+      {
+        "item_a": "bareCable",
+        "item_b": "trsPlug",
+        "result": "repairedPatchCable",
+        "mechanic": "Inspect Shielded Audio Cable, manually select Brass 1/4-Inch TRS Plug from toolbox, and tap stripped copper leads to crimp and lock the Soldered TRS Patch Cable"
+      }
+    ],
+    "two_step_actions": [
+      {
+        "target": "analog TT patch-bay matrix & compressor threshold",
+        "step1_state": "r56_patch_wired.jpg (Soldered TRS Patch Cable completes the 4-cable chain TAPE->PREAMP->EQ->COMP->LOCK)",
+        "step2_result": "r56_patch_triggered.jpg (compressor threshold dialed to +18 dB, tripping door relay and popping Acoustic Airlock Key tray)"
+      },
+      {
+        "target": "heavy acoustic studio airlock door",
+        "step1_state": "r56_door_key_in.jpg (Acoustic Airlock Key inserted into soundproof deadbolt)",
+        "step2_result": "r56_door_open.jpg (acoustic compression lever dropped and heavy studio door swung open)"
+      }
+    ],
+    "core_puzzles": [
+      {
+        "name": "Multi-Track Fader Isolation & VU-Meter Decibel Sum",
+        "type": "Channel solo-filtering & additive gain calculation",
+        "clues": [
+          "Tape Deck Engineer Sheet: Solo each of the 8 mixing console tracks to inspect its visual bus-tag readout (NOISE vs CARRIER) and peak VU gain; Rack Lock = the 4 CARRIER channel numbers in ascending order; Compressor Trigger Threshold = sum of the 4 CARRIER track dB gains",
+          "Console Solo Readouts: Ch1 Drums [NOISE, +4 dB]; Ch2 Bass [CARRIER, +3 dB]; Ch3 Guitar [NOISE, +5 dB]; Ch4 Synth [CARRIER, +6 dB]; Ch5 Organ [NOISE, +3 dB]; Ch6 Vocal [CARRIER, +5 dB]; Ch7 Strings [CARRIER, +4 dB]; Ch8 Room Mic [NOISE, +2 dB]"
+        ],
+        "deduction_steps": "Mute all four NOISE tracks (1, 3, 5, 8) and isolate the four CARRIER channels: Ch 2, Ch 4, Ch 6, Ch 7 -> ordered 4-digit outboard rack code 2467. Sum the four isolated CARRIER VU-meter gains: +3 + 6 + 5 + 4 = +18 dB exactly.",
+        "exact_solution": "2467 / +18 dB"
+      },
+      {
+        "name": "Patch-Bay Signal Chain Jack Routing",
+        "type": "Directed acyclic signal-flow routing with constraint exclusion",
+        "clues": [
+          "Outboard Rack Signal-Flow Diagram (6 OUT jacks top row, 6 IN jacks bottom row: TAPE, PREAMP, EQ, COMP, REVERB, BUS, LOCK) using exactly 4 patch cables (3 loose + 1 repaired):",
+          "Constraints: (1) Signal originates at TAPE OUT and must terminate at LOCK IN; (2) PREAMP must immediately follow TAPE; (3) EQ must precede COMP so compression acts on equalized tone; (4) REVERB and BUS must remain bypassed because wet ambience corrupts the trigger tone; (5) COMP threshold dial must match the summed isolated CARRIER VU gain (+18 dB)"
+        ],
+        "deduction_steps": "Starting from TAPE OUT and excluding REVERB and BUS leaves exactly 3 intermediate processors (PREAMP, EQ, COMP). Constraint 2 forces TAPE OUT -> PREAMP IN; Constraint 3 forces PREAMP OUT -> EQ IN -> EQ OUT -> COMP IN; Constraint 1 closes the 4-cable chain with COMP OUT -> LOCK IN. Setting compressor threshold to +18 dB trips the acoustic release relay.",
+        "exact_solution": "TAPE->PREAMP->EQ->COMP->LOCK @ +18 dB"
+      }
+    ],
+    "walkthrough_order": [
+      "Tape Deck -> collect Shielded Audio Cable + read Engineer Track Sheet",
+      "Console -> solo channels 1-8 to isolate CARRIER tracks (Ch 2, 4, 6, 7 -> 2467) and sum VU gain (3+6+5+4 = +18 dB)",
+      "Rack -> enter 2467 -> collect Brass 1/4-Inch TRS Plug + Signal-Flow Diagram",
+      "Toolbox Combine -> inspect Shielded Cable + manually select TRS Plug -> Soldered TRS Patch Cable",
+      "Patch Bay -> 2-step manual Patch Cable wiring TAPE->PREAMP->EQ->COMP->LOCK & dial +18 dB (wide shot clears ON AIR) -> collect Acoustic Airlock Key",
+      "Door -> 2-step manual Airlock Key -> Escape"
+    ],
+    "photo_count": 15,
+    "photo_manifest": [
+      "r56_room_main.jpg",
+      "r56_room_unlocked.jpg",
+      "r56_tapedeck_full.jpg",
+      "r56_tapedeck_empty.jpg",
+      "r56_console_idle.jpg",
+      "r56_rack_locked.jpg",
+      "r56_rack_open.jpg",
+      "r56_rack_empty.jpg",
+      "r56_patch_incomplete.jpg",
+      "r56_patch_wired.jpg",
+      "r56_patch_triggered.jpg",
+      "r56_patch_empty.jpg",
+      "r56_door_closed.jpg",
+      "r56_door_key_in.jpg",
+      "r56_door_open.jpg"
+    ]
+  },
+  {
+    "id": 57,
+    "act": 7,
+    "act_name": "Luxury Hospitality, Culinary & Artisanal Suites",
+    "difficulty_tier": "Expert",
+    "difficulty_score": 78,
+    "title_en": "Atelier Saint-Honore",
+    "title_zh": "巴黎高定裁缝工坊",
+    "setting_en": "Rue Saint-Honore Parisian haute couture atelier with tall Haussmann windows, sheer voile drapes, oak pattern-cutting table, bespoke linen mannequin in velvet bodice, gilded mirror vanity, and paneled French salon exit door",
+    "setting_zh": "巴黎圣奥诺雷街高级定制裁缝工坊，配奥斯曼落地窗与薄纱帘、橡木裁剪台、身着丝绒紧身胸衣的亚麻人台、鎏金试衣镜台与法式雕花沙龙门",
+    "lighting_mood": "Soft Parisian morning light diffused through voile curtains -> golden gleam inside split mahogany couture mannequin",
+    "wide_shot_initial": "r57_room_main.jpg (velvet couture bodice fastened seamlessly on central linen mannequin, gilded sewing cabinet shut)",
+    "wide_shot_changed": "r57_room_mannequin_open.jpg (central mannequin mahogany bust split open along concealed brass seam revealing crimson velvet key recess)",
+    "zoom_spots": [
+      "table",
+      "mirror",
+      "cabinet",
+      "mannequin",
+      "door"
+    ],
+    "items": [
+      {
+        "id": "ivoryHookTip",
+        "name_en": "Ivory Clasp Hook Blade",
+        "name_zh": "象牙暗扣钩头",
+        "found_in": "table",
+        "used_on": "inspectHook"
+      },
+      {
+        "id": "ebonyHandle",
+        "name_en": "Turned Ebony Ferrule Handle",
+        "name_zh": "黑檀木旋纹握柄",
+        "found_in": "cabinet",
+        "used_on": "inspectHook"
+      },
+      {
+        "id": "corsetClaspKey",
+        "name_en": "Couture Bust Clasp Tool",
+        "name_zh": "高定胸衣暗扣起子",
+        "found_in": "combine",
+        "used_on": "mannequin"
+      },
+      {
+        "id": "atelierKey",
+        "name_en": "Gilded Atelier Salon Key",
+        "name_zh": "鎏金工坊沙龙钥匙",
+        "found_in": "mannequin",
+        "used_on": "door"
+      }
+    ],
+    "toolbox_combines": [
+      {
+        "item_a": "ivoryHookTip",
+        "item_b": "ebonyHandle",
+        "result": "corsetClaspKey",
+        "mechanic": "Inspect Ivory Clasp Hook Blade, manually select Turned Ebony Ferrule Handle from toolbox, and tap brass collar to assemble Couture Bust Clasp Tool"
+      }
+    ],
+    "two_step_actions": [
+      {
+        "target": "hidden couture mannequin bust clasp",
+        "step1_state": "r57_mannequin_hook_in.jpg (4 metric brass dials set to 94-66-61-38 cm and Couture Bust Clasp Tool slipped beneath corset bone)",
+        "step2_result": "r57_mannequin_open.jpg (concealed brass clasp levered open, splitting mahogany bust to expose Gilded Atelier Salon Key)"
+      },
+      {
+        "target": "paneled French salon exit door",
+        "step1_state": "r57_door_key_in.jpg (Gilded Atelier Salon Key inserted into ornate bronze keyhole)",
+        "step2_result": "r57_door_open.jpg (French salon door unbolted and swung outward)"
+      }
+    ],
+    "core_puzzles": [
+      {
+        "name": "Dressmaker Pattern Notch Alignment",
+        "type": "Spatial seam-notch matching & split-numeral reconstruction",
+        "clues": [
+          "Four kraft-paper couture pattern pieces on oak cutting table carry standard tailoring balance notches: Single Notch (Bust), Double Notch (Waist), Triple Notch (Sleeve), Diamond Dart (Shoulder)",
+          "Cabinet Brass Tag: Align matching seam notches edge-to-edge to join split half-digits along each seam allowance; Cabinet Code = [Bust in inches][Waist in inches]"
+        ],
+        "deduction_steps": "Match each pattern edge strictly by notch symbol: Single Notch joins 3+7 -> Bust 37 in; Double Notch joins 2+6 -> Waist 26 in; Triple Notch joins 2+4 -> Sleeve 24 in; Diamond Dart joins 1+5 -> Shoulder 15 in. Concatenating Bust and Waist inches gives the unique 4-digit cabinet code 3726.",
+        "exact_solution": "3726"
+      },
+      {
+        "name": "Tailor's Tape Inch-to-Centimeter Metric Conversion",
+        "type": "Imperial-to-metric precision scaling (1 in = 2.54 cm)",
+        "clues": [
+          "Mirror Vanity Maison Spec Card (beside hanging dual-face linen tailor's tape showing 1 inch = 2.54 cm): 'Set the mannequin's 4 metric brass tension dials (Bust - Waist - Sleeve - Shoulder) to exact nearest whole centimeters'",
+          "Aligned Imperial pattern measurements from cutting table: Bust = 37 in, Waist = 26 in, Sleeve = 24 in, Shoulder = 15 in"
+        ],
+        "deduction_steps": "Multiply each imperial dimension by 2.54 cm/in and round to nearest whole centimeter (each lies within 0.10 cm of an integer): Bust 37 * 2.54 = 93.98 -> 94 cm; Waist 26 * 2.54 = 66.04 -> 66 cm; Sleeve 24 * 2.54 = 60.96 -> 61 cm; Shoulder 15 * 2.54 = 38.10 -> 38 cm. Setting dials to 94-66-61-38 frees the hidden bust clasp catch.",
+        "exact_solution": "94-66-61-38"
+      }
+    ],
+    "walkthrough_order": [
+      "Table -> collect Ivory Clasp Hook Blade + align 4 kraft pattern pieces by balance notches -> 37 in, 26 in, 24 in, 15 in (Cabinet code 3726)",
+      "Mirror -> read Maison metric conversion card (1 in = 2.54 cm) and compute 94-66-61-38 cm",
+      "Cabinet -> dial 3726 -> collect Turned Ebony Ferrule Handle",
+      "Toolbox Combine -> inspect Ivory Hook Blade + manually select Ebony Handle -> Couture Bust Clasp Tool",
+      "Mannequin -> dial metric tension wheels to 94-66-61-38 cm -> 2-step manual Bust Clasp Tool -> split bust open (wide shot updates) -> collect Gilded Atelier Salon Key",
+      "Door -> 2-step manual Atelier Key -> Escape"
+    ],
+    "photo_count": 15,
+    "photo_manifest": [
+      "r57_room_main.jpg",
+      "r57_room_mannequin_open.jpg",
+      "r57_table_full.jpg",
+      "r57_table_empty.jpg",
+      "r57_mirror_spec.jpg",
+      "r57_cabinet_locked.jpg",
+      "r57_cabinet_open.jpg",
+      "r57_cabinet_empty.jpg",
+      "r57_mannequin_closed.jpg",
+      "r57_mannequin_hook_in.jpg",
+      "r57_mannequin_open.jpg",
+      "r57_mannequin_empty.jpg",
+      "r57_door_closed.jpg",
+      "r57_door_key_in.jpg",
+      "r57_door_open.jpg"
+    ]
+  },
+  {
+    "id": 58,
+    "act": 7,
+    "act_name": "Luxury Hospitality, Culinary & Artisanal Suites",
+    "difficulty_tier": "Expert",
+    "difficulty_score": 78,
+    "title_en": "La Brigade Copper Kitchen",
+    "title_zh": "米其林红铜主厨厨房",
+    "setting_en": "Three-Michelin-star Parisian brigade kitchen with hammered Mauviel copper pans above a black-and-brass Molteni range, butcher-block prep island, stainless sous-vide water bath, locked dry-store pantry safe, and riveted walk-in brass cold-room door",
+    "setting_zh": "米其林三星巴黎主厨厨房，配黑金莫尔特尼炉灶上方垂挂的锤纹红铜锅、实木砧板料理岛、不锈钢低温慢煮水浴槽、干货密码柜与重型黄铜冷库门",
+    "lighting_mood": "Polished copper warm overhead spotlights -> rising wisps of sous-vide steam catching golden brass highlights",
+    "wide_shot_initial": "r58_room_main.jpg (sous-vide bath cold and unpowered, walk-in brass freezer door missing its lever handle)",
+    "wide_shot_changed": "r58_room_steam.jpg (sous-vide circulator glowing amber with aromatic steam rising across hammered copper pans)",
+    "zoom_spots": [
+      "island",
+      "range",
+      "pantry",
+      "sousvide",
+      "door"
+    ],
+    "items": [
+      {
+        "id": "brassHandle",
+        "name_en": "Cast-Brass Freezer Lever",
+        "name_zh": "铸铜冷库门把手杆",
+        "found_in": "island",
+        "used_on": "inspectLever"
+      },
+      {
+        "id": "powerCord",
+        "name_en": "Waterproof Heater Power Cord",
+        "name_zh": "防水恒温棒电源线",
+        "found_in": "pantry",
+        "used_on": "sousvide"
+      },
+      {
+        "id": "latchClevisPin",
+        "name_en": "Brass Latch Clevis Pin",
+        "name_zh": "黄铜门闩固定销",
+        "found_in": "sousvide",
+        "used_on": "inspectLever"
+      },
+      {
+        "id": "assembledFreezerLatch",
+        "name_en": "Complete Brass Freezer Handle",
+        "name_zh": "完整黄铜冷库门把手",
+        "found_in": "combine",
+        "used_on": "door"
+      }
+    ],
+    "toolbox_combines": [
+      {
+        "item_a": "brassHandle",
+        "item_b": "latchClevisPin",
+        "result": "assembledFreezerLatch",
+        "mechanic": "Inspect Cast-Brass Freezer Lever, manually select Brass Latch Clevis Pin from toolbox, and tap pivot eyelet to lock the Complete Brass Freezer Handle"
+      }
+    ],
+    "two_step_actions": [
+      {
+        "target": "stainless immersion sous-vide bath",
+        "step1_state": "r58_sousvide_cord_in.jpg (Waterproof Heater Power Cord seated into circulator head)",
+        "step2_result": "r58_sousvide_melted.jpg (3-stage ramp 55-65-85 C completed, melting floating beeswax seal to free Brass Latch Clevis Pin)"
+      },
+      {
+        "target": "walk-in brass freezer latch cam",
+        "step1_state": "r58_door_latch_in.jpg (Complete Brass Freezer Handle bolted onto heavy cam spindle)",
+        "step2_result": "r58_door_open.jpg (weighted lever pulled down cracking rubber gasket and swinging walk-in cold-room door wide)"
+      }
+    ],
+    "core_puzzles": [
+      {
+        "name": "Banquet Recipe Ratio Scaling",
+        "type": "Proportional culinary scaling across non-integer ratio (25/6)",
+        "clues": [
+          "Island Tasting Ledger (Signature Beurre Blanc & Truffle Jus for 6 covers): Clarified Butter = 240 g, White Burgundy = 150 mL, Shallot Reduction = 90 g, Black Perigord Truffle = 18 g (note: side bread rolls excluded from sauce base)",
+          "Range Private Gala Order Ticket: 'Scale sauce base proportionally to exactly 25 covers; Dry-Store Pantry Safe = total summed scaled mass/volume of all 4 sauce ingredients'"
+        ],
+        "deduction_steps": "Multiply each 6-cover ingredient by 25/6: Butter = 240*25/6 = 1000 g; Burgundy = 150*25/6 = 625 mL; Shallot = 90*25/6 = 375 g; Truffle = 18*25/6 = 75 g. Sum all four scaled quantities: 1000 + 625 + 375 + 75 = 2075 (cross-check: base sum 498 * 25 / 6 = 83 * 25 = 2075 exact). Unique 4-digit pantry code: 2075.",
+        "exact_solution": "2075"
+      },
+      {
+        "name": "Sous-Vide Fahrenheit-to-Celsius Thermal Ramp",
+        "type": "Exact affine temperature scale conversion C = (F - 32) * 5 / 9",
+        "clues": [
+          "Range Brass Hood Plaque: 'C = (F - 32) x 5 / 9; program French circulator in ascending Celsius stages (Duck -> Egg -> Carrots) to melt the 62 C beeswax cylinder safely'",
+          "Visiting Chef's Fahrenheit Cards: Duck Breast = 131.0 F; Custard Egg Yolk = 149.0 F; Glazed Carrots = 185.0 F"
+        ],
+        "deduction_steps": "Convert each exact Fahrenheit setpoint: Duck (131 - 32) * 5/9 = 99 * 5/9 = 55 C; Egg (149 - 32) * 5/9 = 117 * 5/9 = 65 C; Carrots (185 - 32) * 5/9 = 153 * 5/9 = 85 C. Programming 55-65-85 C runs the bath safely past the wax melting point and releases the Brass Latch Clevis Pin.",
+        "exact_solution": "55-65-85"
+      }
+    ],
+    "walkthrough_order": [
+      "Island -> collect Cast-Brass Freezer Lever + read 6-cover Truffle Jus ledger",
+      "Range -> read 25-cover Gala ticket (scale by 25/6 -> 2075) and 3 Fahrenheit sous-vide cards (131/149/185 F -> 55/65/85 C)",
+      "Pantry -> dial 2075 -> collect Waterproof Heater Power Cord",
+      "Sous-Vide -> 2-step manual Power Cord + program 55-65-85 C ramp (wide shot updates with steam) -> beeswax melts -> collect Brass Latch Clevis Pin",
+      "Toolbox Combine -> inspect Brass Freezer Lever + manually select Clevis Pin -> Complete Brass Freezer Handle",
+      "Door -> 2-step manual Complete Handle -> crack frozen seal and open walk-in exit -> Escape"
+    ],
+    "photo_count": 15,
+    "photo_manifest": [
+      "r58_room_main.jpg",
+      "r58_room_steam.jpg",
+      "r58_island_full.jpg",
+      "r58_island_empty.jpg",
+      "r58_range_clues.jpg",
+      "r58_pantry_locked.jpg",
+      "r58_pantry_open.jpg",
+      "r58_pantry_empty.jpg",
+      "r58_sousvide_off.jpg",
+      "r58_sousvide_cord_in.jpg",
+      "r58_sousvide_melted.jpg",
+      "r58_sousvide_empty.jpg",
+      "r58_door_closed.jpg",
+      "r58_door_latch_in.jpg",
+      "r58_door_open.jpg"
+    ]
+  },
+  {
+    "id": 59,
+    "act": 7,
+    "act_name": "Luxury Hospitality, Culinary & Artisanal Suites",
+    "difficulty_tier": "Expert",
+    "difficulty_score": 79,
+    "title_en": "Les Crayeres Champagne Vault",
+    "title_zh": "香槟白垩岩地窖",
+    "setting_en": "Centuries-old Reims Gallo-Roman white chalk Champagne cave with oak A-frame pupitre riddling racks full of dusty magnums, candlelit tasting barrel, chalk-carved vintage disgorgement wall ledger, oak vintage casket, and wrought-iron vineyard cellar gate",
+    "setting_zh": "法国兰斯古罗马白垩岩香槟地窖，配插满陈年大瓶香槟的橡木人字转瓶架、烛光品酒木桶、刻有除渣日期的岩壁账册、橡木珍藏匣与锻铁地窖大门",
+    "lighting_mood": "Flickering beeswax candlelight reflecting off damp white chalk walls -> warm amber glow inside pivoted pupitre recess",
+    "wide_shot_initial": "r59_room_main.jpg (oak pupitre riddling bottles misaligned, wrought-iron cellar gate bolted)",
+    "wide_shot_changed": "r59_room_racked.jpg (riddling rack bottles aligned to calibrated sur pointe angles, concealed pupitre recess swung open revealing chilled Magnum)",
+    "zoom_spots": [
+      "barrel",
+      "chalkWall",
+      "casket",
+      "pupitre",
+      "door"
+    ],
+    "items": [
+      {
+        "id": "sabreBlade",
+        "name_en": "Engraved Champagne Sabre Blade",
+        "name_zh": "雕花精钢香槟军刀刃",
+        "found_in": "barrel",
+        "used_on": "inspectSabre"
+      },
+      {
+        "id": "brassHilt",
+        "name_en": "Napoleon Brass Sabre Hilt",
+        "name_zh": "拿破仑黄铜刀柄护手",
+        "found_in": "casket",
+        "used_on": "inspectSabre"
+      },
+      {
+        "id": "champagneSabre",
+        "name_en": "Ceremonial Champagne Sabre",
+        "name_zh": "仪式香槟军刀",
+        "found_in": "combine",
+        "used_on": "pupitre"
+      },
+      {
+        "id": "cellarGateKey",
+        "name_en": "Wrought-Iron Cellar Key",
+        "name_zh": "锻铁地窖门钥匙",
+        "found_in": "pupitre",
+        "used_on": "door"
+      }
+    ],
+    "toolbox_combines": [
+      {
+        "item_a": "sabreBlade",
+        "item_b": "brassHilt",
+        "result": "champagneSabre",
+        "mechanic": "Inspect Engraved Champagne Sabre Blade, manually select Napoleon Brass Sabre Hilt from toolbox, and tap steel tang to lock pommel nut into Ceremonial Champagne Sabre"
+      }
+    ],
+    "two_step_actions": [
+      {
+        "target": "wax-sealed reserve Magnum inside pupitre niche",
+        "step1_state": "r59_pupitre_sabre_in.jpg (dull spine of Ceremonial Champagne Sabre aligned flush along vertical glass bottle seam)",
+        "step2_result": "r59_pupitre_sabred.jpg (crisp sabrage stroke shears bottle lip cleanly, releasing Wrought-Iron Cellar Key from hollow neck cavity)"
+      },
+      {
+        "target": "wrought-iron chalk cellar exit gate",
+        "step1_state": "r59_door_key_in.jpg (Wrought-Iron Cellar Key inserted into antique iron padlock)",
+        "step2_result": "r59_door_open.jpg (padlock unclasped and iron vineyard gate swung wide)"
+      }
+    ],
+    "core_puzzles": [
+      {
+        "name": "Vintage Disgorgement Leap-Year Calendar Math",
+        "type": "Exact Gregorian calendar date arithmetic across leap February",
+        "clues": [
+          "Chalk Wall Chef de Cave Ledger: 'Grand Reserve Tirage (bottling): January 25, 2016. Aged sur lies for exactly 4 years plus 75 days before disgorgement'",
+          "Oak Vintage Casket 4-digit Lock: Enter exact Disgorgement Month & Day (MMDD)"
+        ],
+        "deduction_steps": "Advance 4 full years from January 25, 2016 -> January 25, 2020. Recognize that 2020 is a leap year (February has 29 days). Add 75 days carefully: remaining days in Jan (31-25) = 6 days (69 left); full Feb 2020 = 29 days (40 left); full Mar = 31 days (9 left); remaining 9 days land on April 9, 2020 (check: 6+29+31+9 = 75). Exact MMDD casket lock code: 0409.",
+        "exact_solution": "0409"
+      },
+      {
+        "name": "Pupitre Riddling-Rack Bottle Angle & Punt Clock Alignment",
+        "type": "Cumulative angular pitch & modular clockwise rotation",
+        "clues": [
+          "Barrel Remuage Schedule (starting punt chalk mark at 12 o'clock = 0 deg, rotated clockwise):",
+          "Row A (1988): starts 30 deg pitch, +15 deg/wk for 3 wks; rotated 1/8 turn (45 deg)/day for 6 days",
+          "Row B (1990): starts 25 deg pitch, +10 deg/wk for 4 wks; rotated 1/4 turn (90 deg)/day for 5 days",
+          "Row C (1996): starts 20 deg pitch, +15 deg/wk for 4 wks; rotated 1/8 turn (45 deg)/day for 4 days",
+          "Row D (2002): starts 15 deg pitch, +10 deg/wk for 3 wks; rotated 1/4 turn (90 deg)/day for 4 days"
+        ],
+        "deduction_steps": "Compute final (pitch deg, clockwise punt hour) per row: A -> 30+45=75 deg, 6*45=270 deg (9h); B -> 25+40=65 deg, 5*90=450 mod 360=90 deg (3h); C -> 20+60=80 deg, 4*45=180 deg (6h); D -> 15+30=45 deg, 4*90=360 mod 360=0 deg (12h). Setting all four bottles trips the hidden oak rack counterweight, exposing the sealed Magnum.",
+        "exact_solution": "A:75/9h, B:65/3h, C:80/6h, D:45/12h"
+      }
+    ],
+    "walkthrough_order": [
+      "Barrel -> collect Engraved Champagne Sabre Blade + read Remuage riddling schedule",
+      "Chalk Wall -> compute Jan 25, 2016 + 4 yrs + 75 days (2020 leap year!) -> April 9 (0409)",
+      "Casket -> dial 0409 -> collect Napoleon Brass Sabre Hilt",
+      "Toolbox Combine -> inspect Sabre Blade + manually select Brass Hilt -> Ceremonial Champagne Sabre",
+      "Pupitre -> align 4 bottles to A:75/9h, B:65/3h, C:80/6h, D:45/12h (wide shot updates revealing hidden Magnum) -> 2-step manual Sabre sabrage -> collect Wrought-Iron Cellar Key",
+      "Door -> 2-step manual Cellar Key -> Escape"
+    ],
+    "photo_count": 15,
+    "photo_manifest": [
+      "r59_room_main.jpg",
+      "r59_room_racked.jpg",
+      "r59_barrel_full.jpg",
+      "r59_barrel_empty.jpg",
+      "r59_chalkwall_ledger.jpg",
+      "r59_casket_locked.jpg",
+      "r59_casket_open.jpg",
+      "r59_casket_empty.jpg",
+      "r59_pupitre_unaligned.jpg",
+      "r59_pupitre_sabre_in.jpg",
+      "r59_pupitre_sabred.jpg",
+      "r59_pupitre_empty.jpg",
+      "r59_door_closed.jpg",
+      "r59_door_key_in.jpg",
+      "r59_door_open.jpg"
+    ]
+  },
+  {
+    "id": 60,
+    "act": 7,
+    "act_name": "Luxury Hospitality, Culinary & Artisanal Suites",
+    "difficulty_tier": "Expert",
+    "difficulty_score": 79,
+    "title_en": "Salon Prive Monte Carlo",
+    "title_zh": "蒙特卡洛高额沙龙",
+    "setting_en": "Belle Epoque Monte Carlo private VIP gaming salon with emerald baize European single-zero roulette wheel, inlaid mahogany Texas Hold'em table under crystal chandelier, gilded portrait alcove, croupier's mahogany chip-tray safe, and gilded double doors",
+    "setting_zh": "美好年代蒙特卡洛私人贵宾沙龙，配祖母绿台呢欧式单零轮盘桌、水晶吊灯下的镶嵌红木德州扑克桌、鎏金肖像壁龛、荷官红木筹码盘保险箱与鎏金双开门",
+    "lighting_mood": "Warm Belle Epoque crystal chandelier radiance over emerald baize -> dramatic gilded gleam inside retracted mahogany chip-tray vault",
+    "wide_shot_initial": "r60_room_main.jpg (mahogany chip-tray cover locked flush on croupier podium, poker pot shrouded under crystal dome)",
+    "wide_shot_changed": "r60_room_tray_open.jpg (mahogany chip-tray retracted exposing recessed brass safe and green baize key recess)",
+    "zoom_spots": [
+      "portrait",
+      "roulette",
+      "poker",
+      "podium",
+      "door"
+    ],
+    "items": [
+      {
+        "id": "brassCroupierRake",
+        "name_en": "Brass Croupier Rake Head",
+        "name_zh": "黄铜荷官筹码耙头",
+        "found_in": "portrait",
+        "used_on": "inspectRake"
+      },
+      {
+        "id": "mahoganyShaft",
+        "name_en": "Threaded Mahogany Rake Shaft",
+        "name_zh": "螺纹红木耙柄",
+        "found_in": "roulette",
+        "used_on": "inspectRake"
+      },
+      {
+        "id": "croupierRake",
+        "name_en": "Full-Length Croupier Rake",
+        "name_zh": "荷官长柄筹码耙",
+        "found_in": "combine",
+        "used_on": "poker"
+      },
+      {
+        "id": "salonKey",
+        "name_en": "Salon Prive Gilded Key",
+        "name_zh": "贵宾沙龙鎏金钥匙",
+        "found_in": "podium",
+        "used_on": "door"
+      }
+    ],
+    "toolbox_combines": [
+      {
+        "item_a": "brassCroupierRake",
+        "item_b": "mahoganyShaft",
+        "result": "croupierRake",
+        "mechanic": "Inspect Brass Croupier Rake Head, manually select Threaded Mahogany Rake Shaft from toolbox, and tap brass ferrule to screw together Full-Length Croupier Rake"
+      }
+    ],
+    "two_step_actions": [
+      {
+        "target": "weighted velvet poker pot shroud across baize table",
+        "step1_state": "r60_poker_rake_in.jpg (Full-Length Croupier Rake extended across emerald table hooking velvet shroud ring)",
+        "step2_result": "r60_poker_revealed.jpg (shroud pulled aside unveiling full 5-card community board and all 4 players' hole cards)"
+      },
+      {
+        "target": "gilded Monte Carlo double salon doors",
+        "step1_state": "r60_door_key_in.jpg (Salon Prive Gilded Key inserted into bronze French lock)",
+        "step2_result": "r60_door_open.jpg (double gilded salon doors unbolted and opened to seaside terrace)"
+      }
+    ],
+    "core_puzzles": [
+      {
+        "name": "European Single-Zero Roulette Opposite-Sector Sum",
+        "type": "Authentic 37-pocket wheel diametric indexing & pair addition",
+        "clues": [
+          "Portrait House Rule Plaque: 'On a 37-pocket European single-zero wheel (0,32,15,19,4,21,2,25,17,34,6,27,13,36,11,30,8,23,10,5,24,16,33,1,20,14,31,9,22,18,29,7,28,12,35,3,26), directly opposite any pocket index i lies the exact 2-pocket sector at indices (i+18) mod 37 and (i+19) mod 37'",
+          "Roulette Wheel State: Ivory Ball rests in pocket 19 (index 3); Gold Ball rests in pocket 36 (index 13); Chip-Tray Top Dial = [Ivory Opposite Sum][Gold Opposite Sum]"
+        ],
+        "deduction_steps": "Locate Ivory Ball at index 3 (pocket 19): opposite pair lies at indices 21 (pocket 16) and 22 (pocket 33) -> sum = 16 + 33 = 49. Locate Gold Ball at index 13 (pocket 36): opposite pair lies at indices 31 (pocket 7) and 32 (pocket 28) -> sum = 7 + 28 = 35. Concatenating Ivory then Gold opposite-sector sums gives the unique 4-digit top dial code 4935.",
+        "exact_solution": "4935"
+      },
+      {
+        "name": "Texas Hold'em Double-Paired Board Tie-Breaker Ranking",
+        "type": "Official 5-card best-hand poker evaluation & counterfeit tie-breakers",
+        "clues": [
+          "Revealed 5-Card Community Board: K-spades, K-hearts, 10-spades, 10-diamonds, 6-clubs",
+          "Four VIP Seats' Hole Cards: Seat 4 (Magnate) = K-diamonds, 4-clubs; Seat 9 (Countess) = 10-clubs, 3-hearts; Seat 2 (Baron) = Q-spades, Q-hearts; Seat 6 (Envoy) = A-clubs, 2-diamonds",
+          "Inner Safe Dial Rule: Enter the 4 Seat Numbers ranked strictly from 1st (strongest 5-card hand) down to 4th (weakest)"
+        ],
+        "deduction_steps": "Evaluate each player's exact best 5-card hand out of 7 cards: Seat 4 makes Full House Kings full of Tens (K-K-K-10-10) -> 1st. Seat 9 makes Full House Tens full of Kings (10-10-10-K-K), losing to Seat 4 on triplet rank K > 10 -> 2nd. Seat 2 makes Two Pair Kings & Queens with Ten kicker (K-K-Q-Q-10), which counterfeits the board's tens and beats Seat 6's Two Pair Kings & Tens with Ace kicker (K-K-10-10-A) because second pair Q > 10 -> Seat 2 is 3rd, Seat 6 is 4th. Unique ranking code: 4926.",
+        "exact_solution": "4926"
+      }
+    ],
+    "walkthrough_order": [
+      "Portrait -> collect Brass Croupier Rake Head + read European roulette opposite-sector rule",
+      "Roulette -> collect Threaded Mahogany Rake Shaft + sum opposite sectors of Ivory 19 (16+33=49) and Gold 36 (7+28=35) -> 4935",
+      "Toolbox Combine -> inspect Rake Head + manually select Mahogany Shaft -> Full-Length Croupier Rake",
+      "Poker -> 2-step manual Croupier Rake -> pull shroud revealing full board & hands -> evaluate exact rankings (4 > 9 > 2 > 6 -> 4926)",
+      "Podium -> enter Top Dial 4935 (retracts mahogany chip-tray; wide shot updates) & Inner Safe 4926 -> collect Salon Prive Gilded Key",
+      "Door -> 2-step manual Salon Key -> Escape"
+    ],
+    "photo_count": 15,
+    "photo_manifest": [
+      "r60_room_main.jpg",
+      "r60_room_tray_open.jpg",
+      "r60_portrait_full.jpg",
+      "r60_portrait_empty.jpg",
+      "r60_roulette_full.jpg",
+      "r60_roulette_empty.jpg",
+      "r60_poker_covered.jpg",
+      "r60_poker_rake_in.jpg",
+      "r60_poker_revealed.jpg",
+      "r60_podium_locked.jpg",
+      "r60_podium_open.jpg",
+      "r60_podium_empty.jpg",
+      "r60_door_closed.jpg",
+      "r60_door_key_in.jpg",
+      "r60_door_open.jpg"
+    ]
+  },
+  {
+    "id": 61,
+    "act": 7,
+    "act_name": "Luxury Hospitality, Culinary & Artisanal Suites",
+    "difficulty_tier": "Expert",
+    "difficulty_score": 80,
+    "title_en": "The Grand Concierge Desk",
+    "title_zh": "大酒店首席礼宾台",
+    "setting_en": "1928 European grand hotel mahogany concierge desk with towering 6x9 brass-numbered wooden key pigeonhole rack, leather-bound guest ledger, brass pneumatic dispatch tube, paneled oak service dumbwaiter shaft, and brass-grilled lobby exit door",
+    "setting_zh": "1928年欧洲传奇大酒店红木首席礼宾台，配高耸的6x9黄铜编号钥匙信箱架、真皮宾客登记簿、黄铜气动传信筒、橡木传菜升降井与黄铜格栅大堂门",
+    "lighting_mood": "Warm Art-Deco alabaster sconces over polished mahogany -> illuminated brass dumbwaiter shaft gleaming behind desk",
+    "wide_shot_initial": "r61_room_main.jpg (oak dumbwaiter shutter lowered and locked behind concierge desk, lobby grill closed)",
+    "wide_shot_changed": "r61_room_dumbwaiter_open.jpg (oak dumbwaiter shutter hoisted open revealing lit brass service lift cab and key tray)",
+    "zoom_spots": [
+      "ledger",
+      "pigeonhole",
+      "tube",
+      "dumbwaiter",
+      "door"
+    ],
+    "items": [
+      {
+        "id": "brassCrankShaft",
+        "name_en": "Dumbwaiter Pulley Shaft",
+        "name_zh": "传菜梯滑轮方轴",
+        "found_in": "ledger",
+        "used_on": "inspectShaft"
+      },
+      {
+        "id": "brassCrankWheel",
+        "name_en": "Spoked Brass Pulley Wheel",
+        "name_zh": "黄铜辐条手轮",
+        "found_in": "tube",
+        "used_on": "inspectShaft"
+      },
+      {
+        "id": "dumbwaiterCrank",
+        "name_en": "Dumbwaiter Hoist Crank",
+        "name_zh": "传菜梯升降摇柄",
+        "found_in": "combine",
+        "used_on": "dumbwaiter"
+      },
+      {
+        "id": "lobbyMasterKey",
+        "name_en": "Grand Lobby Master Key",
+        "name_zh": "大堂黄铜总钥匙",
+        "found_in": "dumbwaiter",
+        "used_on": "door"
+      }
+    ],
+    "toolbox_combines": [
+      {
+        "item_a": "brassCrankShaft",
+        "item_b": "brassCrankWheel",
+        "result": "dumbwaiterCrank",
+        "mechanic": "Inspect Dumbwaiter Pulley Shaft, manually select Spoked Brass Pulley Wheel from toolbox, and tap square arbor keyway to assemble Dumbwaiter Hoist Crank"
+      }
+    ],
+    "two_step_actions": [
+      {
+        "target": "oak service dumbwaiter hoist",
+        "step1_state": "r61_dumbwaiter_crank_in.jpg (0853 brass dial unlocked and Dumbwaiter Hoist Crank seated into arbor)",
+        "step2_result": "r61_dumbwaiter_open.jpg (hoist crank wound raising oak shutter to reveal lit brass cab holding Grand Lobby Master Key)"
+      },
+      {
+        "target": "brass-grilled hotel lobby exit door",
+        "step1_state": "r61_door_key_in.jpg (Grand Lobby Master Key inserted into gilded mortise lock)",
+        "step2_result": "r61_door_open.jpg (brass grill unbolted and lobby exit door opened)"
+      }
+    ],
+    "core_puzzles": [
+      {
+        "name": "Pigeonhole Key-Rack Room-Floor Modulo",
+        "type": "Dual-modulus arithmetic placement on 6x9 room matrix",
+        "clues": [
+          "Concierge Ledger Routing Formula for VIP Reservation Serial N on the 6-floor x 9-room key rack (101-609): Floor = (N mod 6) + 1; Unit = (N mod 9) + 1; Room = Floor*100 + Unit",
+          "Four scrambled golden VIP keys tagged with serials: Key A (N = 152), Key B (N = 205), Key C (N = 317), Key D (N = 423)"
+        ],
+        "deduction_steps": "Compute each key's unique room hook: Key A (152): 152 mod 6 = 2 -> Fl 3, 152 mod 9 = 8 -> Unit 9 -> 309; Key B (205): 205 mod 6 = 1 -> Fl 2, 205 mod 9 = 7 -> Unit 8 -> 208; Key C (317): 317 mod 6 = 5 -> Fl 6, 317 mod 9 = 2 -> Unit 3 -> 603; Key D (423): 423 mod 6 = 3 -> Fl 4, 423 mod 9 = 0 -> Unit 1 -> 401. Hanging Keys A-D on 309, 208, 603, 401 closes the rack circuit and dispatches the pneumatic canister.",
+        "exact_solution": "A:309, B:208, C:603, D:401"
+      },
+      {
+        "name": "Guest Check-In/Out Interval Overlap Analysis",
+        "type": "Half-open interval sweep-line occupancy counting",
+        "clues": [
+          "Ledger Penthouse Wing Stays (Hotel Night Rule: Check-in Day S to Check-out Day E occupies nights S through E-1): G1 Jul 2-9; G2 Jul 5-13; G3 Jul 7-11; G4 Jul 8-16; G5 Jul 8-12; G6 Jul 14-19",
+          "Pneumatic Tube Dispatch Slip: Dumbwaiter Lock = [Unique Peak Night Day (2 digits)][Max Simultaneous Guests (1 digit)][Total Nights with >= 4 Guests (1 digit)]"
+        ],
+        "deduction_steps": "Sweep daily night occupancies [S, E): Jul 2-4 = 1; Jul 5-6 = 2; Jul 7 = 3 (G1,G2,G3); Jul 8 = 5 (G1,G2,G3,G4,G5 — unique peak!); Jul 9-10 = 4 (G1 departed morning of Jul 9 -> G2,G3,G4,G5); Jul 11 = 3; Jul 12 = 2; Jul 13 = 1; Jul 14-15 = 2; Jul 16-18 = 1. Thus Peak Night = 08, Max Simultaneous Guests = 5, Nights with >= 4 guests = 3 (Jul 8, 9, 10). Concatenating yields 0853.",
+        "exact_solution": "0853"
+      }
+    ],
+    "walkthrough_order": [
+      "Ledger -> collect Dumbwaiter Pulley Shaft + read modulo routing formula and July guest stay table",
+      "Pigeonhole -> compute A:309, B:208, C:603, D:401 and hang all 4 VIP keys -> pneumatic canister arrives in tube",
+      "Tube -> collect Spoked Brass Pulley Wheel + read Dumbwaiter interval formula slip",
+      "Toolbox Combine -> inspect Pulley Shaft + manually select Pulley Wheel -> Dumbwaiter Hoist Crank",
+      "Dumbwaiter -> sweep guest intervals to get 0853 -> dial 0853 -> 2-step manual Hoist Crank (wide shot raises shutter) -> collect Grand Lobby Master Key",
+      "Door -> 2-step manual Lobby Master Key -> Escape"
+    ],
+    "photo_count": 14,
+    "photo_manifest": [
+      "r61_room_main.jpg",
+      "r61_room_dumbwaiter_open.jpg",
+      "r61_ledger_full.jpg",
+      "r61_ledger_empty.jpg",
+      "r61_pigeonhole_rack.jpg",
+      "r61_tube_arrived.jpg",
+      "r61_tube_empty.jpg",
+      "r61_dumbwaiter_locked.jpg",
+      "r61_dumbwaiter_crank_in.jpg",
+      "r61_dumbwaiter_open.jpg",
+      "r61_dumbwaiter_empty.jpg",
+      "r61_door_closed.jpg",
+      "r61_door_key_in.jpg",
+      "r61_door_open.jpg"
+    ]
+  },
+  {
+    "id": 62,
+    "act": 7,
+    "act_name": "Luxury Hospitality, Culinary & Artisanal Suites",
+    "difficulty_tier": "Expert",
+    "difficulty_score": 80,
+    "title_en": "The Hinoki Kaiseki Kitchen",
+    "title_zh": "京都桧木怀石料理厨房",
+    "setting_en": "Kyoto Michelin kaiseki private hinoki-cedar kitchen with unvarnished cypress counter, recessed tokonoma calligraphy alcove, clay donabe spice hearth, geometric kumiko inlaid puzzle box, and indigo dyed linen noren curtain over slatted cedar shoji exit",
+    "setting_zh": "京都米其林怀石料理私密桧木厨房，配素木桧木吧台、床之间季节挂轴壁龛、陶土土锅香料灶台、组子细工机关木盒与遮掩桧木拉门的靛蓝暖帘",
+    "lighting_mood": "Serene warm paper-lantern glow on pale hinoki grain -> parted indigo noren revealing golden moss-garden courtyard light",
+    "wide_shot_initial": "r62_room_main.jpg (indigo noren curtain hanging straight over latched cedar shoji exit screen, kumiko box sealed)",
+    "wide_shot_changed": "r62_room_noren_parted.jpg (indigo noren parted aside exposing brass flush latch and warm courtyard glow through open cedar slats)",
+    "zoom_spots": [
+      "counter",
+      "tokonoma",
+      "hearth",
+      "kumikoBox",
+      "norenDoor"
+    ],
+    "items": [
+      {
+        "id": "kumikoPin",
+        "name_en": "Carved Cedar Alignment Dowel",
+        "name_zh": "雕花桧木定位销",
+        "found_in": "counter",
+        "used_on": "inspectSpline"
+      },
+      {
+        "id": "hinokiWedge",
+        "name_en": "Dovetail Joinery Spline",
+        "name_zh": "燕尾榫木契",
+        "found_in": "hearth",
+        "used_on": "inspectSpline"
+      },
+      {
+        "id": "kumikoSlideKey",
+        "name_en": "Interlocked Cedar Joinery Key",
+        "name_zh": "榫卯组合木钥",
+        "found_in": "combine",
+        "used_on": "kumikoBox"
+      },
+      {
+        "id": "shojiLatchKey",
+        "name_en": "Brass Noren Partition Key",
+        "name_zh": "暖帘拉门铜钥",
+        "found_in": "kumikoBox",
+        "used_on": "norenDoor"
+      }
+    ],
+    "toolbox_combines": [
+      {
+        "item_a": "hinokiWedge",
+        "item_b": "kumikoPin",
+        "result": "kumikoSlideKey",
+        "mechanic": "Inspect Dovetail Joinery Spline, manually select Carved Cedar Alignment Dowel from toolbox, and tap mortise pinhole to interlock Interlocked Cedar Joinery Key"
+      }
+    ],
+    "two_step_actions": [
+      {
+        "target": "kumiko geometric cedar puzzle box",
+        "step1_state": "r62_kumiko_key_in.jpg (Interlocked Cedar Joinery Key seated in side dovetail slot releasing jammed timber tracks)",
+        "step2_result": "r62_kumiko_open.jpg (unique 7-move kumiko slide sequence slides red-cedar key block free, popping lid to expose Brass Noren Partition Key)"
+      },
+      {
+        "target": "indigo noren & slatted cedar shoji exit",
+        "step1_state": "r62_door_key_in.jpg (indigo noren parted aside and Brass Noren Partition Key inserted into flush cedar mortise)",
+        "step2_result": "r62_door_open.jpg (brass latch turned and slatted cedar shoji screen slid open to Kyoto stone garden)"
+      }
+    ],
+    "core_puzzles": [
+      {
+        "name": "Seasonal Shun Ingredient, Vessel & Course Logic",
+        "type": "4x4x4 deductive logic grid & course-order kiln extraction",
+        "clues": [
+          "Four Seasons (Spring, Summer, Autumn, Winter), Four Ingredients (Bamboo Shoot, Sweetfish, Matsutake, Snow Crab), Four Vessels (Celadon Bowl #3, Bamboo Basket #7, Oribe Dish #5, Lacquer Box #8), Four Courses (1:Sakizuke, 2:Wanmono, 3:Yakimono, 4:Gohan)",
+          "Tokonoma Scroll Clues: (1) Spring serves Bamboo Shoot, never in Lacquer Box or Oribe Dish; (2) Autumn serves Matsutake on Oribe Dish (#5); (3) Summer uses Bamboo Basket (#7), not for Snow Crab; (4) Winter serves Snow Crab; (5) Sweetfish is never served in Spring or Winter; (6) Yakimono (3rd) is Summer; (7) Gohan (4th) is neither Spring nor Winter; (8) Wanmono (2nd) is Winter in the lidded Lacquer Box (#8)",
+          "Hearth Drawer Lock: Enter the 4 Vessel Kiln Numbers in exact Kaiseki Course Order (1:Sakizuke -> 2:Wanmono -> 3:Yakimono -> 4:Gohan)"
+        ],
+        "deduction_steps": "Assign ingredients & vessels: Spring = Bamboo Shoot + Celadon Bowl #3 (only vessel left after #5,#7,#8 excluded); Summer = Sweetfish + Bamboo Basket #7; Autumn = Matsutake + Oribe Dish #5; Winter = Snow Crab + Lacquer Box #8. Assign courses: Wanmono (2nd) = Winter (#8); Yakimono (3rd) = Summer (#7); Gohan (4th, not Spring/Winter) = Autumn (#5); Sakizuke (1st, remaining) = Spring (#3). Course-order kiln code: 3-8-7-5 -> 3875.",
+        "exact_solution": "3875"
+      },
+      {
+        "name": "5x5 Kumiko Himitsu-Bako Joinery Slide-Key Puzzle",
+        "type": "Interlocking sliding-block spatial puzzle (verified unique minimal 7-move path)",
+        "clues": [
+          "5x5 cedar lattice grid (Rows 0..4, Cols 0..4) with a fixed brass corner boss at (0,4) and exit mortise at Row 2 right edge (2,4)",
+          "Initial 1x2 / 2x1 sliding timber bars: Red Key K (H) at (2,0)-(2,1); A (V) at (1,2)-(2,2); B (H) at (0,2)-(0,3); C (V) at (1,4)-(2,4); D (H) at (4,3)-(4,4); E (V) at (3,2)-(4,2)"
+        ],
+        "deduction_steps": "Because fixed boss (0,4) prevents C from sliding up, C must drop down to (3,4)-(4,4), requiring D to slide left past col 2, which temporarily forces E up into Row 2 and back down again. Unique minimal 7-move BFS-verified solution: (1) B Left 2 -> (0,0)-(0,1); (2) A Up 1 -> (0,2)-(1,2); (3) E Up 1 -> (2,2)-(3,2); (4) D Left 3 -> (4,0)-(4,1); (5) C Down 2 -> (3,4)-(4,4); (6) E Down 1 -> (3,2)-(4,2); (7) Red Key K Right 3 -> (2,3)-(2,4) out the mortise.",
+        "exact_solution": "BL2, AU1, EU1, DL3, CD2, ED1, KR3"
+      }
+    ],
+    "walkthrough_order": [
+      "Counter -> collect Carved Cedar Alignment Dowel + read Kaiseki course order card",
+      "Tokonoma -> solve 4x4x4 seasonal Shun logic grid -> Course order kiln code 3875",
+      "Hearth -> dial 3875 -> collect Dovetail Joinery Spline",
+      "Toolbox Combine -> inspect Dovetail Spline + manually select Alignment Dowel -> Interlocked Cedar Joinery Key",
+      "Kumiko Box -> 2-step manual Joinery Key + execute unique 7-move slide (BL2, AU1, EU1, DL3, CD2, ED1, KR3) -> collect Brass Noren Partition Key",
+      "Noren Door -> 2-step part indigo noren (wide shot updates) & turn Partition Key -> Escape"
+    ],
+    "photo_count": 15,
+    "photo_manifest": [
+      "r62_room_main.jpg",
+      "r62_room_noren_parted.jpg",
+      "r62_counter_full.jpg",
+      "r62_counter_empty.jpg",
+      "r62_tokonoma_scroll.jpg",
+      "r62_hearth_locked.jpg",
+      "r62_hearth_open.jpg",
+      "r62_hearth_empty.jpg",
+      "r62_kumiko_sealed.jpg",
+      "r62_kumiko_key_in.jpg",
+      "r62_kumiko_open.jpg",
+      "r62_kumiko_empty.jpg",
+      "r62_door_closed.jpg",
+      "r62_door_key_in.jpg",
+      "r62_door_open.jpg"
+    ]
+  },
+  {
+    "id": 63,
+    "act": 7,
+    "act_name": "Luxury Hospitality, Culinary & Artisanal Suites",
+    "difficulty_tier": "Expert",
+    "difficulty_score": 81,
+    "title_en": "Atelier d'Horlogerie Geneve",
+    "title_zh": "日内瓦高级制表金库",
+    "setting_en": "Rue du Rhone Geneva private haute-horlogerie master watchmaker's vault with burr-walnut bench under articulated Zeiss lamp, mechanical perpetual-calendar regulator, illuminated flying tourbillon inspection microscope, biometric glass dome pedestal, and platinum-locked vault door",
+    "setting_zh": "日内瓦罗纳街私人高级制表大师金库，配蔡司折臂台灯下的树瘤胡桃木制表台、万年历精密座钟、陀飞轮照明显微镜、生物识别防弹玻璃展柜与铂金金库门",
+    "lighting_mood": "Crisp Swiss clinical watchmaker lamp and cold blue security glass rim -> warm golden illumination inside hydraulically elevated glass vault",
+    "wide_shot_initial": "r63_room_main.jpg (bullet-resistant biometric glass display dome sealed under cold blue security LED rim)",
+    "wide_shot_changed": "r63_room_case_open.jpg (biometric glass dome hydraulically elevated on steel pistons bathed in warm golden light)",
+    "zoom_spots": [
+      "bench",
+      "calendar",
+      "microscope",
+      "glassCase",
+      "door"
+    ],
+    "items": [
+      {
+        "id": "smudgedCrystal",
+        "name_en": "Smudged Sapphire Watch Crystal",
+        "name_zh": "留有指纹的蓝宝石表镜",
+        "found_in": "bench",
+        "used_on": "inspectCrystal"
+      },
+      {
+        "id": "graphiteBrush",
+        "name_en": "Graphite Powder & Lifting Tape Kit",
+        "name_zh": "石墨粉刷与拓印胶膜",
+        "found_in": "calendar",
+        "used_on": "inspectCrystal"
+      },
+      {
+        "id": "liftedPrintFilm",
+        "name_en": "Master Watchmaker's Lifted Print",
+        "name_zh": "制表大师指纹拓膜",
+        "found_in": "combine",
+        "used_on": "glassCase"
+      },
+      {
+        "id": "vaultChronometerKey",
+        "name_en": "Platinum Vault Winding Key",
+        "name_zh": "铂金金库上链钥匙",
+        "found_in": "glassCase",
+        "used_on": "door"
+      }
+    ],
+    "toolbox_combines": [
+      {
+        "item_a": "smudgedCrystal",
+        "item_b": "graphiteBrush",
+        "result": "liftedPrintFilm",
+        "mechanic": "Inspect Smudged Sapphire Watch Crystal, manually select Graphite Powder & Lifting Tape Kit from toolbox, and dust then peel the latent thumbprint onto clear silicone film"
+      }
+    ],
+    "two_step_actions": [
+      {
+        "target": "biometric glass display pedestal",
+        "step1_state": "r63_case_print_on.jpg (movement keypad 6845 accepted and Master Watchmaker's Lifted Print pressed flush onto optical scanner)",
+        "step2_result": "r63_case_open.jpg (optical match triggers steel hydraulic pistons lifting glass dome to expose Platinum Vault Winding Key)"
+      },
+      {
+        "target": "Geneva haute-horlogerie steel vault door",
+        "step1_state": "r63_door_key_in.jpg (Platinum Vault Winding Key seated onto square door arbor)",
+        "step2_result": "r63_door_open.jpg (winding key rotated 360 degrees retracting locking lugs and opening vault door)"
+      }
+    ],
+    "core_puzzles": [
+      {
+        "name": "Gregorian Perpetual-Calendar Leap-Year Dial",
+        "type": "500-day calendar arithmetic across leap year & modular weekday",
+        "clues": [
+          "Geneva Observatory Plaque on bench: 'Calibrate the 4-window Grand Complication [Leap Cam (L/1/2/3) - Month - Date - Day] to the exact date 500 days after Wednesday, February 28, 2024 (strict Gregorian calendar; Leap Cam L = leap year, 1 = +1 yr, 2 = +2 yr, 3 = +3 yr)'"
+        ],
+        "deduction_steps": "2024 is a leap year (366 days). Feb 28, 2024 is day 59 (31+28), leaving 366 - 59 = 307 days to reach Dec 31, 2024. Subtracting 307 from 500 leaves 193 days into 2025 (non-leap year -> Leap Cam = 1). Count 193 days in 2025: Jan(31)+Feb(28)+Mar(31)+Apr(30)+May(31)+Jun(30) = 181 days; 193 - 181 = 12 -> July 12, 2025. Weekday: 500 mod 7 = 3 (7*71=497, rem 3); Wednesday + 3 = Saturday (SAT). Unique dial calibration: 1 - 07 - 12 - SAT.",
+        "exact_solution": "1-07-12-SAT"
+      },
+      {
+        "name": "Calibre 63 Flying Tourbillon Ruby Jewel Count",
+        "type": "Horological sub-assembly friction-jewel auditing",
+        "clues": [
+          "Geneva Seal Inspection Card beside microscope: 'Audit ONLY functional synthetic ruby bearings (ignore decorative gold chatons and heat-blued steel screws); enter 4-digit code in mechanical energy-flow order: [Twin Barrel Bridge][Going Train][Swiss Lever Escapement][Free-Sprung Balance]'",
+          "Calibre 63 Microscope Schematic: Twin Mainspring Barrel Bridge has 2 barrels x 2 arbor jewels + 2 click jewels (+ 3 blued screws); Going Train has 4 wheels (Center, Third, Fourth, Escape) x 2 upper/lower bridge jewels each; Swiss Lever Escapement has 2 pallet stones + 2 pallet-fork pivot jewels; Free-Sprung Balance staff has 2 hole + 2 cap + 1 impulse roller jewel"
+        ],
+        "deduction_steps": "Count functional ruby jewels per stage ignoring blued screws: (1) Twin Barrel Bridge = 2*2 + 2 = 6; (2) Going Train = 4*2 = 8; (3) Swiss Lever Escapement = 2 + 2 = 4; (4) Free-Sprung Balance = 2 + 2 + 1 = 5 (total movement jewels = 6+8+4+5 = 23 jewels). Unique energy-flow keypad code: 6845.",
+        "exact_solution": "6845"
+      }
+    ],
+    "walkthrough_order": [
+      "Bench -> collect Smudged Sapphire Watch Crystal + read 500-day Gregorian Observatory plaque",
+      "Calendar -> calibrate Perpetual Calendar to 1 - 07 - 12 - SAT -> open walnut bezel drawer -> collect Graphite Powder & Lifting Tape Kit",
+      "Toolbox Combine -> inspect Smudged Crystal + manually select Graphite Kit -> Master Watchmaker's Lifted Print",
+      "Microscope -> audit Calibre 63 Tourbillon ruby jewels in energy-flow order (6, 8, 4, 5 -> 6845)",
+      "Glass Case -> enter 6845 -> 2-step manual Lifted Print on optical scanner -> dome elevates (wide shot updates) -> collect Platinum Vault Winding Key",
+      "Door -> 2-step manual Platinum Winding Key -> Escape"
+    ],
+    "photo_count": 15,
+    "photo_manifest": [
+      "r63_room_main.jpg",
+      "r63_room_case_open.jpg",
+      "r63_bench_full.jpg",
+      "r63_bench_empty.jpg",
+      "r63_calendar_locked.jpg",
+      "r63_calendar_open.jpg",
+      "r63_calendar_empty.jpg",
+      "r63_microscope_view.jpg",
+      "r63_case_locked.jpg",
+      "r63_case_print_on.jpg",
+      "r63_case_open.jpg",
+      "r63_case_empty.jpg",
+      "r63_door_closed.jpg",
+      "r63_door_key_in.jpg",
+      "r63_door_open.jpg"
+    ]
+  },
+  {
+    "id": 64,
+    "act": 7,
+    "act_name": "Luxury Hospitality, Culinary & Artisanal Suites",
+    "difficulty_tier": "Expert",
+    "difficulty_score": 82,
+    "title_en": "No. 14 Savile Row",
+    "title_zh": "伦敦萨维尔街定制试衣间",
+    "setting_en": "Mayfair London oak-paneled Savile Row bespoke fitting room with grand three-way beveled brass-hinged tailor's mirror over Persian carpet, walnut wool-swatch library cabinet, chalk-marked tuxedo jacket on cedar stand, velvet fitting pedestal, and seamless oak wardrobe concealing a secret Mayfair exit door",
+    "setting_zh": "伦敦梅菲尔区萨维尔街14号橡木护墙板高定试衣间，配波斯地毯上的黄铜铰链三面立镜、胡桃木羊毛面料样本柜、雪松木架上的划粉礼服、天鹅绒试衣台与伪装成无缝衣柜的秘密出口暗门",
+    "lighting_mood": "Warm Mayfair club sconces over oiled English oak -> crystalline 60-degree mirror kaleidoscope shimmer and illuminated secret oak corridor",
+    "wide_shot_initial": "r64_room_main.jpg (three-way tailor mirror wings resting flat against oak walls, bespoke wardrobe closed flush)",
+    "wide_shot_changed": "r64_room_wardrobe_open.jpg (triptych mirror wings locked inward at 60 degrees and entire oak suit wardrobe pivoted open into lit corridor)",
+    "zoom_spots": [
+      "jacket",
+      "swatches",
+      "mirror",
+      "pedestal",
+      "wardrobe"
+    ],
+    "items": [
+      {
+        "id": "brassProtractorPin",
+        "name_en": "Mirror Hinge Locking Pin",
+        "name_zh": "试衣镜铰链定角销",
+        "found_in": "jacket",
+        "used_on": "inspectHingePin"
+      },
+      {
+        "id": "hingeTorqueBow",
+        "name_en": "Engraved Brass Key Handle",
+        "name_zh": "雕花黄铜铰链匙柄",
+        "found_in": "swatches",
+        "used_on": "inspectHingePin"
+      },
+      {
+        "id": "mirrorHingeKey",
+        "name_en": "Calibrated Mirror Hinge Key",
+        "name_zh": "校准试衣镜调角匙",
+        "found_in": "combine",
+        "used_on": "mirror"
+      },
+      {
+        "id": "wardrobeToggleKey",
+        "name_en": "Savile Row Toggle Latch Key",
+        "name_zh": "萨维尔暗门衣钩钥匙",
+        "found_in": "pedestal",
+        "used_on": "wardrobe"
+      }
+    ],
+    "toolbox_combines": [
+      {
+        "item_a": "brassProtractorPin",
+        "item_b": "hingeTorqueBow",
+        "result": "mirrorHingeKey",
+        "mechanic": "Inspect Mirror Hinge Locking Pin, manually select Engraved Brass Key Handle from toolbox, and tap cross-pin to forge Calibrated Mirror Hinge Key"
+      }
+    ],
+    "two_step_actions": [
+      {
+        "target": "three-way tailor mirror brass protractor hinge",
+        "step1_state": "r64_mirror_key_in.jpg (Calibrated Mirror Hinge Key seated into brass protractor hinge lock)",
+        "step2_result": "mirrorParallaxView (both side wings swung to exact 60-degree interior angle producing 5 reflections and aligning 4 bounce-tagged parallax digits)"
+      },
+      {
+        "target": "hidden Savile Row bespoke oak wardrobe door",
+        "step1_state": "r64_wardrobe_key_in.jpg (Savile Row Toggle Latch Key inserted into concealed brass coat-hook cylinder inside suit rack)",
+        "step2_result": "r64_wardrobe_open.jpg (coat-hook depressed pivoting full paneled oak wardrobe open into illuminated Mayfair passage)"
+      }
+    ],
+    "core_puzzles": [
+      {
+        "name": "IWTO Wool Swatch Micron Thread-Count Ordering",
+        "type": "Inverse physical fiber-diameter grading (Super S wool standard)",
+        "clues": [
+          "Bespoke Jacket Breast-Pocket Card: 'IWTO Super S Standard: Super 100s = 18.75 microns; every 0.5 micron FINER increases grade by +10s (Super S = 100 + 20*(18.75 - microns)); arrange Swatch Cabinet Tag Digits from COARSEST to FINEST (Super 120s -> 140s -> 160s -> 180s)'",
+          "Four Walnut Swatch Drawers (labeled only by micron diameter & Brass Tag Digit): Glen Plaid #6 = 17.75 microns; Chalkstripe #2 = 15.75 microns; Herringbone #9 = 16.75 microns; Houndstooth #4 = 14.75 microns"
+        ],
+        "deduction_steps": "Convert each fiber diameter to its exact IWTO Super S count: Glen Plaid (#6) 17.75 um -> Super 120s; Herringbone (#9) 16.75 um -> Super 140s; Chalkstripe (#2) 15.75 um -> Super 160s; Houndstooth (#4) 14.75 um -> Super 180s. Ordering strictly coarsest (largest micron / lowest Super S) to finest (smallest micron / highest Super S) yields 6-9-2-4 -> 6924.",
+        "exact_solution": "6924"
+      },
+      {
+        "name": "Three-Way Tailor Mirror 60-Degree Optical Parallax & Reflection Parity Cipher",
+        "type": "Plane-mirror reflection multiplicity & odd/even lateral-inversion decoding",
+        "clues": [
+          "Jacket Lining Optics Note: 'Two angled mirrors at interior angle alpha form N = (360/alpha) - 1 virtual images; lock both side wings to the unique angle yielding exactly N = 5 reflections. Along the central vertical sightline, 1x (odd-bounce) 7-segment chalk digits are horizontally MIRROR-REVERSED (5<->2), whereas 2x (even-bounce) reflections remain un-flipped'",
+          "Aligned 60-degree triptych sightline (top to bottom): Pos 1 [1x bounce] displays 5; Pos 2 [2x bounce] displays 9; Pos 3 [1x bounce] displays 2; Pos 4 [2x bounce] displays 6"
+        ],
+        "deduction_steps": "Solve (360/alpha) - 1 = 5 -> 360/alpha = 6 -> alpha = 60 degrees exact. Apply reflection parity to each aligned 7-segment chalk digit: Pos 1 (1x odd -> flip 5) = 2; Pos 2 (2x even -> keep 9) = 9; Pos 3 (1x odd -> flip 2) = 5; Pos 4 (2x even -> keep 6) = 6. Unique 4-digit fitting pedestal code: 2956.",
+        "exact_solution": "2956"
+      }
+    ],
+    "walkthrough_order": [
+      "Jacket -> collect Mirror Hinge Locking Pin + read IWTO micron grading & mirror optics card",
+      "Swatches -> convert 17.75/16.75/15.75/14.75 microns to Super 120s-180s -> order coarsest to finest 6924 -> collect Engraved Brass Key Handle",
+      "Toolbox Combine -> inspect Locking Pin + manually select Brass Key Handle -> Calibrated Mirror Hinge Key",
+      "Mirror -> 2-step manual Hinge Key -> lock wings at 60 degrees (N=5 reflections) -> decode bounce-parity sightline (1x:5->2, 2x:9->9, 1x:2->5, 2x:6->6 -> 2956)",
+      "Pedestal -> enter 2956 -> collect Savile Row Toggle Latch Key",
+      "Wardrobe -> 2-step manual Toggle Latch Key into hidden coat-hook cylinder -> pivot secret wardrobe door open (wide shot updates) -> Act VII Grand Escape"
+    ],
+    "photo_count": 15,
+    "photo_manifest": [
+      "r64_room_main.jpg",
+      "r64_room_wardrobe_open.jpg",
+      "r64_jacket_full.jpg",
+      "r64_jacket_empty.jpg",
+      "r64_swatches_locked.jpg",
+      "r64_swatches_open.jpg",
+      "r64_swatches_empty.jpg",
+      "r64_mirror_flat.jpg",
+      "r64_mirror_key_in.jpg",
+      "r64_pedestal_locked.jpg",
+      "r64_pedestal_open.jpg",
+      "r64_pedestal_empty.jpg",
+      "r64_wardrobe_closed.jpg",
+      "r64_wardrobe_key_in.jpg",
+      "r64_wardrobe_open.jpg"
+    ]
+  }
+]

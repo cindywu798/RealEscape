@@ -1,0 +1,1847 @@
+[
+  {
+    "id": 11,
+    "act": 2,
+    "act_name": "Historic Cultural Ateliers & Technical Chambers",
+    "difficulty_tier": "Hard+",
+    "difficulty_score": 45,
+    "title_en": "Kyoto Zen Tea Room",
+    "title_zh": "京都禅意茶室",
+    "setting_en": "Edo-period sukiya-zukuri tatami tea house with hinoki beams, sunken charcoal hearth (ro), tokonoma alcove, carved kumiko shoji screens, kaya-wood Go table (goban), and iron-bolted cedar fusuma exit door",
+    "setting_zh": "江户风数寄屋造榻榻米茶室，配桧木地炉、床之间挂轴壁龛、组子障子窗、榧木围棋盘与铁栓杉木障子门",
+    "lighting_mood": "Cool misty bamboo-garden dawn filtered softly through latched screens → crisp golden morning sunrays slicing across kumiko transoms into oblique tatami shadows",
+    "wide_shot_initial": "r11_room_main.jpg (outer wooden amado storm shutter latched shut, iron tetsubin kettle cold on ash-covered hearth, hanging scroll blank)",
+    "wide_shot_changed": "r11_room_changed.jpg (amado shutter slid open casting crisp kumiko lattice shadows across shoji & tatami, steam rising vigorously from iron kettle over hanging alcove scroll)",
+    "zoom_spots": [
+      "alcove",
+      "shoji",
+      "hearth",
+      "goban",
+      "door"
+    ],
+    "items": [
+      {
+        "id": "hibashiTongs",
+        "name_en": "Iron Hibashi Tongs",
+        "name_zh": "锻铁火箸",
+        "found_in": "alcove",
+        "used_on": "hearth"
+      },
+      {
+        "id": "fusumaKey",
+        "name_en": "Hinoki Mortise Key",
+        "name_zh": "桧木铁栓门钥",
+        "found_in": "goban",
+        "used_on": "door"
+      }
+    ],
+    "toolbox_combines": [],
+    "two_step_actions": [
+      {
+        "target": "sunken charcoal hearth & iron tetsubin kettle",
+        "step1_state": "r11_hearth_tongs.jpg (Iron Hibashi Tongs lifting glowing buried binchotan coals onto iron grate beneath kettle)",
+        "step2_result": "r11_hearth_steam.jpg (kettle boiling vigorously, dense steam revealing sumi-e Go atari capture diagrams on overhead washi scroll)"
+      },
+      {
+        "target": "cedar fusuma sliding exit door",
+        "step1_state": "r11_door_key_in.jpg (Hinoki Mortise Key inserted flush into iron bolt recess)",
+        "step2_result": "r11_door_open.jpg (iron bolt thrown and fusuma slid open to mossy Kyoto garden)"
+      }
+    ],
+    "core_puzzles": [
+      {
+        "name": "Charcoal Kettle Steam Reveal + Go Board Atari Capture Count + Shoji Shadow Sequence",
+        "type": "Thermal moisture reveal + Go board liberty/capture rules + oblique architectural shadow ordering",
+        "clues": [
+          "shoji (opened): Oblique morning sun projects 4 carved kumiko transom crests left-to-right across the cedar sill in exact shadow sequence: Pine -> Crane -> Plum -> Bamboo",
+          "hearth (steamed scroll): Moisture-reactive alum ink reveals 4 isolated 9x9 corner formations tagged by Plum, Bamboo, Pine, Crane, each marking a single Black stone falling into an empty intersection beside an agehama (captured-stone lid) emblem",
+          "goban (9x9 kaya board): 4 non-touching skirmishes stamped with Plum (Top-Left: 5 connected White stones at (1,1),(1,2),(1,3),(2,1),(2,2) surrounded by Black at (1,4),(3,1),(3,2) leaving sole liberty (2,3)), Bamboo (Top-Right: 3 White at (1,8),(1,9),(2,9) with Black at (1,7),(3,9) leaving sole liberty (2,8)), Pine (Bottom-Left: 7 White at (7,1),(7,2),(8,1),(8,2),(9,1),(9,2),(9,3) with Black at (6,1),(6,2),(7,3),(9,4) leaving sole liberty (8,3)), Crane (Bottom-Right: 4 White at (8,8),(8,9),(9,8),(9,9) with Black at (7,8),(7,9),(9,7) leaving sole liberty (8,7))"
+        ],
+        "deduction_steps": "1) Unlatch outer amado shutter at shoji to trigger wide_shot_changed and read left-to-right transom shadow order: Pine -> Crane -> Plum -> Bamboo. 2) Use Iron Hibashi Tongs in 2 steps at hearth to rake binchotan coals and boil tetsubin kettle, steaming the overhead washi scroll to reveal that Black's final atari move captures each White chain. 3) Count exact White stones captured in each crest sector on the goban: Pine=7, Crane=4, Plum=5, Bamboo=3. 4) Enter 7453 on the goban's recessed 4-wheel brass side drawer to retrieve the Hinoki Mortise Key.",
+        "exact_solution": "7453"
+      }
+    ],
+    "walkthrough_order": [
+      "Step 1: Inspect alcove -> collect Iron Hibashi Tongs (alcove_empty)",
+      "Step 2: Inspect shoji -> slide wooden amado latch open -> triggers wide_shot_changed & casts Pine-Crane-Plum-Bamboo kumiko shadow sequence",
+      "Step 3: Inspect hearth -> manually equip Hibashi Tongs -> 2-step rake coals & boil iron kettle -> steam reveals Go atari capture diagrams on hanging washi scroll",
+      "Step 4: Inspect goban -> count exact White stones captured in each sector (Pine=7, Crane=4, Plum=5, Bamboo=3) -> dial 7453 on side tumbler drawer -> collect Hinoki Mortise Key (goban_empty)",
+      "Step 5: Inspect door -> manually equip Hinoki Mortise Key -> 2-step insert & throw iron bolt -> slide fusuma open to escape"
+    ],
+    "photo_count": 15,
+    "photo_manifest": [
+      "r11_room_main.jpg",
+      "r11_room_changed.jpg",
+      "r11_alcove_full.jpg",
+      "r11_alcove_empty.jpg",
+      "r11_shoji_closed.jpg",
+      "r11_shoji_open.jpg",
+      "r11_hearth_cold.jpg",
+      "r11_hearth_tongs.jpg",
+      "r11_hearth_steam.jpg",
+      "r11_goban_locked.jpg",
+      "r11_goban_open.jpg",
+      "r11_goban_empty.jpg",
+      "r11_door_closed.jpg",
+      "r11_door_key_in.jpg",
+      "r11_door_open.jpg"
+    ]
+  },
+  {
+    "id": 12,
+    "act": 2,
+    "act_name": "Historic Cultural Ateliers & Technical Chambers",
+    "difficulty_tier": "Hard+",
+    "difficulty_score": 46,
+    "title_en": "Venice Opera Dressing Room",
+    "title_zh": "威尼斯歌剧院化妆间",
+    "setting_en": "18th-century Venetian gilded baroque prima donna backstage dressing room with crimson silk damask walls, 3-wing crystal-bulb vanity mirror, satin-corseted costume mannequin, antique music stand, wall-mounted Venetian mask medallion, and gilded backstage door",
+    "setting_zh": "18世纪威尼斯巴洛克歌剧院首席女高音后台化妆间，配绯红丝绸墙面、三折水晶梳妆镜、缎面束身衣人台、乐谱架与镀金面具暗格",
+    "lighting_mood": "Warm theatrical amber footlight sconces on crimson velvet → razor-sharp golden optical spotlight bouncing across triptych mirror wings onto gilded wall mask",
+    "wide_shot_initial": "r12_room_main.jpg (3-wing vanity mirrors splayed outward, spotlight beam missing wall mask, Venetian mask flush against wall)",
+    "wide_shot_changed": "r12_room_changed.jpg (3-wing vanity mirrors angled in symmetrical arc focusing golden light beam straight into Venetian wall mask, popping mask face open)",
+    "zoom_spots": [
+      "mannequin",
+      "stand",
+      "vanity",
+      "mask",
+      "door"
+    ],
+    "items": [
+      {
+        "id": "mirrorWrench",
+        "name_en": "Brass Mirror Wrench",
+        "name_zh": "黄铜镜轴扳手",
+        "found_in": "mannequin",
+        "used_on": "vanity"
+      },
+      {
+        "id": "stageKey",
+        "name_en": "Gilded Stage Key",
+        "name_zh": "镀金舞台钥匙",
+        "found_in": "mask",
+        "used_on": "door"
+      }
+    ],
+    "toolbox_combines": [],
+    "two_step_actions": [
+      {
+        "target": "3-wing triptych vanity mirror hinges",
+        "step1_state": "r12_vanity_wrench.jpg (Brass Mirror Wrench clamped onto seized brass wing hinge nut)",
+        "step2_result": "r12_vanity_aligned.jpg (hinges freed and wings rotated to +30° / 0° / -30°, reflecting golden spotlight onto wall mask)"
+      },
+      {
+        "target": "gilded backstage opera door",
+        "step1_state": "r12_door_key_in.jpg (Gilded Stage Key inserted in baroque filigree escutcheon)",
+        "step2_result": "r12_door_open.jpg (stage door swung open into illuminated Venetian opera wings)"
+      }
+    ],
+    "core_puzzles": [
+      {
+        "name": "Venetian Corset Ribbon Knot Untangling",
+        "type": "Visual topological over/under crossing order",
+        "clues": [
+          "mannequin (laced corset back): 4 silk ribbon loops cross in a layered locking weave: Top-Right loop (R1) passes over Bottom-Left (L2), L2 passes over Top-Left (L1), and L1 passes over Bottom-Right (R2), pinning a Brass Mirror Wrench under the busk"
+        ],
+        "deduction_steps": "Trace which silk strand lies unobstructed on top at each crossing; pulling any buried strand jams the knot. Release strictly top-to-bottom: R1 -> L2 -> L1 -> R2 to unlace the corset and free the Brass Mirror Wrench.",
+        "exact_solution": "R1-L2-L1-R2"
+      },
+      {
+        "name": "3-Wing Vanity Mirror Reflection Alignment",
+        "type": "Law of Reflection angular optics",
+        "clues": [
+          "vanity (freed wings): Front-left stage spotlight fires due North (0°) into Left Wing; wings click in 15° detents (-45° to +45°); wall mask target sits due South of Right Wing"
+        ],
+        "deduction_steps": "Apply angle of incidence = angle of reflection across the symmetrical concave triptych: Left Wing tilted +30° deflects North (0°) beam along N60°E (60°) to Center Mirror; Center Mirror flat at 0° reflects 60° beam symmetrically along S60°E (120°) to Right Wing; Right Wing tilted -30° deflects 120° beam due South (180°) directly onto the Venetian wall mask's wax seal, melting it open (wide_shot_changed).",
+        "exact_solution": "+30,0,-30"
+      },
+      {
+        "name": "Treble-Clef Aria Pitch-to-Semitone Interval Cipher",
+        "type": "Musical staff sight-reading + chromatic semitone width calculation",
+        "clues": [
+          "stand (aria manuscript): Treble-clef C-major score (no sharps/flats) with 4 red-slurred dyad bars: Bar 1 (C4-G4), Bar 2 (D4-F4), Bar 3 (E4-A4), Bar 4 (F4-B4)",
+          "mask (popped-open interior): Engraved brass 12-key chromatic octave ruler (white and black keys ticked sequentially 1..12) beneath a slurred two-note interval caliper icon above a 4-digit brass lock"
+        ],
+        "deduction_steps": "Map each treble-clef dyad onto chromatic indices (C=0, C#=1, D=2, D#=3, E=4, F=5, F#=6, G=7, G#=8, A=9, A#=10, B=11) and compute exact semitone widths: C4(0)->G4(7)=7, D4(2)->F4(5)=3, E4(4)->A4(9)=5, F4(5)->B4(11)=6 -> 7356.",
+        "exact_solution": "7356"
+      }
+    ],
+    "walkthrough_order": [
+      "Step 1: Inspect mannequin -> trace over/under silk crossings and untie corset in order R1 -> L2 -> L1 -> R2 -> collect Brass Mirror Wrench (mannequin_empty)",
+      "Step 2: Inspect stand -> study treble-clef aria's 4 slurred dyad bars (C4-G4, D4-F4, E4-A4, F4-B4)",
+      "Step 3: Inspect vanity -> manually equip Brass Mirror Wrench -> 2-step loosen hinge nut & set mirror wings to +30° / 0° / -30° -> beam melts wall mask seal & triggers wide_shot_changed",
+      "Step 4: Inspect mask -> observe chromatic semitone caliper engraving -> compute dyad semitones (7, 3, 5, 6) -> dial 7356 -> collect Gilded Stage Key (mask_empty)",
+      "Step 5: Inspect door -> manually equip Gilded Stage Key -> 2-step insert & unlock gilded backstage door to escape"
+    ],
+    "photo_count": 15,
+    "photo_manifest": [
+      "r12_room_main.jpg",
+      "r12_room_changed.jpg",
+      "r12_mannequin_laced.jpg",
+      "r12_mannequin_open.jpg",
+      "r12_mannequin_empty.jpg",
+      "r12_stand_score.jpg",
+      "r12_vanity_locked.jpg",
+      "r12_vanity_wrench.jpg",
+      "r12_vanity_aligned.jpg",
+      "r12_mask_locked.jpg",
+      "r12_mask_open.jpg",
+      "r12_mask_empty.jpg",
+      "r12_door_closed.jpg",
+      "r12_door_key_in.jpg",
+      "r12_door_open.jpg"
+    ]
+  },
+  {
+    "id": 13,
+    "act": 2,
+    "act_name": "Historic Cultural Ateliers & Technical Chambers",
+    "difficulty_tier": "Hard+",
+    "difficulty_score": 47,
+    "title_en": "1950s Cinema Projection Booth",
+    "title_zh": "1950年代电影放映室",
+    "setting_en": "1954 mid-century cinema projection booth with cast-iron Simplex 35mm carbon-arc projector, steel rewind bench with Griswold cement splicer, metal film-canister rack, glass projection porthole overlooking dark silver screen, and steel fireproof booth door",
+    "setting_zh": "1954年复古电影院放映室，配铸铁Simplex 35毫米碳弧放映机、钢制倒片接片台、铁皮胶片盒架、放映玻璃观察窗与防火铁门",
+    "lighting_mood": "Dim amber industrial bench lamp over brushed steel → dazzling dusty white carbon-arc beam piercing through glass porthole onto illuminated silver cinema screen",
+    "wide_shot_initial": "r13_room_main.jpg (Simplex 35mm projector unthreaded and arc-lamp dark, cinema screen beyond porthole completely black)",
+    "wide_shot_changed": "r13_room_changed.jpg (Simplex projector running with bright carbon-arc beam shooting through porthole onto illuminated monochrome screen)",
+    "zoom_spots": [
+      "canisters",
+      "splicer",
+      "projector",
+      "porthole",
+      "door"
+    ],
+    "items": [
+      {
+        "id": "tornReel",
+        "name_en": "Snapped 35mm Film Reel",
+        "name_zh": "断裂35mm胶片卷",
+        "found_in": "canisters",
+        "used_on": "inspectFilm"
+      },
+      {
+        "id": "spliceKit",
+        "name_en": "Acetone Splice Kit",
+        "name_zh": "胶片接片胶水包",
+        "found_in": "splicer",
+        "used_on": "inspectFilm"
+      },
+      {
+        "id": "repairedReel",
+        "name_en": "Spliced 35mm Feature Reel",
+        "name_zh": "修复35mm电影胶片",
+        "found_in": "combine",
+        "used_on": "projector"
+      },
+      {
+        "id": "boothKey",
+        "name_en": "Fire-Door Deadbolt Key",
+        "name_zh": "放映室防火门钥匙",
+        "found_in": "projector",
+        "used_on": "door"
+      }
+    ],
+    "toolbox_combines": [
+      {
+        "item_a": "tornReel",
+        "item_b": "spliceKit",
+        "result": "repairedReel",
+        "mechanic": "Inspect Snapped 35mm Film Reel, manually select Acetone Splice Kit, align 4 torn strips right-side-up (optical soundtrack stripe strictly on left edge) in ascending edge-code order K+0048 -> K+0064 -> K+0080 -> K+0096 and cement splice"
+      }
+    ],
+    "two_step_actions": [
+      {
+        "target": "Simplex 35mm carbon-arc projector",
+        "step1_state": "r13_proj_reel_in.jpg (Spliced 35mm Feature Reel mounted on upper spindle and threaded through gate sprockets)",
+        "step2_result": "r13_proj_running.jpg (carbon-arc ignited & reels rolling -> triggers wide_shot_changed and dislodges Fire-Door Deadbolt Key into lower take-up tray)"
+      },
+      {
+        "target": "fireproof steel booth exit door",
+        "step1_state": "r13_door_key_in.jpg (stopwatch keyhole cover unlocked by 8365, Fire-Door Deadbolt Key inserted in mortise)",
+        "step2_result": "r13_door_open.jpg (deadbolt thrown and heavy steel booth door swung open to theater balcony)"
+      }
+    ],
+    "core_puzzles": [
+      {
+        "name": "35mm Keykode Edge-Number & Optical Soundtrack Splice Repair",
+        "type": "Sequential alignment + orientation verification",
+        "clues": [
+          "tornReel (4 loose 35mm strips): Scrambled strips bear Eastman edge codes K+0080, K+0048, K+0096, K+0064 spaced 1 foot apart; two strips are flipped upside-down placing the continuous optical audio waveform stripe on the right instead of the left",
+          "splicer (steel bed): Engraved 1-FT calibration notches line up exactly with consecutive edge-code intervals (+16 frames per foot)"
+        ],
+        "deduction_steps": "Flip inverted strips so the optical soundtrack stripe forms an unbroken line along the left sprocket margin, then order segments sequentially K+0048 -> K+0064 -> K+0080 -> K+0096 and observe that 1 FT = 64 - 48 = 16 frames.",
+        "exact_solution": "0048-0064-0080-0096"
+      },
+      {
+        "name": "35mm Footage-to-Runtime Projection Code",
+        "type": "Cross-object unit rate deduction (frames/ft) + frame-rate division",
+        "clues": [
+          "splicer + tornReel edge codes: Consecutive 1-FT splicer marks increment by 16 frames (0048 -> 0064 -> 0080 -> 0096), establishing 16 frames/ft without prose",
+          "porthole (projected cinema screen): 4 illuminated noir test slates display footage & projection speed: I: 12 FT @ 24 FPS, II: 3 FT @ 16 FPS, III: 9 FT @ 24 FPS, IV: 5 FT @ 16 FPS",
+          "door (brass keyhole guard): 4-dial combination cover stamped with a brass stopwatch emblem (SEC)"
+        ],
+        "deduction_steps": "Convert each projected slate's footage into frames using 16 frames/ft, then divide by its FPS to get exact runtime in seconds: Slate I = (12×16)/24 = 192/24 = 8s; Slate II = (3×16)/16 = 48/16 = 3s; Slate III = (9×16)/24 = 144/24 = 6s; Slate IV = (5×16)/16 = 80/16 = 5s -> 8365.",
+        "exact_solution": "8365"
+      }
+    ],
+    "walkthrough_order": [
+      "Step 1: Inspect canisters -> collect Snapped 35mm Film Reel (canisters_empty)",
+      "Step 2: Inspect splicer -> collect Acetone Splice Kit (splicer_empty) and note 1-FT edge-code ruler",
+      "Step 3: Toolbox combine Snapped Reel + Splice Kit -> flip soundtrack stripes left & splice K+0048->0064->0080->0096 (deducing 16 fr/ft) -> craft Spliced 35mm Feature Reel",
+      "Step 4: Inspect projector -> manually equip Spliced Reel -> 2-step thread & ignite arc lamp -> triggers wide_shot_changed -> collect Fire-Door Deadbolt Key from take-up tray (proj_empty)",
+      "Step 5: Inspect porthole -> read projected slates (12FT/24FPS, 3FT/16FPS, 9FT/24FPS, 5FT/16FPS) -> calculate 8365s",
+      "Step 6: Inspect door -> dial 8365 to slide open stopwatch keyhole cover -> manually equip Fire-Door Key -> 2-step unlock & escape"
+    ],
+    "photo_count": 15,
+    "photo_manifest": [
+      "r13_room_main.jpg",
+      "r13_room_changed.jpg",
+      "r13_canisters_full.jpg",
+      "r13_canisters_empty.jpg",
+      "r13_splicer_full.jpg",
+      "r13_splicer_empty.jpg",
+      "r13_proj_idle.jpg",
+      "r13_proj_reel_in.jpg",
+      "r13_proj_running.jpg",
+      "r13_proj_empty.jpg",
+      "r13_porthole_dark.jpg",
+      "r13_porthole_lit.jpg",
+      "r13_door_closed.jpg",
+      "r13_door_key_in.jpg",
+      "r13_door_open.jpg"
+    ]
+  },
+  {
+    "id": 14,
+    "act": 2,
+    "act_name": "Historic Cultural Ateliers & Technical Chambers",
+    "difficulty_tier": "Very Hard",
+    "difficulty_score": 48,
+    "title_en": "Alpine Cable-Car Control Room",
+    "title_zh": "阿尔卑斯缆车控制室",
+    "setting_en": "1960s high-altitude Swiss Alpine tramway mountain-station control cabin with frost-rimmed steel panorama windows overlooking snowy ridge pylon, analog dual-bus voltmeter switchboard, industrial heat-gun rack, steel emergency locker, and ice-encrusted steel exit hatch",
+    "setting_zh": "1960年代瑞士高海拔雪山缆车控制室，配结霜全景钢窗、双母线电压控制屏、工业热风枪挂架、应急钢柜与厚冰封锁的钢制舱门",
+    "lighting_mood": "Frigid glacial blue twilight through frosted Alpine glass → warm amber instrument backlighting & flashing crimson ridge signal beacon once dual buses balance",
+    "wide_shot_initial": "r14_room_main.jpg (control panel voltmeters dead at 0V, ridge beacon outside dark, exit door padlock sealed inside solid block of ice)",
+    "wide_shot_changed": "r14_room_changed.jpg (warm amber control panel powered live at 220V/110V, mountain ridge beacon flashing through window, door 220V outlet glowing green)",
+    "zoom_spots": [
+      "panel",
+      "window",
+      "dock",
+      "locker",
+      "door"
+    ],
+    "items": [
+      {
+        "id": "heatGun",
+        "name_en": "220V Industrial Heat Gun",
+        "name_zh": "220V工业热风枪",
+        "found_in": "dock",
+        "used_on": "door"
+      },
+      {
+        "id": "stationKey",
+        "name_en": "Cable-Car Hatch Key",
+        "name_zh": "缆车站钢门钥匙",
+        "found_in": "locker",
+        "used_on": "door"
+      }
+    ],
+    "toolbox_combines": [],
+    "two_step_actions": [
+      {
+        "target": "ice-encased steel exit door padlock (thermal thaw)",
+        "step1_state": "r14_door_thawing.jpg (220V Industrial Heat Gun plugged into live door socket, glowing nozzle melting glacial ice block around brass padlock)",
+        "step2_result": "r14_door_key_in.jpg (ice block completely thawed exposing dry padlock keyhole for Station Hatch Key)"
+      },
+      {
+        "target": "thawed steel mountain-station hatch",
+        "step1_state": "r14_door_key_in.jpg (Cable-Car Hatch Key inserted into thawed brass storm padlock)",
+        "step2_result": "r14_door_open.jpg (padlock removed and steel hatch opened onto sunlit Alpine cable-car platform)"
+      }
+    ],
+    "core_puzzles": [
+      {
+        "name": "Dual-Voltage Bus Partition (220V / 110V)",
+        "type": "Unique partition subset-sum electrical load balance",
+        "clues": [
+          "panel (analog switchboard): 6 three-way transformer toggle switches (BUS A / OFF / BUS B) rated 15V, 25V, 40V, 55V, 80V, 115V",
+          "panel (dual analog voltmeters): Green operating zone marked strictly at 220V on Bus A (Heater/Drive) and 110V on Bus B (Signal/Relay)"
+        ],
+        "deduction_steps": "Total available transformer capacity is 15+25+40+55+80+115 = 330V = 220V + 110V, so all 6 switches must be partitioned without leaving any OFF. Searching subsets summing to 110V yields a unique set: 15V + 40V + 55V = 110V (Bus B). The remaining switches uniquely sum to 25V + 80V + 115V = 220V (Bus A). Balancing both buses triggers wide_shot_changed, energizing the door 220V socket and ridge beacon.",
+        "exact_solution": "BusA:25+80+115|BusB:15+40+55"
+      },
+      {
+        "name": "Mountain Pylon International Morse Beacon Decode",
+        "type": "Incomplete-reference cyclic Morse code decoding",
+        "clues": [
+          "window (weathered brass radio bezel): Only two sample stamps survive frost wear: '1 = · — — — —' and '6 = — · · · ·' (forcing deduction of the cyclic 5-pulse International Morse numeral pattern)",
+          "window (live flashing mountain pylon beacon): Repeats 4 distinct 5-pulse light groups separated by dark pauses: [· · · · —] , [— — — — ·] , [· · — — —] , [— — · · ·]"
+        ],
+        "deduction_steps": "From 1 (.----) and 6 (-....), deduce 1..5 start with 1..5 dots followed by dashes, and 6..0 start with 1..5 dashes followed by dots. Decode beacon pulses: ....- = 4, ----. = 9, ..--- = 2, --... = 7 -> 4927.",
+        "exact_solution": "4927"
+      }
+    ],
+    "walkthrough_order": [
+      "Step 1: Inspect dock -> collect 220V Industrial Heat Gun (dock_empty)",
+      "Step 2: Inspect panel -> uniquely partition 6 switches into Bus A (25+80+115=220V) and Bus B (15+40+55=110V) -> triggers wide_shot_changed",
+      "Step 3: Inspect window -> deduce International Morse numeral pattern from 1 & 6 stamps -> decode flashing pylon beacon (....- / ----. / ..--- / --...) -> 4927",
+      "Step 4: Inspect locker -> enter 4927 on steel keypad -> collect Cable-Car Hatch Key (locker_empty)",
+      "Step 5: Inspect door -> manually equip Heat Gun -> 2-step thaw frozen padlock -> manually equip Cable-Car Hatch Key -> 2-step unlock & open mountain hatch to escape"
+    ],
+    "photo_count": 15,
+    "photo_manifest": [
+      "r14_room_main.jpg",
+      "r14_room_changed.jpg",
+      "r14_panel_dead.jpg",
+      "r14_panel_live.jpg",
+      "r14_window_dark.jpg",
+      "r14_window_beacon.jpg",
+      "r14_dock_full.jpg",
+      "r14_dock_empty.jpg",
+      "r14_locker_locked.jpg",
+      "r14_locker_open.jpg",
+      "r14_locker_empty.jpg",
+      "r14_door_frozen.jpg",
+      "r14_door_thawing.jpg",
+      "r14_door_key_in.jpg",
+      "r14_door_open.jpg"
+    ]
+  },
+  {
+    "id": 15,
+    "act": 2,
+    "act_name": "Historic Cultural Ateliers & Technical Chambers",
+    "difficulty_tier": "Very Hard",
+    "difficulty_score": 49,
+    "title_en": "Victorian Letterpress Printshop",
+    "title_zh": "维多利亚活字印刷坊",
+    "setting_en": "1880s Fleet Street brick-and-timber letterpress workshop with oak California job type-case cabinet, marble imposing stone holding locked metal lead-type chase, ink mixing slab, cast-iron Albion proof press, and iron-bound carriage exit door",
+    "setting_zh": "1880年代伦敦舰队街砖木结构活字印刷坊，配加州活字木柜、大理石拼版台铅字版、油墨调墨台、铸铁阿尔比恩打样机与包铁木门",
+    "lighting_mood": "Cool overcast Victorian workshop daylight paired with warm brass gaslight sconce over marble imposing stone → crisp high-contrast ink-on-rag proof glow at Albion press",
+    "wide_shot_initial": "r15_room_main.jpg (cast-iron Albion proof press platen raised & dry, broadsheet drying bed blank)",
+    "wide_shot_changed": "r15_room_changed.jpg (Albion press lever pulled & platen inked, freshly printed black-on-cream broadsheet specimen resting prominently on press bed)",
+    "zoom_spots": [
+      "stone",
+      "typecase",
+      "inktable",
+      "press",
+      "door"
+    ],
+    "items": [
+      {
+        "id": "dryBrayer",
+        "name_en": "Dry Rubber Brayer",
+        "name_zh": "干橡胶滚墨轮",
+        "found_in": "typecase",
+        "used_on": "inspectBrayer"
+      },
+      {
+        "id": "inkTin",
+        "name_en": "Printers' Black Ink Tin",
+        "name_zh": "黑色铅印油墨罐",
+        "found_in": "inktable",
+        "used_on": "inspectBrayer"
+      },
+      {
+        "id": "inkedBrayer",
+        "name_en": "Inked Brayer Roller",
+        "name_zh": "沾墨滚墨轮",
+        "found_in": "combine",
+        "used_on": "press"
+      },
+      {
+        "id": "shopKey",
+        "name_en": "Carriage Door Iron Key",
+        "name_zh": "印刷坊大铁钥匙",
+        "found_in": "press",
+        "used_on": "door"
+      }
+    ],
+    "toolbox_combines": [
+      {
+        "item_a": "dryBrayer",
+        "item_b": "inkTin",
+        "result": "inkedBrayer",
+        "mechanic": "Inspect Dry Rubber Brayer, manually select Printers' Black Ink Tin, tap roller to coat sleeve evenly in glossy black letterpress ink"
+      }
+    ],
+    "two_step_actions": [
+      {
+        "target": "cast-iron Albion proof press",
+        "step1_state": "r15_press_inked.jpg (Inked Brayer rolled evenly over micro-engraved copper forme, cream rag paper tympan lowered)",
+        "step2_result": "r15_press_pulled.jpg (iron bar lever pulled -> triggers wide_shot_changed, producing crisp right-reading broadsheet proof and freeing Carriage Door Iron Key from counterweight catch)"
+      },
+      {
+        "target": "iron-bound Fleet Street carriage door",
+        "step1_state": "r15_door_key_in.jpg (printer's-mark cipher shield opened by 4936, Carriage Door Iron Key inserted in heavy iron warded lock)",
+        "step2_result": "r15_door_open.jpg (carriage door swung open to cobbled gaslit Victorian lane)"
+      }
+    ],
+    "core_puzzles": [
+      {
+        "name": "Mirrored Lead-Type Turned-Sort Identification",
+        "type": "Horizontal mirror-text reading + upside-down glyph spotting",
+        "clues": [
+          "stone (dry pewter lead-type chase): 4 rows of horizontally mirrored metal movable type run right-to-left ('TOKENS', 'LETTER', 'PRESS', 'ALBION' in mirror relief); in each row exactly one metal sort is physically inverted upside-down (a printer's turned sort)",
+          "typecase (oak drawer): Locked by a 4-ring rotating brass A-Z letter cylinder"
+        ],
+        "deduction_steps": "Read each horizontally reversed lead-type row right-to-left and spot the single upside-down metal letter in rows 1 to 4: Row 1 ('TOKENS') has K inverted; Row 2 ('LETTER') has E inverted; Row 3 ('PRESS') has R inverted; Row 4 ('ALBION') has N inverted -> KERN.",
+        "exact_solution": "KERN"
+      },
+      {
+        "name": "Proof-Sheet 36-Point Typographic Line Gauge",
+        "type": "Typographic point-size division + symbol remapping",
+        "clues": [
+          "press (pulled broadsheet proof): Fresh black-on-cream specimen displays a vertical brass-rule gauge labeled 36 PT beside 4 typographic blocks marked ¶, §, †, ‡; exactly 4 lines of ¶, 6 lines of §, 9 lines of †, and 12 lines of ‡ span the full 36 PT rule",
+          "door (brass keyhole cover): 4 numeral dials embossed in remapped order: †  ¶  ‡  §"
+        ],
+        "deduction_steps": "Divide the 36 PT gauge height by each block's exact line count to obtain its point size: ¶ = 36/4 = 9pt, § = 36/6 = 6pt, † = 36/9 = 4pt, ‡ = 36/12 = 3pt. Remap to the door dial sequence (†, ¶, ‡, §) -> 4936.",
+        "exact_solution": "4936"
+      }
+    ],
+    "walkthrough_order": [
+      "Step 1: Inspect stone -> read horizontally mirrored metal type rows and isolate the 4 upside-down turned sorts -> KERN",
+      "Step 2: Inspect typecase -> dial KERN on 4-letter brass cylinder -> collect Dry Rubber Brayer (typecase_empty)",
+      "Step 3: Inspect inktable -> collect Printers' Black Ink Tin (inktable_empty)",
+      "Step 4: Toolbox combine Dry Brayer + Ink Tin -> craft Inked Brayer Roller",
+      "Step 5: Inspect press -> manually equip Inked Brayer -> 2-step ink copper plate & pull iron lever -> triggers wide_shot_changed, prints 36 PT broadsheet specimen, and releases Carriage Door Iron Key (press_empty)",
+      "Step 6: Compute point sizes (¶=9, §=6, †=4, ‡=3), map to door order († ¶ ‡ §) -> dial 4936 on door shield -> manually equip Carriage Door Iron Key -> 2-step unlock & escape"
+    ],
+    "photo_count": 15,
+    "photo_manifest": [
+      "r15_room_main.jpg",
+      "r15_room_changed.jpg",
+      "r15_stone_forme.jpg",
+      "r15_typecase_locked.jpg",
+      "r15_typecase_open.jpg",
+      "r15_typecase_empty.jpg",
+      "r15_inktable_full.jpg",
+      "r15_inktable_empty.jpg",
+      "r15_press_dry.jpg",
+      "r15_press_inked.jpg",
+      "r15_press_pulled.jpg",
+      "r15_press_empty.jpg",
+      "r15_door_closed.jpg",
+      "r15_door_key_in.jpg",
+      "r15_door_open.jpg"
+    ]
+  },
+  {
+    "id": 16,
+    "act": 2,
+    "act_name": "Historic Cultural Ateliers & Technical Chambers",
+    "difficulty_tier": "Very Hard",
+    "difficulty_score": 50,
+    "title_en": "Sahara Cartographer's Tent",
+    "title_zh": "撒哈拉测绘师帐篷",
+    "setting_en": "1924 desert archaeological expedition marquee anchored to an oasis stone pavilion, outfitted with woven carpets, dual brass hourglass rack, charcoal limestone temple rubbing on easel, leather field trunk, gimbaled azimuth compass pedestal, and timber oasis exit door",
+    "setting_zh": "1924年撒哈拉沙漠科考测绘帐篷，配波斯地毯、双黄铜沙漏架、石碑象形文字拓片画架、皮质科考箱、方位罗盘座与铁栓绿洲木门",
+    "lighting_mood": "Warm ochre desert sunlight diffused through tan canvas → intense vertical zenith sun-shaft piercing open surveying roof flap directly onto gleaming brass azimuth pedestal",
+    "wide_shot_initial": "r16_room_main.jpg (canvas surveying roof flap laced shut, brass compass pedestal in dim shade, field trunk cable-locked)",
+    "wide_shot_changed": "r16_room_changed.jpg (surveying roof flap dropped open casting a sharp desert zenith beam onto the brass azimuth compass pedestal, leather field trunk unlatched)",
+    "zoom_spots": [
+      "hourglass",
+      "trunk",
+      "rubbing",
+      "compass",
+      "door"
+    ],
+    "items": [
+      {
+        "id": "compassNeedle",
+        "name_en": "Magnetized Compass Needle",
+        "name_zh": "磁化黄铜罗盘针",
+        "found_in": "trunk",
+        "used_on": "compass"
+      },
+      {
+        "id": "campKey",
+        "name_en": "Oasis Pavilion Key",
+        "name_zh": "绿洲石门铁钥匙",
+        "found_in": "compass",
+        "used_on": "door"
+      }
+    ],
+    "toolbox_combines": [],
+    "two_step_actions": [
+      {
+        "target": "gimbaled brass azimuth compass pedestal",
+        "step1_state": "r16_compass_needle_in.jpg (Magnetized Compass Needle seated onto sapphire center pivot, pointing along +13° E magnetic declination arc)",
+        "step2_result": "r16_compass_open.jpg (3 brass sight-vanes locked to 235° / 120° / 305° magnetic bearings, popping pedestal drawer open to reveal Oasis Pavilion Key)"
+      },
+      {
+        "target": "iron-latched oasis timber exit door",
+        "step1_state": "r16_door_key_in.jpg (Oasis Pavilion Key inserted in rusted desert mortise lock)",
+        "step2_result": "r16_door_open.jpg (timber exit door swung open onto sunlit Sahara dunes)"
+      }
+    ],
+    "core_puzzles": [
+      {
+        "name": "7-Min + 4-Min Dual Hourglass Exact 9-Min Sand Balance",
+        "type": "State-space temporal pouring/flipping logic",
+        "clues": [
+          "hourglass (dual brass gimbal rack): Unmarked 7-minute glass (A) and 4-minute glass (B) coupled to a brass escapement trip-pan stamped strictly with Roman numeral IX"
+        ],
+        "deduction_steps": "t=0: Flip both A(7) & B(4). t=4: B empties (A has 3 left); flip B immediately. t=7: A empties (B has 1 left); flip A immediately. t=8: B empties (A has 6 left on top, 1 in bottom); flip A immediately so its 1-min sand runs on top. t=9: A empties at exactly 9 minutes, tripping the counterweight to open the roof flap (wide_shot_changed) and unlatch the field trunk.",
+        "exact_solution": "t0:AB->t4:B->t7:A->t8:A=9min"
+      },
+      {
+        "name": "Egyptian Base-10 Hieroglyphs + Magnetic Declination Azimuth Lock",
+        "type": "Ancient base-10 numeral decoding + magnetic declination subtraction",
+        "clues": [
+          "rubbing (limestone charcoal rubbing): Cracked Rosetta-style margin fragment shows ∩ = |||||||||| and 𓍢 = ∩∩∩∩∩∩∩∩∩∩ (establishing |=1, ∩=10, 𓍢=100 without Arabic text); three landmark headings read Obelisk = 𓍢𓍢 ∩∩∩∩ ||||||||, Oasis = 𓍢 ∩∩∩ |||, Sphinx = 𓍢𓍢𓍢 ∩ ||||||||",
+          "compass (sunlit brass housing): Engraved compass rose depicts True North (star at 0°) and Magnetic North shifted +13° clockwise (East declination arc labeled 13° E)"
+        ],
+        "deduction_steps": "1) Decode Egyptian base-10 true bearings: Obelisk = 200+40+8 = 248°; Oasis = 100+30+3 = 133°; Sphinx = 300+10+8 = 318°. 2) Because Magnetic North lies 13° clockwise (East) of True North, subtract 13° from each true bearing to find the magnetic azimuths: Obelisk = 248-13 = 235°; Oasis = 133-13 = 120°; Sphinx = 318-13 = 305°. 3) Align the three brass sight-vanes to 235°, 120°, 305°.",
+        "exact_solution": "235-120-305"
+      }
+    ],
+    "walkthrough_order": [
+      "Step 1: Inspect hourglass -> execute exact 9-minute 7m+4m flip sequence (t0:both, t4:4m, t7:7m, t8:7m) -> triggers wide_shot_changed & unlatches expedition trunk",
+      "Step 2: Inspect trunk -> collect Magnetized Compass Needle (trunk_empty)",
+      "Step 3: Inspect rubbing -> decode base-10 hieroglyph true bearings (Obelisk 248°, Oasis 133°, Sphinx 318°)",
+      "Step 4: Inspect compass -> manually equip Compass Needle -> 2-step mount needle, observe +13° E declination arc, subtract 13° -> set vanes to 235° / 120° / 305° -> collect Oasis Pavilion Key (compass_empty)",
+      "Step 5: Inspect door -> manually equip Oasis Pavilion Key -> 2-step unlock & open door to sunlit Sahara oasis"
+    ],
+    "photo_count": 15,
+    "photo_manifest": [
+      "r16_room_main.jpg",
+      "r16_room_changed.jpg",
+      "r16_hourglass_idle.jpg",
+      "r16_hourglass_solved.jpg",
+      "r16_trunk_locked.jpg",
+      "r16_trunk_open.jpg",
+      "r16_trunk_empty.jpg",
+      "r16_rubbing_stone.jpg",
+      "r16_compass_bare.jpg",
+      "r16_compass_needle_in.jpg",
+      "r16_compass_open.jpg",
+      "r16_compass_empty.jpg",
+      "r16_door_closed.jpg",
+      "r16_door_key_in.jpg",
+      "r16_door_open.jpg"
+    ]
+  },
+  {
+    "id": 17,
+    "act": 2,
+    "act_name": "Historic Cultural Ateliers & Technical Chambers",
+    "difficulty_tier": "Very Hard",
+    "difficulty_score": 51,
+    "title_en": "Deep-Sea Bathysphere Sonar Pod",
+    "title_zh": "深海潜水球声呐舱",
+    "setting_en": "1970s riveted cast-steel abyssal bathysphere research chamber at 3,200m depth with thick circular acrylic ocean viewport, 3-tank brass ballast pressure manifold, emerald CRT polar sonar scope, waterproof chart desk, bolted equipment locker, and circular hydraulic pressure hatch",
+    "setting_zh": "1970年代铆接铸钢深海潜水球声呐舱，配厚亚克力深海舷窗、三罐压力平衡阀组、绿色荧光声呐示波屏、海图工作台与圆形液压舱门",
+    "lighting_mood": "Eerie deep-ocean cyan porthole light strobing with crimson hull-pressure alarm → calm emerald phosphor CRT sonar sweep & steady green safe-pressure cabin lighting",
+    "wide_shot_initial": "r17_room_main.jpg (red hull-pressure alarm strobing, CRT sonar screen black, circular hydraulic hatch missing its iron wheel)",
+    "wide_shot_changed": "r17_room_changed.jpg (green SAFE-PRESSURE cabin beacon illuminated, emerald CRT polar sonar sweeping live concentric rings)",
+    "zoom_spots": [
+      "manifold",
+      "sonar",
+      "logdesk",
+      "locker",
+      "hatch"
+    ],
+    "items": [
+      {
+        "id": "shearPin",
+        "name_en": "Steel Wheel Shear Pin",
+        "name_zh": "精钢手轮销钉",
+        "found_in": "logdesk",
+        "used_on": "inspectWheel"
+      },
+      {
+        "id": "hatchWheel",
+        "name_en": "Cast-Iron Hatch Wheel",
+        "name_zh": "铸铁舱门手轮",
+        "found_in": "locker",
+        "used_on": "inspectWheel"
+      },
+      {
+        "id": "assembledWheel",
+        "name_en": "Pinned Hydraulic Wheel",
+        "name_zh": "装配液压舱门轮",
+        "found_in": "combine",
+        "used_on": "hatch"
+      }
+    ],
+    "toolbox_combines": [
+      {
+        "item_a": "hatchWheel",
+        "item_b": "shearPin",
+        "result": "assembledWheel",
+        "mechanic": "Inspect Cast-Iron Hatch Wheel, manually select Steel Wheel Shear Pin, tap splined center collar to lock shear pin through hub"
+      }
+    ],
+    "two_step_actions": [
+      {
+        "target": "3-tank ballast pressure manifold",
+        "step1_state": "r17_manifold_alarm.jpg (coupled ballast gauges reading A=5, B=2, C=7 bar under red alarm)",
+        "step2_result": "r17_manifold_equalized.jpg (valves set 3-4-2, all three tanks locked at 15 bar green zone -> triggers wide_shot_changed & powers CRT sonar)"
+      },
+      {
+        "target": "circular watertight hydraulic hatch",
+        "step1_state": "r17_hatch_wheel_in.jpg (Pinned Hydraulic Wheel seated onto splined hatch spindle)",
+        "step2_result": "r17_hatch_open.jpg (wheel spun counter-clockwise retracting 6 hydraulic dogs, swinging hatch open to bright docking bell)"
+      }
+    ],
+    "core_puzzles": [
+      {
+        "name": "Coupled 3-Valve Linear Pressure Equalization",
+        "type": "3×3 linear algebra system via physical manifold valves",
+        "clues": [
+          "manifold (analog gauges): Initial tank pressures read A=5 bar, B=2 bar, C=7 bar; green SAFE target zone on all three gauges is 15 bar (required deltas: ΔA=+10, ΔB=+13, ΔC=+8)",
+          "manifold (copper pipe orifice tags): Valve V1 feeds (+2A, +1B, 0C) per turn; Valve V2 feeds (+1A, +2B, +1C) per turn; Valve V3 feeds (0A, +1B, +2C) per turn"
+        ],
+        "deduction_steps": "Solve the invertible linear system 2v1+v2=10, v1+2v2+v3=13, v2+2v3=8 (det=4, unique integer solution): from eq1 v2=10-2v1; from eq3 v3=v1-1; substitute into eq2: v1 + 20 - 4v1 + v1 - 1 = 13 -> 2v1 = 6 -> v1=3, v2=4, v3=2. Verify: A=5+6+4=15, B=2+3+8+2=15, C=7+4+4=15.",
+        "exact_solution": "3-4-2"
+      },
+      {
+        "name": "Dual 3-Circle Polar/Grid Sonar Trilateration",
+        "type": "Pythagorean range-circle intersection geometry",
+        "clues": [
+          "sonar (live CRT scope) + logdesk (9x9 abyssal coordinate grid): Channel A (green echoes) broadcasts 3 seafloor transponder range pings: (1,4) r=5, (9,4) r=5, (2,3) r=5",
+          "sonar (live CRT scope): Channel B (amber echoes) broadcasts 3 range pings: (1,2) r=5, (9,6) r=5, (4,9) r=3"
+        ],
+        "deduction_steps": "Triangulate Channel A: circles (1,4) r=5 and (9,4) r=5 intersect at (5,7) and (5,1); checking (2,3) r=5 gives (5-2)²+(7-3)²=25=5² while (5,1) gives 13≠25 -> unique beacon A=(5,7). Triangulate Channel B: circles (1,2) r=5 and (9,6) r=5 intersect at (4,6) and (6,2); checking (4,9) r=3 gives (4-4)²+(6-9)²=9=3² while (6,2) gives 53≠9 -> unique beacon B=(4,6). Combine (XA,YA,XB,YB) -> 5746.",
+        "exact_solution": "5746"
+      }
+    ],
+    "walkthrough_order": [
+      "Step 1: Inspect logdesk -> collect Steel Wheel Shear Pin (logdesk_empty) and study 9x9 bathymetry coordinate grid",
+      "Step 2: Inspect manifold -> solve coupled 3-valve pressure equalization (V1=3, V2=4, V3=2 -> all gauges 15 bar) -> triggers wide_shot_changed & powers CRT sonar",
+      "Step 3: Inspect sonar -> perform 3-circle trilateration for Channel A=(5,7) and Channel B=(4,6) -> 5746",
+      "Step 4: Inspect locker -> enter 5746 -> collect Cast-Iron Hatch Wheel (locker_empty)",
+      "Step 5: Toolbox combine Cast-Iron Hatch Wheel + Steel Shear Pin -> craft Pinned Hydraulic Wheel",
+      "Step 6: Inspect hatch -> manually equip Pinned Hydraulic Wheel -> 2-step mount & spin counter-clockwise to open pressure hatch"
+    ],
+    "photo_count": 14,
+    "photo_manifest": [
+      "r17_room_main.jpg",
+      "r17_room_changed.jpg",
+      "r17_manifold_alarm.jpg",
+      "r17_manifold_equalized.jpg",
+      "r17_sonar_dead.jpg",
+      "r17_sonar_live.jpg",
+      "r17_logdesk_full.jpg",
+      "r17_logdesk_empty.jpg",
+      "r17_locker_locked.jpg",
+      "r17_locker_open.jpg",
+      "r17_locker_empty.jpg",
+      "r17_hatch_closed.jpg",
+      "r17_hatch_wheel_in.jpg",
+      "r17_hatch_open.jpg"
+    ]
+  },
+  {
+    "id": 18,
+    "act": 2,
+    "act_name": "Historic Cultural Ateliers & Technical Chambers",
+    "difficulty_tier": "Expert",
+    "difficulty_score": 52,
+    "title_en": "Gothic Cathedral Bell Tower",
+    "title_zh": "哥特教堂钟楼",
+    "setting_en": "14th-century vaulted limestone cathedral belfry with iron-shuttered stained-glass rose window, inlaid stone compass-sundial floor, 5 braided hemp bell-ropes descending from 5 differently sized bronze bells, stone winch bench, and pulley-rigged oak floor trapdoor",
+    "setting_zh": "14世纪石灰岩穹顶哥特教堂钟楼，配铁百叶彩绘玫瑰花窗、地面石刻日晷盘、五根铜钟拉绳、绞盘石台与滑轮配重橡木地窖门",
+    "lighting_mood": "Dusty indigo vaulted medieval twilight → radiant ruby-and-gold stained-glass noon rays slicing diagonally onto the carved floor sundial",
+    "wide_shot_initial": "r18_room_main.jpg (rose-window storm louvre cranked shut, floor sundial dim, heavy oak floor trapdoor bolted flush)",
+    "wide_shot_changed": "r18_room_changed.jpg (rose-window louvre wide open flooding floor sundial with crimson-gold rays, gnomon shadow slicing straight through 72° bronze medallion)",
+    "zoom_spots": [
+      "winch",
+      "shutter",
+      "sundial",
+      "ropes",
+      "trapdoor"
+    ],
+    "items": [
+      {
+        "id": "louvreCrank",
+        "name_en": "Iron Louvre Crank",
+        "name_zh": "铁制窗叶摇柄",
+        "found_in": "winch",
+        "used_on": "shutter"
+      },
+      {
+        "id": "counterweight",
+        "name_en": "Lead Counterweight Block",
+        "name_zh": "铸铅配重块",
+        "found_in": "ropes",
+        "used_on": "trapdoor"
+      }
+    ],
+    "toolbox_combines": [],
+    "two_step_actions": [
+      {
+        "target": "rose-window iron storm louvre",
+        "step1_state": "r18_shutter_crank_in.jpg (Iron Louvre Crank seated onto square limestone drive spindle)",
+        "step2_result": "r18_shutter_open.jpg (storm louvre swung open flooding tower with stained-glass sunbeams -> triggers wide_shot_changed)"
+      },
+      {
+        "target": "counterweight-rigged oak floor trapdoor",
+        "step1_state": "r18_trapdoor_weight_in.jpg (Lead Counterweight Block hooked onto taut overhead pulley cleat)",
+        "step2_result": "r18_trapdoor_open.jpg (cleat released, counterweight dropping to hoist massive oak trapdoor open onto spiral spire stairs)"
+      }
+    ],
+    "core_puzzles": [
+      {
+        "name": "Stained-Glass Pentagonal Sundial Modular Angle Progression",
+        "type": "Signed modular 360° circle arithmetic",
+        "clues": [
+          "sundial (carved limestone floor): 5 bronze pitch medallions spaced around a 360° pentagon every 72°: C=0°, D=72°, E=144°, G=216°, A=288°; iron gnomon shadow points sharply at 72° (D)",
+          "shutter (sunlit stone mullion rim): Chiseled sun-wheel icon followed by 4 signed angular progressions: +144° , -72° , +144° , +72°"
+        ],
+        "deduction_steps": "Start at gnomon shadow 72° (D), then step sequentially modulo 360°: 1) 72° = D; 2) 72°+144° = 216° = G; 3) 216°-72° = 144° = E; 4) 144°+144° = 288° = A; 5) (288°+72°) mod 360° = 0° = C -> musical pitch sequence D -> G -> E -> A -> C.",
+        "exact_solution": "D-G-E-A-C"
+      },
+      {
+        "name": "5-Bell Diameter-to-Pitch Acoustic Rope Sequence",
+        "type": "Acoustic physics (bell size vs pitch) + scrambled spatial remapping",
+        "clues": [
+          "ropes (belfry beam): 5 unlabelled hemp ropes hang directly under 5 visible bronze bell skirts of distinct diameters (left-to-right): Rope 1 = Medium-Small, Rope 2 = Largest, Rope 3 = Smallest, Rope 4 = Medium-Large, Rope 5 = Medium"
+        ],
+        "deduction_steps": "Larger bronze bell diameter produces lower resonant pitch across the 5-note pentatonic carillon (C=Largest -> D=Medium-Large -> E=Medium -> G=Medium-Small -> A=Smallest). Map each rope: Rope 2=C, Rope 4=D, Rope 5=E, Rope 1=G, Rope 3=A. Translate the sundial pitch sequence D -> G -> E -> A -> C into rope numbers: 4 -> 1 -> 5 -> 3 -> 2.",
+        "exact_solution": "4-1-5-3-2"
+      }
+    ],
+    "walkthrough_order": [
+      "Step 1: Inspect winch -> collect Iron Louvre Crank (winch_empty)",
+      "Step 2: Inspect shutter -> manually equip Louvre Crank -> 2-step open stained-glass louvre -> triggers wide_shot_changed & exposes rim angle progression (+144°, -72°, +144°, +72°)",
+      "Step 3: Inspect sundial -> start at gnomon shadow 72° (D) and compute modular 360° sequence -> D -> G -> E -> A -> C",
+      "Step 4: Inspect ropes -> rank 5 bronze bells by diameter (largest=C to smallest=A) -> pull ropes 4-1-5-3-2 -> ratchet chute drops Lead Counterweight Block (ropes_empty)",
+      "Step 5: Inspect trapdoor -> manually equip Lead Counterweight Block -> 2-step hook onto pulley & release cleat -> hoist oak trapdoor open to escape"
+    ],
+    "photo_count": 14,
+    "photo_manifest": [
+      "r18_room_main.jpg",
+      "r18_room_changed.jpg",
+      "r18_winch_full.jpg",
+      "r18_winch_empty.jpg",
+      "r18_shutter_closed.jpg",
+      "r18_shutter_crank_in.jpg",
+      "r18_shutter_open.jpg",
+      "r18_sundial_lit.jpg",
+      "r18_ropes_locked.jpg",
+      "r18_ropes_open.jpg",
+      "r18_ropes_empty.jpg",
+      "r18_trapdoor_closed.jpg",
+      "r18_trapdoor_weight_in.jpg",
+      "r18_trapdoor_open.jpg"
+    ]
+  },
+  {
+    "id": 19,
+    "act": 2,
+    "act_name": "Historic Cultural Ateliers & Technical Chambers",
+    "difficulty_tier": "Expert",
+    "difficulty_score": 53,
+    "title_en": "Analog Photo Darkroom",
+    "title_zh": "胶片暗房",
+    "setting_en": "1970s black-tiled concrete film photography darkroom with overhead white/red safelight toggle panel & color-banded reagent flasks, light-safe Ilford paper box, Beseler 50mm vertical enlarger, 3-tray stainless chemical sink (Developer / Stop / Fixer), and revolving light-trap darkroom door",
+    "setting_zh": "1970年代黑瓷砖胶片冲洗暗房，配白光/红光安全灯切换盒、四色玻璃试剂瓶、感光相纸盒、Beseler 50mm放大机、显影定影三联药盘与旋转遮光暗门",
+    "lighting_mood": "Harsh overhead white fluorescent studio light exposing color-banded glass flasks → dramatic deep ruby-red Kodak safelight washing out red decoy ink and protecting silver-halide paper",
+    "wide_shot_initial": "r19_room_main.jpg (bright overhead white worklight ON, light-safe photo paper box sealed, enlarger lamp off)",
+    "wide_shot_changed": "r19_room_changed.jpg (overhead white light OFF, deep ruby-red safelight ON bathing enlarger & chemical sink in crimson glow)",
+    "zoom_spots": [
+      "switchbox",
+      "paperbox",
+      "enlarger",
+      "trays",
+      "door"
+    ],
+    "items": [
+      {
+        "id": "blankPaper",
+        "name_en": "Unexposed Silver-Halide Paper",
+        "name_zh": "未曝光银盐相纸",
+        "found_in": "paperbox",
+        "used_on": "enlarger"
+      },
+      {
+        "id": "exposedPaper",
+        "name_en": "Latent Exposed Print",
+        "name_zh": "潜影已曝光相纸",
+        "found_in": "enlarger",
+        "used_on": "trays"
+      }
+    ],
+    "toolbox_combines": [],
+    "two_step_actions": [
+      {
+        "target": "Beseler vertical photo enlarger easel",
+        "step1_state": "r19_enlarger_paper_in.jpg (Unexposed Silver-Halide Paper positioned under easel blades under red safelight)",
+        "step2_result": "r19_enlarger_idle.jpg (bellows focused at v=150mm & aperture/timer flashed at f/8 for 16s, yielding Latent Exposed Print into toolbox)"
+      },
+      {
+        "target": "Developer & Fixer stainless chemical bath",
+        "step1_state": "r19_trays_developing.jpg (Latent Exposed Print submerged in Tray 1 Developer with bamboo tongs, dark contact-sheet markings emerging)",
+        "step2_result": "r19_trays_fixed.jpg (print transferred to Tray 3 Fixer, locking permanent sharp B&W photo showing underside digits A=6, B=2, C=9, D=4)"
+      },
+      {
+        "target": "revolving darkroom light-trap door",
+        "step1_state": "r19_door_unlatched.jpg (9642 unlocks green solenoid & draws steel interlock safety pin half-open)",
+        "step2_result": "r19_door_open.jpg (heavy revolving light-trap drum rotated open into bright photography studio)"
+      }
+    ],
+    "core_puzzles": [
+      {
+        "name": "White-Light vs. Red-Safelight Optical Color Separation",
+        "type": "Spectral light-absorption switching (chromatic filtration)",
+        "clues": [
+          "switchbox (under WHITE light): Wall chart appears cluttered with overlapping red and cyan markings, while 4 reagent flasks clearly show distinct colored bands: A=Red, B=Blue, C=Green, D=Yellow",
+          "switchbox (under RED SAFELIGHT): Red decoy strokes vanish completely against red-lit white paper, isolating clean pitch-black cyan reciprocity data ('f/4 @ 4s -> f/8'); simultaneously the 4 colored flasks appear indistinguishable monochrome"
+        ],
+        "deduction_steps": "Switch to Red Safelight (wide_shot_changed) to filter out red decoy ink and read 'f/4 @ 4s -> f/8' safely without fogging photo paper; after fixing the developed print so it becomes light-safe, switch BACK to White Light to identify the true colors of flasks A(Red), B(Blue), C(Green), D(Yellow).",
+        "exact_solution": "A=Red,B=Blue,C=Green,D=Yellow"
+      },
+      {
+        "name": "Thin-Lens Enlarger Focus & F-Stop Reciprocity",
+        "type": "Optical thin-lens equation + photographic exposure square-law",
+        "clues": [
+          "enlarger (brass lens barrel & upper bellows): Mounted lens stamped f = 50 mm; negative-to-lens bellows gauge fixed at u = 75 mm",
+          "switchbox (cyan ink isolated under Red Safelight): Baseline test strip reads f/4 @ 4s, target print requires f/8"
+        ],
+        "deduction_steps": "1) Thin-lens equation 1/f = 1/u + 1/v -> 1/50 = 1/75 + 1/v -> 1/v = (3-2)/150 = 1/150 -> focus bellows height v = 150 mm. 2) F-stop reciprocity: stopping down 2 full stops from f/4 to f/8 cuts light area by (8/4)² = 4×, so exposure time multiplies by 4: 4s × 4 = 16s. Dial v=150mm & f/8 @ 16s to expose crisp print.",
+        "exact_solution": "v=150mm|f/8@16s"
+      },
+      {
+        "name": "Fixed Contact-Sheet Flask Mapping",
+        "type": "Cross-lighting photographic clue synthesis",
+        "clues": [
+          "trays (fixed B&W print): Reveals overhead macro digits etched under flasks: A=6, B=2, C=9, D=4",
+          "door (interlock keypad): 4 colored glass indicator gems left-to-right: Green · Red · Yellow · Blue"
+        ],
+        "deduction_steps": "Toggle back to White Light to match flask colors to developed digits: Green=C(9), Red=A(6), Yellow=D(4), Blue=B(2) -> 9642.",
+        "exact_solution": "9642"
+      }
+    ],
+    "walkthrough_order": [
+      "Step 1: Inspect switchbox under White Light -> note colored bands on flasks A(Red), B(Blue), C(Green), D(Yellow) -> flip toggle to RED SAFELIGHT (triggers wide_shot_changed & isolates cyan 'f/4 @ 4s -> f/8')",
+      "Step 2: Inspect paperbox (safe only under Red Safelight) -> open box & collect Unexposed Silver-Halide Paper (paperbox_empty)",
+      "Step 3: Inspect enlarger -> manually equip Photo Paper -> 2-step solve thin-lens (1/50=1/75+1/v -> v=150mm) & reciprocity (f/8 -> 16s) -> expose Latent Exposed Print",
+      "Step 4: Inspect trays -> manually equip Latent Exposed Print -> 2-step Developer then Fixer bath -> reveal permanent B&W photo (A=6, B=2, C=9, D=4)",
+      "Step 5: Toggle White Light back ON if needed to verify flask colors -> map door gems Green·Red·Yellow·Blue -> 9642",
+      "Step 6: Inspect door -> enter 9642 -> 2-step pull safety pin & rotate revolving light-trap drum to escape"
+    ],
+    "photo_count": 15,
+    "photo_manifest": [
+      "r19_room_main.jpg",
+      "r19_room_changed.jpg",
+      "r19_switchbox_white.jpg",
+      "r19_switchbox_red.jpg",
+      "r19_paperbox_closed.jpg",
+      "r19_paperbox_open.jpg",
+      "r19_paperbox_empty.jpg",
+      "r19_enlarger_idle.jpg",
+      "r19_enlarger_paper_in.jpg",
+      "r19_trays_idle.jpg",
+      "r19_trays_developing.jpg",
+      "r19_trays_fixed.jpg",
+      "r19_door_closed.jpg",
+      "r19_door_unlatched.jpg",
+      "r19_door_open.jpg"
+    ]
+  },
+  {
+    "id": 20,
+    "act": 2,
+    "act_name": "Historic Cultural Ateliers & Technical Chambers",
+    "difficulty_tier": "Expert+",
+    "difficulty_score": 54,
+    "title_en": "Orbital Airlock Chamber",
+    "title_zh": "轨道空间站气闸舱",
+    "setting_en": "Brushed-titanium and Kevlar-padded low-Earth-orbit station airlock module with curved armored Earth-view cupola window, EVA suit locker, exposed IEEE Boolean avionics logic board, 3-cylinder O2/N2/He life-support gas manifold, and dual-keyhole circular bulkhead airlock hatch",
+    "setting_zh": "低地球轨道空间站钛合金气闸舱，配弧形观地穹顶窗、舱外宇航服柜、外露布尔逻辑电路板、三气路气压平衡面板与双钥匙圆形气闸舱门",
+    "lighting_mood": "Pulsing amber-red decompression alert against electric-blue Earthlimb curvature → crisp sterile white orbital illumination with steady emerald-green airlock halo",
+    "wide_shot_initial": "r20_room_main.jpg (amber caution strobes active, circular bulkhead airlock halo glowing red, life-support manifold offline)",
+    "wide_shot_changed": "r20_room_changed.jpg (steady clinical white cabin lights restored, circular bulkhead airlock status halo glowing solid emerald green)",
+    "zoom_spots": [
+      "suitlocker",
+      "logicboard",
+      "gaspanel",
+      "cupola",
+      "airlock"
+    ],
+    "items": [
+      {
+        "id": "blueKey",
+        "name_en": "Commander Blue Airlock Key",
+        "name_zh": "指挥官蓝色气闸钥匙",
+        "found_in": "suitlocker",
+        "used_on": "airlock"
+      },
+      {
+        "id": "goldKey",
+        "name_en": "Engineer Gold Override Key",
+        "name_zh": "工程师金色覆写钥匙",
+        "found_in": "cupola",
+        "used_on": "airlock"
+      }
+    ],
+    "toolbox_combines": [],
+    "two_step_actions": [
+      {
+        "target": "life-support 3-axis gas balance manifold",
+        "step1_state": "r20_gaspanel_offline.jpg (booted by Boolean board, 3 cylinder valves closed at 0 kPa)",
+        "step2_result": "r20_gaspanel_balanced.jpg (cylinders dialed 3-2-5, locking gauges at 21 kPa O2 / 75 kPa N2 / 4 kPa He / 100 kPa Total -> triggers wide_shot_changed & unlatches cupola mag-vault)"
+      },
+      {
+        "target": "dual-key circular orbital bulkhead airlock",
+        "step1_state": "r20_airlock_keys_in.jpg (Commander Blue Key and Engineer Gold Key both seated in twin anodized titanium slots)",
+        "step2_result": "r20_airlock_open.jpg (simultaneous dual-key turn retracts bulkhead dogs and swings circular airlock open to luminous orbital hub)"
+      }
+    ],
+    "core_puzzles": [
+      {
+        "name": "4-Gate Cascaded IEEE Boolean Logic Board (XOR / OR / AND)",
+        "type": "Digital logic gate truth-table constraint solving",
+        "clues": [
+          "logicboard (silkscreen PCB): 4 binary toggle switches (A, B, C, D) wired through 4 standard IEEE gate symbols (no text names) driving 4 status LEDs that must all illuminate Green (1): G1 = XOR(A, B), G2 = OR(B, C), G3 = AND(G1, D), G4 = XOR(G2, C)"
+        ],
+        "deduction_steps": "Work backward from G4 = XOR(OR(B,C), C) = 1: if C=1, OR(B,1)=1 so XOR(1,1)=0 (impossible); thus C=0, which simplifies G4 to XOR(B,0)=B=1 -> B=1, C=0 (satisfies G2=OR(1,0)=1). Next G1=XOR(A,B)=XOR(A,1)=1 -> A=0. Finally G3=AND(G1,D)=AND(1,D)=1 -> D=1. Unique solution out of all 16 combinations: A=0, B=1, C=0, D=1 (0101).",
+        "exact_solution": "0101"
+      },
+      {
+        "name": "O2 / N2 / He 3-Axis Partial-Pressure Gas Balance (100 kPa)",
+        "type": "Dalton's Law of Partial Pressures linear gas-mixture system",
+        "clues": [
+          "cupola (EVA atmospheric spec placard): Sea-level cabin target = 100 kPa Total (21% O2, 75% N2, 4% He -> 21 kPa O2, 75 kPa N2, 4 kPa He)",
+          "gaspanel (3 cylinder metering valves): Cylinder 1 (Pure O2) adds (+4 O2, 0 N2, 0 He) kPa/turn; Cylinder 2 (Heliox 50/50) adds (+2 O2, 0 N2, +2 He) kPa/turn; Cylinder 3 (Nitrox 1:15) adds (+1 O2, +15 N2, 0 He) kPa/turn"
+        ],
+        "deduction_steps": "Solve each coupled partial-pressure axis: 1) N2 comes only from Cylinder 3: 15×v3 = 75 -> v3 = 5 turns (also contributes +5 kPa O2). 2) He comes only from Cylinder 2: 2×v2 = 4 -> v2 = 2 turns (also contributes +4 kPa O2). 3) Remaining O2 needed from Cylinder 1: 21 - 5 - 4 = 12 kPa -> 12/4 -> v1 = 3 turns. Verify: O2=12+4+5=21 kPa, N2=75 kPa, He=4 kPa, Total=100 kPa.",
+        "exact_solution": "3-2-5"
+      }
+    ],
+    "walkthrough_order": [
+      "Step 1: Inspect suitlocker -> collect Commander Blue Airlock Key (suitlocker_empty)",
+      "Step 2: Inspect logicboard -> solve cascaded 4-gate IEEE circuit (XOR/OR/AND/XOR -> all 4 LEDs green) -> toggle A=0, B=1, C=0, D=1 (0101) -> boots life-support gas panel",
+      "Step 3: Inspect cupola -> read EVA atmospheric target placard (21% O2, 75% N2, 4% He, 100 kPa)",
+      "Step 4: Inspect gaspanel -> solve 3-cylinder Dalton partial-pressure balance (v1=3, v2=2, v3=5) -> triggers wide_shot_changed & releases cupola mag-vault",
+      "Step 5: Inspect cupola -> collect Engineer Gold Override Key from unlatched mag-vault (cupola_empty)",
+      "Step 6: Inspect airlock -> manually equip Blue Key then Gold Key -> 2-step dual-key turn to open bulkhead hatch (Act II Finale Escape)"
+    ],
+    "photo_count": 14,
+    "photo_manifest": [
+      "r20_room_main.jpg",
+      "r20_room_changed.jpg",
+      "r20_suitlocker_full.jpg",
+      "r20_suitlocker_empty.jpg",
+      "r20_logicboard_locked.jpg",
+      "r20_logicboard_solved.jpg",
+      "r20_gaspanel_offline.jpg",
+      "r20_gaspanel_balanced.jpg",
+      "r20_cupola_locked.jpg",
+      "r20_cupola_open.jpg",
+      "r20_cupola_empty.jpg",
+      "r20_airlock_closed.jpg",
+      "r20_airlock_keys_in.jpg",
+      "r20_airlock_open.jpg"
+    ]
+  },
+  {
+    "id": 21,
+    "act": 3,
+    "act_name": "Classical Mansions, Craft Studios & Rare Archives",
+    "difficulty_tier": "Expert+",
+    "difficulty_score": 54,
+    "title_en": "Florentine Violin Luthier Workshop",
+    "title_zh": "佛罗伦萨小提琴制琴工坊",
+    "setting_en": "17th-century Florentine terracotta-and-spruce master violin luthier's workshop with suspended varnished violin bellies, amber shellac varnish shelf, spruce workbench holding a wood-glue clamped violin body, 4-peg ebony violin tuning cradle, and carved walnut workshop door",
+    "setting_zh": "17世纪佛罗伦萨红陶与云杉提琴制作大师工坊，配悬挂小提琴面板架、琥珀漆架、木胶夹紧琴身的工作台、四弦调音琴头座与雕花胡桃木门",
+    "lighting_mood": "Warm golden Tuscan afternoon sunlight slanting through leaded workshop casements across glossy shellac varnish → richer amber reflections revealing the carved workbench inlay once the clamped violin is released",
+    "wide_shot_initial": "r21_room_main.jpg (spruce violin top-plate clamped flat on workbench under 3 brass spool clamps, workbench inlay concealed)",
+    "wide_shot_changed": "r21_room_changed.jpg (spool clamps released and violin body mounted upright on workbench stand, exposing recessed spruce proportion plaque)",
+    "zoom_spots": [
+      "varnish",
+      "bench",
+      "rack",
+      "pegbox",
+      "door"
+    ],
+    "items": [
+      {
+        "id": "brassCaliper",
+        "name_en": "Brass Vernier Caliper",
+        "name_zh": "黄铜游标卡尺",
+        "found_in": "varnish",
+        "used_on": "rack"
+      },
+      {
+        "id": "luthierKey",
+        "name_en": "Florentine Workshop Key",
+        "name_zh": "佛罗伦萨工坊钥匙",
+        "found_in": "pegbox",
+        "used_on": "door"
+      }
+    ],
+    "toolbox_combines": [],
+    "two_step_actions": [
+      {
+        "target": "3 brass wood-glue spool clamps on violin soundboard",
+        "step1_state": "r21_bench_loosened.jpg (spool clamps backed off in alternating tension-relief sequence Center -> Left -> Right without warping spruce)",
+        "step2_result": "r21_bench_open.jpg (violin lifted upright -> triggers wide_shot_changed and exposes inlaid Cremonese F-hole ratio emblem ↕/↔)"
+      },
+      {
+        "target": "suspended master violins F-hole caliper gauge",
+        "step1_state": "r21_rack_caliper.jpg (Brass Vernier Caliper jaws spanned across Violin I–IV F-holes)",
+        "step2_result": "caliperMeasure interactive readout (I: L=75/W=25, II: L=80/W=16, III: L=84/W=12, IV: L=72/W=18)"
+      },
+      {
+        "target": "carved walnut Florentine workshop door",
+        "step1_state": "r21_door_key_in.jpg (Florentine Workshop Key inserted in wrought-iron baroque keyhole)",
+        "step2_result": "r21_door_open.jpg (walnut door swung open onto sunlit Oltrarno cobblestone alley)"
+      }
+    ],
+    "core_puzzles": [
+      {
+        "name": "Wood-Glue Clamp Alternating Tension Relief",
+        "type": "Mechanical load-balance release order",
+        "clues": [
+          "bench (3 brass spool clamps): Center, Left, and Right brass screws bear carved opposing helical thread arrows & strain washers showing uneven glue-joint load if outer edges are released before the central bridge block"
+        ],
+        "deduction_steps": "Relieve central arch tension first, then balance outer bouts: Center -> Left -> Right to free the spruce violin body without cracking the seam and expose the Cremonese F-hole ratio inlay (↕ / ↔).",
+        "exact_solution": "Center-Left-Right"
+      },
+      {
+        "name": "F-Hole Caliper Ratio × 4-String Mersenne Pitch Order",
+        "type": "Precision caliper ratio division + string acoustics (gauge & tension pitch ranking)",
+        "clues": [
+          "bench (inlaid spruce plaque): Depicts an F-hole silhouette with vertical length arrow (↕) over horizontal bridge-spacing arrow (↔)",
+          "rack (measured with Brass Vernier Caliper): Violin I (L=75mm, W=25mm), Violin II (L=80mm, W=16mm), Violin III (L=84mm, W=12mm), Violin IV (L=72mm, W=18mm)",
+          "pegbox (4-string tuning cradle): 4 uniform-density strings on pegs I–IV show diameter & tension: String I (0.60mm, 9kg), String II (0.80mm, 4kg), String III (0.50mm, 16kg), String IV (0.75mm, 9kg); standard violin tuning icon G->D->A->E (lowest to highest) sits above a 4-dial brass vault"
+        ],
+        "deduction_steps": "1) Calculate F-hole L/W caliper ratios: Violin I = 75/25 = 3; Violin II = 80/16 = 5; Violin III = 84/12 = 7; Violin IV = 72/18 = 4. 2) Rank the 4 strings strictly lowest-to-highest pitch using Mersenne's Law (f ∝ √T / d): II = √4/0.80 = 2.5 (G3, thickest & loosest); IV = √9/0.75 = 4.0 (D4); I = √9/0.60 = 5.0 (A4, same 9kg tension as IV but thinner); III = √16/0.50 = 8.0 (E5, thinnest & tightest) -> exact pitch order II -> IV -> I -> III. 3) Map ratios in pitch order (II, IV, I, III) -> 5437.",
+        "exact_solution": "5437"
+      }
+    ],
+    "walkthrough_order": [
+      "Step 1: Inspect varnish -> collect Brass Vernier Caliper (varnish_empty)",
+      "Step 2: Inspect bench -> 2-step release 3 wood-glue clamps in Center->Left->Right order -> triggers wide_shot_changed & exposes ↕/↔ F-hole ratio inlay",
+      "Step 3: Inspect rack -> manually equip Brass Vernier Caliper -> measure Violin I–IV F-holes (ratios: I=3, II=5, III=7, IV=4)",
+      "Step 4: Inspect pegbox -> rank strings I–IV lowest-to-highest pitch by gauge & tension (II -> IV -> I -> III) -> turn pegs in order & dial 5437 -> collect Florentine Workshop Key (pegbox_empty)",
+      "Step 5: Inspect door -> manually equip Florentine Workshop Key -> 2-step unlock & open walnut door to escape"
+    ],
+    "photo_count": 15,
+    "photo_manifest": [
+      "r21_room_main.jpg",
+      "r21_room_changed.jpg",
+      "r21_varnish_full.jpg",
+      "r21_varnish_empty.jpg",
+      "r21_bench_clamped.jpg",
+      "r21_bench_loosened.jpg",
+      "r21_bench_open.jpg",
+      "r21_rack_idle.jpg",
+      "r21_rack_caliper.jpg",
+      "r21_pegbox_locked.jpg",
+      "r21_pegbox_open.jpg",
+      "r21_pegbox_empty.jpg",
+      "r21_door_closed.jpg",
+      "r21_door_key_in.jpg",
+      "r21_door_open.jpg"
+    ]
+  },
+  {
+    "id": 22,
+    "act": 3,
+    "act_name": "Classical Mansions, Craft Studios & Rare Archives",
+    "difficulty_tier": "Expert+",
+    "difficulty_score": 55,
+    "title_en": "Royal Apothecary Poison Archive",
+    "title_zh": "皇家药剂毒物档案室",
+    "setting_en": "18th-century Habsburg royal court poison archive lined with blackened oak apothecary drawers, marble compounding slab, crystal rack of 4 clear stoppered poison phials, 1742 Latin pharmacopoeia lectern with nested brass apothecary weights, wax-sealed lead-lined iron specimen cabinet, and iron-banded archive door",
+    "setting_zh": "18世纪哈布斯堡宫廷毒物档案室，配乌木药屉、大理石研钵台、四支透明剧毒水晶瓶架、拉丁药典与嵌套黄铜砝码、红蜡铅封防毒铁柜及包铁档案门",
+    "lighting_mood": "Dim leaded-glass northern court gloom glinting off crystal stoppers → dramatic emerald-amber illumination spilling from the unsealed lead-lined iron cabinet",
+    "wide_shot_initial": "r22_room_main.jpg (heavy lead-lined iron poison cabinet shut tight behind unbroken crimson royal wax seal)",
+    "wide_shot_changed": "r22_room_changed.jpg (crimson wax seal broken and heavy lead-lined double doors swung wide revealing glowing emerald-lit specimen interior)",
+    "zoom_spots": [
+      "mortar",
+      "reagents",
+      "ledger",
+      "leadcab",
+      "door"
+    ],
+    "items": [
+      {
+        "id": "litmusKit",
+        "name_en": "Brass Litmus Strip Vial",
+        "name_zh": "黄铜石蕊试纸筒",
+        "found_in": "mortar",
+        "used_on": "reagents"
+      },
+      {
+        "id": "archiveKey",
+        "name_en": "Lead-Cased Archive Key",
+        "name_zh": "铅鞘皇家档案钥匙",
+        "found_in": "leadcab",
+        "used_on": "door"
+      }
+    ],
+    "toolbox_combines": [],
+    "two_step_actions": [
+      {
+        "target": "4 clear royal poison phials (litmus pH test)",
+        "step1_state": "r22_reagents_dipping.jpg (universal litmus strips poised in unstoppered necks of Belladonna, Aconite, Hemlock, and Arsenic phials)",
+        "step2_result": "r22_reagents_colored.jpg (strips saturated into vivid pH colors: Belladonna=Red, Aconite=Violet, Hemlock=Yellow, Arsenic=Green)"
+      },
+      {
+        "target": "wax-sealed lead-lined poison cabinet",
+        "step1_state": "r22_leadcab_unsealing.jpg (7594 dialed on ℈ brass wheels releasing iron seal clamp half-drawn against crimson royal wax)",
+        "step2_result": "r22_leadcab_open.jpg (brittle royal wax seal cracked and lead-lined doors swung wide -> triggers wide_shot_changed, exposing Lead-Cased Archive Key)"
+      },
+      {
+        "target": "iron-banded royal archive door",
+        "step1_state": "r22_door_key_in.jpg (Lead-Cased Archive Key inserted in blackened iron escutcheon)",
+        "step2_result": "r22_door_open.jpg (heavy iron-banded archive door opened onto marble palace corridor)"
+      }
+    ],
+    "core_puzzles": [
+      {
+        "name": "Color-Reactive Litmus pH Spectrum Ordering",
+        "type": "Chemical indicator pH titration spectrum (Acid -> Neutral -> Base)",
+        "clues": [
+          "mortar (litmus vial barrel): Faded universal indicator chromatic arc runs Acid -> Base (Red -> Yellow -> Green -> Violet) with no numeric labels",
+          "reagents (dipped strips): Belladonna turns Crimson Red (strong acid), Hemlock turns Amber Yellow (weak acid), Arsenic turns Emerald Green (neutral), Aconite turns Deep Violet (strong base)"
+        ],
+        "deduction_steps": "Arrange the 4 tested poisons strictly along the pH indicator spectrum from strongest acid to strongest base (Red -> Yellow -> Green -> Violet): Belladonna -> Hemlock -> Arsenic -> Aconite.",
+        "exact_solution": "Belladonna-Hemlock-Arsenic-Aconite"
+      },
+      {
+        "name": "Latin Apothecary Dram-to-Scruple Conversion Cipher",
+        "type": "Historical non-decimal apothecary unit conversion",
+        "clues": [
+          "ledger (nested brass apothecary weights): Three ℈ (scruple) brass cups stack flush inside one ʒ (dram) cup (establishing 1 dram ʒ = 3 scruples ℈ without prose)",
+          "ledger (1742 Latin pharmacopoeia): Dosages read Belladonna: ʒii ℈i; Hemlock: ʒi ℈ii; Arsenic: ʒiii; Aconite: ʒi ℈i",
+          "leadcab (brass 4-dial combination wheel): Stamped above the dials with a single apothecary scruple glyph (℈)"
+        ],
+        "deduction_steps": "Convert each Latin dosage into total scruples (℈) using 1ʒ = 3℈: Belladonna = 2(3)+1 = 7℈; Hemlock = 1(3)+2 = 5℈; Arsenic = 3(3)+0 = 9℈; Aconite = 1(3)+1 = 4℈. Order by litmus pH spectrum (Belladonna, Hemlock, Arsenic, Aconite) -> 7594.",
+        "exact_solution": "7594"
+      }
+    ],
+    "walkthrough_order": [
+      "Step 1: Inspect mortar -> collect Brass Litmus Strip Vial (mortar_empty) and note Red->Yellow->Green->Violet arc",
+      "Step 2: Inspect reagents -> manually equip Litmus Vial -> 2-step dip strips -> reveal pH order Belladonna(Red) -> Hemlock(Yellow) -> Arsenic(Green) -> Aconite(Violet)",
+      "Step 3: Inspect ledger -> observe 3 nested ℈ cups = 1 ʒ cup -> convert Latin prescriptions to scruples (Belladonna=7, Hemlock=5, Arsenic=9, Aconite=4) -> 7594",
+      "Step 4: Inspect leadcab -> dial 7594 on ℈ lock -> 2-step unclamp & crack royal wax seal -> triggers wide_shot_changed -> collect Lead-Cased Archive Key (leadcab_empty)",
+      "Step 5: Inspect door -> manually equip Lead-Cased Archive Key -> 2-step unlock & escape"
+    ],
+    "photo_count": 15,
+    "photo_manifest": [
+      "r22_room_main.jpg",
+      "r22_room_changed.jpg",
+      "r22_mortar_full.jpg",
+      "r22_mortar_empty.jpg",
+      "r22_reagents_clear.jpg",
+      "r22_reagents_dipping.jpg",
+      "r22_reagents_colored.jpg",
+      "r22_ledger_latin.jpg",
+      "r22_leadcab_sealed.jpg",
+      "r22_leadcab_unsealing.jpg",
+      "r22_leadcab_open.jpg",
+      "r22_leadcab_empty.jpg",
+      "r22_door_closed.jpg",
+      "r22_door_key_in.jpg",
+      "r22_door_open.jpg"
+    ]
+  },
+  {
+    "id": 23,
+    "act": 3,
+    "act_name": "Classical Mansions, Craft Studios & Rare Archives",
+    "difficulty_tier": "Master",
+    "difficulty_score": 56,
+    "title_en": "Vienna Grand Piano Salon",
+    "title_zh": "维也纳三角钢琴沙龙",
+    "setting_en": "1890s Viennese gilded rococo music salon with polished black Bösendorfer concert grand piano, tufted velvet piano bench, rosewood Maelzel pyramid metronome on marble fireplace mantel, crystal chandelier, and gilded white-paneled double salon doors",
+    "setting_zh": "1890年代维也纳洛可可镀金音乐沙龙，配黑色贝森朵夫音乐会三角钢琴、天鹅绒琴凳、大理石壁炉梅尔采尔金字塔节拍器与法式双开雕花沙龙门",
+    "lighting_mood": "Soft cream Viennese late-afternoon sunlight through sheer-draped French windows → warm golden reflection radiating off the exposed cast-iron piano harp once the grand lid lifts",
+    "wide_shot_initial": "r23_room_main.jpg (black Bösendorfer concert grand piano lid closed flat, mantel metronome halted)",
+    "wide_shot_changed": "r23_room_changed.jpg (grand piano lid propped high on its brass stick revealing gleaming golden cast-iron harp & bass strings)",
+    "zoom_spots": [
+      "bench",
+      "metronome",
+      "keyboard",
+      "soundboard",
+      "door"
+    ],
+    "items": [
+      {
+        "id": "tuningHook",
+        "name_en": "Brass Soundboard Hook",
+        "name_zh": "黄铜音板钩匙",
+        "found_in": "bench",
+        "used_on": "soundboard"
+      },
+      {
+        "id": "salonKey",
+        "name_en": "Gilded Salon Key",
+        "name_zh": "维也纳沙龙镀金钥匙",
+        "found_in": "soundboard",
+        "used_on": "door"
+      }
+    ],
+    "toolbox_combines": [],
+    "two_step_actions": [
+      {
+        "target": "rosewood Maelzel pyramid metronome",
+        "step1_state": "r23_metronome_set.jpg (brass pendulum weight slid down to authentic 80 BPM notch on Maelzel scale)",
+        "step2_result": "r23_metronome_running.jpg (pendulum released ticking cleanly at 80 BPM, resonating base drawer open to reveal ivory slip '+4, -3, +6, -5')"
+      },
+      {
+        "target": "concealed grand piano soundboard latch",
+        "step1_state": "r23_soundboard_hook_in.jpg (Brass Soundboard Hook threaded carefully between taut golden bass strings into recessed latch ring)",
+        "step2_result": "r23_soundboard_open.jpg (soundboard latch pulled open revealing felt-lined spruce niche holding Gilded Salon Key)"
+      },
+      {
+        "target": "gilded double Viennese salon doors",
+        "step1_state": "r23_door_key_in.jpg (Gilded Salon Key inserted in rococo brass lockplate)",
+        "step2_result": "r23_door_open.jpg (double salon doors swung wide onto crystal-lit grand foyer)"
+      }
+    ],
+    "core_puzzles": [
+      {
+        "name": "Maelzel Metronome 3/4 Waltz BPM Pendulum Calculation",
+        "type": "Time-signature beat rate arithmetic + physical pendulum calibration",
+        "clues": [
+          "metronome (gilded marble mantel plaque): Engraved '3/4 WALTZ — 20 MEASURES = 45 SECONDS'",
+          "metronome (brass rod scale): Authentic Maelzel notches (60, 63, 66, 69, 72, 76, 80, 84, 88, 92, 96, 100, 120)"
+        ],
+        "deduction_steps": "In 3/4 time each measure holds 3 beats, so 20 measures = 20 × 3 = 60 beats. Completing 60 beats in 45 seconds (3/4 of a minute) yields 60 / (45/60) = 80 beats per minute (80 BPM). Slide weight to 80 BPM and release pendulum to unlock base drawer.",
+        "exact_solution": "80 BPM"
+      },
+      {
+        "name": "Bösendorfer Keyboard Signed Chromatic Semitone Walk",
+        "type": "Direct interactive white/black key signed semitone navigation",
+        "clues": [
+          "keyboard (unlabelled 1-octave Bösendorfer keys): A tiny mother-of-pearl inlay dot marks the starting key E (white key right of the 2-black-key group)",
+          "metronome (unlocked base drawer ivory slip): Displays 4 signed chromatic steps: '+4 , -3 , +6 , -5'"
+        ],
+        "deduction_steps": "Count every adjacent white and black key as 1 semitone (C=0, C#=1, D=2, D#=3, E=4, F=5, F#=6, G=7, G#=8, A=9, A#=10, B=11) starting from dotted E(4): 1) Start E(4); 2) 4+4 = 8 (G# / Ab, middle of 3 black keys); 3) 8-3 = 5 (F); 4) 5+6 = 11 (B); 5) 11-5 = 6 (F# / Gb, leftmost of 3 black keys). Playing E -> G# -> F -> B -> F# releases the grand lid catch (wide_shot_changed).",
+        "exact_solution": "E-G#-F-B-F#"
+      }
+    ],
+    "walkthrough_order": [
+      "Step 1: Inspect bench -> collect Brass Soundboard Hook (bench_empty)",
+      "Step 2: Inspect metronome -> compute 3/4 Waltz tempo (20×3=60 beats in 45s -> 80 BPM) -> 2-step slide weight to 80 & release pendulum -> read ivory slip '+4, -3, +6, -5'",
+      "Step 3: Inspect keyboard -> locate mother-of-pearl dot on E -> step chromatically across white & black keys to play E -> G# -> F -> B -> F# -> triggers wide_shot_changed opening grand piano lid",
+      "Step 4: Inspect soundboard -> manually equip Brass Soundboard Hook -> 2-step thread through bass strings & pull concealed latch -> collect Gilded Salon Key (soundboard_empty)",
+      "Step 5: Inspect door -> manually equip Gilded Salon Key -> 2-step unlock & open gilded salon doors to escape"
+    ],
+    "photo_count": 15,
+    "photo_manifest": [
+      "r23_room_main.jpg",
+      "r23_room_changed.jpg",
+      "r23_bench_full.jpg",
+      "r23_bench_empty.jpg",
+      "r23_metronome_idle.jpg",
+      "r23_metronome_set.jpg",
+      "r23_metronome_running.jpg",
+      "r23_keyboard_close.jpg",
+      "r23_soundboard_idle.jpg",
+      "r23_soundboard_hook_in.jpg",
+      "r23_soundboard_open.jpg",
+      "r23_soundboard_empty.jpg",
+      "r23_door_closed.jpg",
+      "r23_door_key_in.jpg",
+      "r23_door_open.jpg"
+    ]
+  },
+  {
+    "id": 24,
+    "act": 3,
+    "act_name": "Classical Mansions, Craft Studios & Rare Archives",
+    "difficulty_tier": "Master",
+    "difficulty_score": 57,
+    "title_en": "Baroque Marble Restoration Studio",
+    "title_zh": "巴洛克大理石修复工作室",
+    "setting_en": "High-ceilinged Roman baroque sculpture conservation studio with Carrara marble torso on a rotating travertine pedestal, blackout-curtained UV inspection boom, plaster-dusted chisel bench, marble drafting slab with 3-legged brass Golden-Ratio dividers, and arched travertine atelier doors",
+    "setting_zh": "罗马高挑巴洛克大理石雕塑修复工作室，配旋转洞石底座上的卡拉拉大理石躯干雕像、遮光紫外检测灯臂、雕塑工作台、三脚黄金比例规与拱形洞石工坊门",
+    "lighting_mood": "Crisp diffused Roman skylight across pale Carrara marble dust → eerie glowing violet conservation UV illumination tracing hidden fluorescent resin cracks across marble",
+    "wide_shot_initial": "r24_room_main.jpg (daylit Carrara marble statue on sealed travertine pedestal, overhead UV blackout hood raised)",
+    "wide_shot_changed": "r24_room_changed.jpg (blackout hood dropped and UV lamp blazing violet over glowing resin fracture network on statue, pedestal base unlatched)",
+    "zoom_spots": [
+      "toolbench",
+      "statue",
+      "dividers",
+      "pedestal",
+      "door"
+    ],
+    "items": [
+      {
+        "id": "counterBar",
+        "name_en": "6 kg Bronze Counterweight Bar",
+        "name_zh": "6公斤青铜配重块",
+        "found_in": "toolbench",
+        "used_on": "pedestal"
+      },
+      {
+        "id": "studioKey",
+        "name_en": "Baroque Atelier Key",
+        "name_zh": "巴洛克工坊铁钥匙",
+        "found_in": "pedestal",
+        "used_on": "door"
+      }
+    ],
+    "toolbox_combines": [],
+    "two_step_actions": [
+      {
+        "target": "statue conservation UV inspection bay",
+        "step1_state": "r24_statue_shaded.jpg (velvet blackout hood drawn down over Carrara statue bay, UV conservation lamp armed)",
+        "step2_result": "r24_statue_uv.jpg (UV lamp switched ON -> triggers wide_shot_changed and illuminates 4 fluorescent epoxy cracks of lengths 8, 3, 13, 5 top-to-bottom)"
+      },
+      {
+        "target": "travertine pedestal 1:3 bronze counterweight lever",
+        "step1_state": "r24_pedestal_weight_in.jpg (dial 5283 unlocks bay; 6 kg Bronze Counterweight Bar hooked on 3× mechanical-advantage lever notch balancing 18 kg bust)",
+        "step2_result": "r24_pedestal_open.jpg (lever pressed smoothly lifting marble torso 4 cm on brass shaft to reveal Baroque Atelier Key)"
+      },
+      {
+        "target": "arched travertine studio exit doors",
+        "step1_state": "r24_door_key_in.jpg (Baroque Atelier Key inserted in wrought-iron Roman escutcheon)",
+        "step2_result": "r24_door_open.jpg (travertine atelier doors swung wide onto sunlit Roman piazza)"
+      }
+    ],
+    "core_puzzles": [
+      {
+        "name": "UV Resin Fracture Map × 3-Leg Golden-Ratio Dividers",
+        "type": "Fluorescent crack length observation + physical golden-ratio (φ ≈ 1.618) scaling",
+        "clues": [
+          "statue (under UV light): 4 glowing epoxy restoration cracks run top-to-bottom across studio datum ticks with exact total spans: Crown = 8, Shoulder = 3, Ribs = 13, Hip = 5",
+          "dividers (marble drafting slab): Interactive 3-legged brass Golden-Ratio proportional divider (middle leg fixed at L/φ ≈ 0.618L) positioned on a 0–15 integer calibration scale with no written formula"
+        ],
+        "deduction_steps": "Span the outer legs of the 3-legged Golden Dividers to each UV crack length in top-to-bottom order and read the integer notch pointed to by the golden middle leg (L / 1.618): Crown 8 -> 8/1.618 = 4.94 -> 5; Shoulder 3 -> 3/1.618 = 1.85 -> 2; Ribs 13 -> 13/1.618 = 8.03 -> 8; Hip 5 -> 5/1.618 = 3.09 -> 3 -> 5283.",
+        "exact_solution": "5283"
+      },
+      {
+        "name": "Pedestal 1:3 Mechanical-Advantage Lever Counterweight",
+        "type": "Torque balance (Force × Lever Arm)",
+        "clues": [
+          "statue (marble plinth base): Chiseled museum inventory stamp reads '18 kg'",
+          "toolbench (bronze bar): Stamped '6 kg'",
+          "pedestal (unlocked lever bay): Notched brass balance arm marked 1×, 2×, 3×, 4× from fulcrum opposite the 1× bust shaft"
+        ],
+        "deduction_steps": "Balance torque against the 18 kg Carrara torso on the 1× shaft: 6 kg × N = 18 kg × 1 -> N = 3× notch. Hook the 6 kg Bronze Counterweight Bar strictly at the 3× notch to lift the pedestal safely.",
+        "exact_solution": "6kg@3x"
+      }
+    ],
+    "walkthrough_order": [
+      "Step 1: Inspect toolbench -> collect 6 kg Bronze Counterweight Bar (toolbench_empty)",
+      "Step 2: Inspect statue -> note '18 kg' plinth stamp -> 2-step lower blackout hood & ignite UV conservation lamp -> triggers wide_shot_changed & reveals UV fracture spans top-to-bottom: 8, 3, 13, 5",
+      "Step 3: Inspect dividers -> span 3-legged Brass Golden Dividers across 8, 3, 13, 5 on marble scale -> read golden middle-leg notches 5, 2, 8, 3 -> 5283",
+      "Step 4: Inspect pedestal -> dial 5283 to unlock lever bay -> manually equip 6 kg Counterweight Bar -> 2-step hook at 3× notch (6×3=18kg) & lift marble bust -> collect Baroque Atelier Key (pedestal_empty)",
+      "Step 5: Inspect door -> manually equip Baroque Atelier Key -> 2-step unlock & escape to sunlit Roman piazza"
+    ],
+    "photo_count": 15,
+    "photo_manifest": [
+      "r24_room_main.jpg",
+      "r24_room_changed.jpg",
+      "r24_toolbench_full.jpg",
+      "r24_toolbench_empty.jpg",
+      "r24_statue_daylight.jpg",
+      "r24_statue_shaded.jpg",
+      "r24_statue_uv.jpg",
+      "r24_dividers_slab.jpg",
+      "r24_pedestal_locked.jpg",
+      "r24_pedestal_weight_in.jpg",
+      "r24_pedestal_open.jpg",
+      "r24_pedestal_empty.jpg",
+      "r24_door_closed.jpg",
+      "r24_door_key_in.jpg",
+      "r24_door_open.jpg"
+    ]
+  },
+  {
+    "id": 25,
+    "act": 3,
+    "act_name": "Classical Mansions, Craft Studios & Rare Archives",
+    "difficulty_tier": "Master",
+    "difficulty_score": 58,
+    "title_en": "Imperial Goldsmith Fabergé Studio",
+    "title_zh": "帝国金匠法贝热工坊",
+    "setting_en": "1902 St. Petersburg imperial master-jeweler atelier with green-shaded brass jeweler's bench, gold-assay micro-crucible balance, ruby guilloché enamel Imperial Egg under velvet spotlight, concealed walnut-paneled steel velvet safe with 0–24 Karat brass dial, and gilded mahogany salon door",
+    "setting_zh": "1902年圣彼得堡帝国法贝热金匠工坊，配绿罩台灯珠宝工作台、熔金坩埚天平、丝绒展台红宝石珐琅彩蛋、胡桃木暗壁24K转轮丝绒保险箱与镀金红木门",
+    "lighting_mood": "Crisp pale St. Petersburg winter skylight contrasted with warm focused green-glass jeweler's bench lamp → glittering ruby-and-gold starburst sheen once Imperial Egg opens",
+    "wide_shot_initial": "r25_room_main.jpg (ruby guilloché Imperial Egg closed on emerald velvet plinth, walnut wall paneling concealing velvet safe shut)",
+    "wide_shot_changed": "r25_room_changed.jpg (Imperial Egg bloomed open into golden mechanical petals, walnut paneling retracted exposing steel velvet safe wheel)",
+    "zoom_spots": [
+      "bench",
+      "crucible",
+      "egg",
+      "safe",
+      "door"
+    ],
+    "items": [
+      {
+        "id": "eggPinion",
+        "name_en": "Gold Micro-Pinion Gear",
+        "name_zh": "微型纯金小齿轮",
+        "found_in": "bench",
+        "used_on": "inspectEggKey"
+      },
+      {
+        "id": "eggStem",
+        "name_en": "Ruby Winding Key Stem",
+        "name_zh": "红宝石发条柄杆",
+        "found_in": "crucible",
+        "used_on": "inspectEggKey"
+      },
+      {
+        "id": "eggGearKey",
+        "name_en": "Fabergé Clockwork Gear-Key",
+        "name_zh": "法贝热发条齿轮钥",
+        "found_in": "combine",
+        "used_on": "egg"
+      },
+      {
+        "id": "fabergeKey",
+        "name_en": "Imperial Salon Master Key",
+        "name_zh": "帝国沙龙金质总钥匙",
+        "found_in": "safe",
+        "used_on": "door"
+      }
+    ],
+    "toolbox_combines": [
+      {
+        "item_a": "eggStem",
+        "item_b": "eggPinion",
+        "result": "eggGearKey",
+        "mechanic": "Inspect Ruby Winding Key Stem, manually select Gold Micro-Pinion Gear, align 3 index pins on square arbor to assemble Fabergé Clockwork Gear-Key"
+      }
+    ],
+    "two_step_actions": [
+      {
+        "target": "ruby guilloché Imperial Enamel Egg",
+        "step1_state": "r25_egg_key_in.jpg (Fabergé Clockwork Gear-Key inserted flush into diamond-rimmed finial port)",
+        "step2_result": "r25_egg_open.jpg (clockwork wound blooming ruby petals open to reveal golden swan, R-L-R-L Crown/Scepter/Orb/Chalice order, and sliding back wall safe panel -> triggers wide_shot_changed)"
+      },
+      {
+        "target": "gilded mahogany St. Petersburg salon door",
+        "step1_state": "r25_door_key_in.jpg (Imperial Salon Master Key inserted in Romanov crest lock)",
+        "step2_result": "r25_door_open.jpg (gilded door opened onto snowy imperial marble staircase)"
+      }
+    ],
+    "core_puzzles": [
+      {
+        "name": "Imperial Jeweler's 24K Gold Alloy Weighted-Purity Math",
+        "type": "Weighted-average mass/karat mixture calculation + 4-stop safe wheel",
+        "clues": [
+          "bench (St. Petersburg goldsmith order slips): Four alloy melts with pure 24K hallmark stamp: Crown = 20g 24K + 10g 12K; Scepter = 30g 18K + 15g 9K; Orb = 10g 24K + 20g 9K; Chalice = 15g 24K + 25g Pure Copper (0K)",
+          "egg (opened interior): Miniature golden swan reveals engraved dial sequence R -> L -> R -> L paired with Crown, Scepter, Orb, Chalice emblems",
+          "safe (velvet-framed steel vault): Brass radial combination wheel numbered 0 through 24K"
+        ],
+        "deduction_steps": "Compute weighted-average karat purity K_mix = (w1·K1 + w2·K2) / (w1 + w2) for each royal melt: Crown = (20×24 + 10×12)/30 = 600/30 = 20K; Scepter = (30×18 + 15×9)/45 = 675/45 = 15K; Orb = (10×24 + 20×9)/30 = 420/30 = 14K; Chalice = (15×24 + 25×0)/40 = 360/40 = 9K. Dial the velvet safe wheel in R-L-R-L order: R-20 -> L-15 -> R-14 -> L-9.",
+        "exact_solution": "R20-L15-R14-L9"
+      }
+    ],
+    "walkthrough_order": [
+      "Step 1: Inspect bench -> collect Gold Micro-Pinion Gear (bench_empty) and inspect 4 royal gold alloy order slips",
+      "Step 2: Inspect crucible -> collect Ruby Winding Key Stem (crucible_empty)",
+      "Step 3: Toolbox combine Ruby Winding Key Stem + Gold Micro-Pinion Gear -> assemble Fabergé Clockwork Gear-Key",
+      "Step 4: Inspect egg -> manually equip Fabergé Gear-Key -> 2-step wind & bloom ruby enamel egg -> triggers wide_shot_changed exposing wall safe & reveals R-L-R-L Crown/Scepter/Orb/Chalice order",
+      "Step 5: Compute exact karat purity of all 4 melts (20K, 15K, 14K, 9K) -> inspect safe -> dial R20-L15-R14-L9 -> collect Imperial Salon Master Key (safe_empty)",
+      "Step 6: Inspect door -> manually equip Imperial Salon Master Key -> 2-step unlock & escape"
+    ],
+    "photo_count": 15,
+    "photo_manifest": [
+      "r25_room_main.jpg",
+      "r25_room_changed.jpg",
+      "r25_bench_full.jpg",
+      "r25_bench_empty.jpg",
+      "r25_crucible_full.jpg",
+      "r25_crucible_empty.jpg",
+      "r25_egg_closed.jpg",
+      "r25_egg_key_in.jpg",
+      "r25_egg_open.jpg",
+      "r25_safe_locked.jpg",
+      "r25_safe_open.jpg",
+      "r25_safe_empty.jpg",
+      "r25_door_closed.jpg",
+      "r25_door_key_in.jpg",
+      "r25_door_open.jpg"
+    ]
+  },
+  {
+    "id": 26,
+    "act": 3,
+    "act_name": "Classical Mansions, Craft Studios & Rare Archives",
+    "difficulty_tier": "Master+",
+    "difficulty_score": 59,
+    "title_en": "Venetian Murano Glassblowing Studio",
+    "title_zh": "威尼斯穆拉诺玻璃吹制工坊",
+    "setting_en": "19th-century Murano brick-vaulted glassworks (fornace) with steel marvering bench & blowpipe rack, programmable brick annealing kiln (lehr), sunlit lagoon window fitted with rotating RGB Murano prism lenses, glowing glory-hole furnace flue, and iron-bolted canal warehouse door",
+    "setting_zh": "19世纪威尼斯穆拉诺砖拱玻璃吹制工坊，配铸铁滚料台与吹管架、砖砌退火窑、临海彩玻三原色棱镜窗、炽热熔炉烟道与运河畔铁栓木门",
+    "lighting_mood": "Molten amber furnace glow balanced against misty turquoise Venetian lagoon daylight → crisp overlapping additive cyan-magenta-yellow spectral sunlight once the kiln cools and prism shade drops",
+    "wide_shot_initial": "r26_room_main.jpg (brick annealing kiln glowing fiery orange at 520°C, furnace flue damper locked hot, lagoon prism shutter closed)",
+    "wide_shot_changed": "r26_room_changed.jpg (annealing kiln cooled safely to 60°C, furnace flue unlatched, bright overlapping RGB Murano prism beams shining across plaster wall)",
+    "zoom_spots": [
+      "bench",
+      "kiln",
+      "prisms",
+      "furnace",
+      "door"
+    ],
+    "items": [
+      {
+        "id": "blowpipe",
+        "name_en": "Iron Blowpipe Hook",
+        "name_zh": "长铁玻璃吹管钩",
+        "found_in": "bench",
+        "used_on": "furnace"
+      },
+      {
+        "id": "canalKey",
+        "name_en": "Wrought-Iron Canal Key",
+        "name_zh": "锻铁运河大门钥匙",
+        "found_in": "furnace",
+        "used_on": "door"
+      }
+    ],
+    "toolbox_combines": [],
+    "two_step_actions": [
+      {
+        "target": "brick annealing kiln (lehr) 3-stage cam controller",
+        "step1_state": "r26_kiln_cams_set.jpg (3 brass timer cams set strictly to 4h - 3h - 2h matching soda-lime annealing curve)",
+        "step2_result": "r26_kiln_cooled.jpg (vent lever pulled, kiln cooled safely from 520°C to 60°C -> triggers wide_shot_changed, unlocking furnace damper & lagoon prism shutter)"
+      },
+      {
+        "target": "deep brick furnace flue recess",
+        "step1_state": "r26_furnace_hook.jpg (Iron Blowpipe Hook extended deep inside cooled brick flue snagging wrought-iron key ring)",
+        "step2_result": "r26_furnace_empty.jpg (Wrought-Iron Canal Key drawn cleanly out of furnace recess into toolbox)"
+      },
+      {
+        "target": "canal-side Murano warehouse door",
+        "step1_state": "r26_door_key_in.jpg (Murano glass mosaic keyhole guard unlocked by 6948, Wrought-Iron Canal Key inserted)",
+        "step2_result": "r26_door_open.jpg (warehouse door swung open onto shimmering Venetian Murano canal)"
+      }
+    ],
+    "core_puzzles": [
+      {
+        "name": "Soda-Lime Glass Annealing Curve Slope-to-Duration Calculation",
+        "type": "Piecewise-linear rate-of-change graph reading (ΔT / slope)",
+        "clues": [
+          "bench (charred Maestro's annealing graph): Plots 3 cooling segments starting from 520°C soak: Stage 1 (520°C -> 440°C @ -20°C/hr), Stage 2 (440°C -> 260°C @ -60°C/hr), Stage 3 (260°C -> 60°C @ -100°C/hr)",
+          "kiln (brass 3-stage cam dial): Accepts exact hour durations for Stages 1, 2, and 3"
+        ],
+        "deduction_steps": "Calculate exact duration Δt = |ΔT| / rate for each cooling ramp: Stage 1 = (520-440)/20 = 80/20 = 4 hr; Stage 2 = (440-260)/60 = 180/60 = 3 hr; Stage 3 = (260-60)/100 = 200/100 = 2 hr -> 4h-3h-2h.",
+        "exact_solution": "4-3-2"
+      },
+      {
+        "name": "Murano RGB Optical Additive Prism Filter Sum",
+        "type": "Additive RGB light-beam color physics + unique subset sums",
+        "clues": [
+          "prisms (aligned sunlit Murano lenses): Three pure primary glass lenses project overlapping additive RGB circles onto white plaster, etched inside each primary glass with Red=3, Green=5, Blue=1; overlapping zones glow Yellow (R+G), Cyan (G+B), Magenta (R+B), and pure White (R+G+B)",
+          "door (mosaic glass keyhole shield): Four inlaid Murano glass tiles left-to-right: Cyan · White · Magenta · Yellow"
+        ],
+        "deduction_steps": "Apply additive RGB light mixing to sum the primary values producing each inlaid glass color: Cyan (G+B) = 5+1 = 6; White (R+G+B) = 3+5+1 = 9; Magenta (R+B) = 3+1 = 4; Yellow (R+G) = 3+5 = 8 -> 6948.",
+        "exact_solution": "6948"
+      }
+    ],
+    "walkthrough_order": [
+      "Step 1: Inspect bench -> collect Iron Blowpipe Hook (bench_empty) and study charred annealing cooling curve",
+      "Step 2: Inspect kiln -> compute piecewise cooling durations (80/20=4h, 180/60=3h, 200/100=2h) -> 2-step set cams 4-3-2 & pull vent -> triggers wide_shot_changed, unlocking furnace flue & prism shutter",
+      "Step 3: Inspect furnace -> manually equip Iron Blowpipe Hook -> 2-step snag & retrieve Wrought-Iron Canal Key (furnace_empty)",
+      "Step 4: Inspect prisms -> overlap sunlit RGB Murano lenses (R=3, G=5, B=1) -> deduce additive values Cyan=6, White=9, Magenta=4, Yellow=8 -> 6948",
+      "Step 5: Inspect door -> dial 6948 on Cyan·White·Magenta·Yellow shield -> manually equip Wrought-Iron Canal Key -> 2-step unlock & open door to Venetian canal"
+    ],
+    "photo_count": 15,
+    "photo_manifest": [
+      "r26_room_main.jpg",
+      "r26_room_changed.jpg",
+      "r26_bench_full.jpg",
+      "r26_bench_empty.jpg",
+      "r26_kiln_hot.jpg",
+      "r26_kiln_cams_set.jpg",
+      "r26_kiln_cooled.jpg",
+      "r26_prisms_idle.jpg",
+      "r26_prisms_aligned.jpg",
+      "r26_furnace_key.jpg",
+      "r26_furnace_hook.jpg",
+      "r26_furnace_empty.jpg",
+      "r26_door_closed.jpg",
+      "r26_door_key_in.jpg",
+      "r26_door_open.jpg"
+    ]
+  },
+  {
+    "id": 27,
+    "act": 3,
+    "act_name": "Classical Mansions, Craft Studios & Rare Archives",
+    "difficulty_tier": "Master+",
+    "difficulty_score": 59,
+    "title_en": "Oxford Rare Manuscripts Scriptorium",
+    "title_zh": "牛津古籍抄本室",
+    "setting_en": "15th-century Bodleian-style vaulted oak chained-library scriptorium with dark oak reading lectern, iron-chained vellum folio on central pedestal, concentric brass Caesar cipher disk on scholar's desk, brass-ringed letter-lock reliquary box, leaded diamond-pane windows, and Gothic oak archive door",
+    "setting_zh": "15世纪牛津博德利风格橡木链锁古籍抄本室，配雕花抄写台、铁链羊皮巨典、黄铜同心凯撒密码盘、字母锁圣物匣与哥特式橡木铁铰档案门",
+    "lighting_mood": "Cool dusty honey-toned Oxford autumn daylight through leaded diamond panes → warm gilded reflection across gold-leaf parchment once the iron-chained folio opens flat",
+    "wide_shot_initial": "r27_room_main.jpg (massive leather-bound Chained Folio bolted shut in forged iron cradle on central lectern)",
+    "wide_shot_changed": "r27_room_changed.jpg (iron chain clasp released and giant gold-leaf illuminated folio spread wide across central lectern)",
+    "zoom_spots": [
+      "lectern",
+      "codex",
+      "wheel",
+      "reliquary",
+      "door"
+    ],
+    "items": [
+      {
+        "id": "claspPin",
+        "name_en": "Forged Iron Clasp Pin",
+        "name_zh": "锻铁链锁拔销",
+        "found_in": "lectern",
+        "used_on": "codex"
+      },
+      {
+        "id": "scriptoriumKey",
+        "name_en": "Gothic Scriptorium Key",
+        "name_zh": "哥特抄本室铁钥匙",
+        "found_in": "reliquary",
+        "used_on": "door"
+      }
+    ],
+    "toolbox_combines": [],
+    "two_step_actions": [
+      {
+        "target": "iron-chained medieval vellum folio clasp",
+        "step1_state": "r27_codex_pin_in.jpg (Forged Iron Clasp Pin inserted into medieval chain-hasp release bore)",
+        "step2_result": "r27_codex_open.jpg (iron chain released and illuminated folio spread wide -> triggers wide_shot_changed & reveals gilded marginalia acrostic)"
+      },
+      {
+        "target": "Gothic iron-hinged oak archive door",
+        "step1_state": "r27_door_key_in.jpg (Gothic Scriptorium Key inserted in medieval iron warded keyhole)",
+        "step2_result": "r27_door_open.jpg (heavy oak archive door swung open onto sunlit Oxford quadrangle cloister)"
+      }
+    ],
+    "core_puzzles": [
+      {
+        "name": "Illuminated Marginalia Acrostic × +7 Caesar Cipher Wheel",
+        "type": "Visual acrostic extraction + concentric modular-26 Caesar decryption",
+        "clues": [
+          "lectern (crimson wax seal beside inkwell): Stamped with Roman numeral VII inside a tiny rotating wheel emblem (shift = 7, zero prose)",
+          "codex (opened gold-leaf pages): 4 illuminated Latin marginalia lines begin with ornate historiated gilded drop-caps: 'Custodes silentii...', 'Lumen antiquum...', 'Pergamena celat...', 'Sigillum septimum frangit catenam...' (extracting acrostic C-L-P-S and reinforcing seventh shift)",
+          "wheel (concentric brass A-Z cipher disk): Rotating inner ring +7 clockwise aligns Outer A (plain) with Inner H (cipher)"
+        ],
+        "deduction_steps": "1) Extract the 4 gilded marginalia drop-cap initials: C, L, P, S. 2) Align the brass Caesar wheel by +7 (Outer A <-> Inner H, i.e., Plain = (Cipher - 7) mod 26). 3) Decrypt each inner ciphertext letter to outer plaintext: C(2)-7 = -5 ≡ 21 = V; L(11)-7 = 4 = E; P(15)-7 = 8 = I; S(18)-7 = 11 = L -> VEIL (opposite +7 gives gibberish JSWZ, confirming unique solution).",
+        "exact_solution": "VEIL"
+      }
+    ],
+    "walkthrough_order": [
+      "Step 1: Inspect lectern -> collect Forged Iron Clasp Pin (lectern_empty) and note crimson VII wheel wax seal",
+      "Step 2: Inspect codex -> manually equip Clasp Pin -> 2-step release iron chain clasp & open giant vellum folio -> triggers wide_shot_changed & read gilded marginalia acrostic C-L-P-S",
+      "Step 3: Inspect wheel -> rotate concentric brass cipher wheel to shift VII (Outer A <-> Inner H) -> read C->V, L->E, P->I, S->L -> VEIL",
+      "Step 4: Inspect reliquary -> dial VEIL on 4-ring brass letter lockbox -> collect Gothic Scriptorium Key (reliquary_empty)",
+      "Step 5: Inspect door -> manually equip Gothic Scriptorium Key -> 2-step unlock & open oak door to Oxford cloister"
+    ],
+    "photo_count": 15,
+    "photo_manifest": [
+      "r27_room_main.jpg",
+      "r27_room_changed.jpg",
+      "r27_lectern_full.jpg",
+      "r27_lectern_empty.jpg",
+      "r27_codex_chained.jpg",
+      "r27_codex_pin_in.jpg",
+      "r27_codex_open.jpg",
+      "r27_wheel_misaligned.jpg",
+      "r27_wheel_aligned.jpg",
+      "r27_reliquary_locked.jpg",
+      "r27_reliquary_open.jpg",
+      "r27_reliquary_empty.jpg",
+      "r27_door_closed.jpg",
+      "r27_door_key_in.jpg",
+      "r27_door_open.jpg"
+    ]
+  },
+  {
+    "id": 28,
+    "act": 3,
+    "act_name": "Classical Mansions, Craft Studios & Rare Archives",
+    "difficulty_tier": "Grandmaster",
+    "difficulty_score": 60,
+    "title_en": "Dutch Maritime Cartography Hall",
+    "title_zh": "荷兰航海制图厅",
+    "setting_en": "1660s Amsterdam Dutch East India Company (VOC) timber-beamed cartography grand hall with massive Blaeu oak chart table, leaded harbor-view window housing a brass marine sextant, gilded gimbaled ship's chronometer, embossed cylindrical brass map-tube cryptex on velvet cradle, and brass-studded oak harbor doors",
+    "setting_zh": "1660年代阿姆斯特丹荷兰东印度公司航海制图大厅，配布劳巨幅橡木海图桌、临港铅框窗黄铜六分仪、船用精密天文钟、天鹅绒座黄铜密码海图筒与铜钉橡木大门",
+    "lighting_mood": "Crisp silvery North Sea morning light over waxed oak parquet → blazing golden equinox horizon shaft streaming through open harbor shutters across sextant & Blaeu chart",
+    "wide_shot_initial": "r28_room_main.jpg (harbor window shutters half-drawn, brass marine sextant unmounted, cylindrical brass map-tube locked on velvet cradle)",
+    "wide_shot_changed": "r28_room_changed.jpg (harbor shutters thrown wide streaming golden horizon sunlight through mounted sextant onto Blaeu map table, brass map-tube unlatched)",
+    "zoom_spots": [
+      "chart",
+      "window",
+      "chronometer",
+      "maptube",
+      "door"
+    ],
+    "items": [
+      {
+        "id": "sextantArm",
+        "name_en": "Brass Sextant Index Arm",
+        "name_zh": "黄铜六分仪游标臂",
+        "found_in": "chart",
+        "used_on": "window"
+      },
+      {
+        "id": "harborKey",
+        "name_en": "VOC Harbor-Hall Master Key",
+        "name_zh": "航海大厅黄铜总钥匙",
+        "found_in": "maptube",
+        "used_on": "door"
+      }
+    ],
+    "toolbox_combines": [],
+    "two_step_actions": [
+      {
+        "target": "brass marine sextant at harbor window",
+        "step1_state": "r28_window_arm_in.jpg (Brass Sextant Index Arm mounted onto sextant mirror pivot)",
+        "step2_result": "r28_window_reading.jpg (harbor shutters opened -> triggers wide_shot_changed; equinox sun disk lowered to horizon reading exact 35° solar noon altitude)"
+      },
+      {
+        "target": "embossed cylindrical brass map-tube cryptex",
+        "step1_state": "r28_maptube_aligned.jpg (4 degree-rings dialed to 60°N 31°W [6031], releasing internal tumbler seam 1 cm ajar)",
+        "step2_result": "r28_maptube_open.jpg (brass end-cap twisted free revealing rolled VOC charter and Harbor-Hall Master Key)"
+      },
+      {
+        "target": "brass-studded Amsterdam harbor-hall double doors",
+        "step1_state": "r28_door_key_in.jpg (VOC Harbor-Hall Master Key inserted in ship-wheel brass escutcheon)",
+        "step2_result": "r28_door_open.jpg (heavy maritime doors opened onto sunlit 17th-century Amsterdam canal quay — Act III Finale)"
+      }
+    ],
+    "core_puzzles": [
+      {
+        "name": "Equinox Sextant Latitude + GMT Chronometer Longitude + 60°N Spherical Knot Dead-Reckoning",
+        "type": "Celestial navigation astronomy + spherical-geodesy nautical speed-time-distance math",
+        "clues": [
+          "window (mounted sextant at Local Solar Noon 12:00): Vernal Equinox sun (chart border medallion ☉ 0° declination) sits at exact altitude 35° above horizon",
+          "chronometer (gimbaled Greenwich marine clock): Reads exact 14:20 GMT at Local Solar Noon, with rim engraved '24h = 360°'",
+          "chart (VOC Blaeu Atlantic sea chart & captain's log): Engraved scale confirms 1° Lat = 60 NM and 1° Lon at 60°N = 30 NM (cos 60° = 0.5); course log reads Leg 1: Due North for 30h @ 10 knots; Leg 2: Due East for 15h @ 8 knots",
+          "maptube (brass cryptex): 4 embossed degree rings formatted [ _ _ ]°N  [ _ _ ]°W"
+        ],
+        "deduction_steps": "1) Starting Latitude (Equinox δ=0°): 90° - 35° altitude = 55° N. 2) Starting Longitude (GMT 14:20 vs Local Noon 12:00): Δt = +2h 20m = 140 min later than Greenwich (West); at 15°/hr (4 min/deg), 140/4 = 35° W. 3) Leg 1 Due North: 30h × 10 knots = 300 NM -> 300/60 = +5° Lat -> reaches 55°N + 5° = 60° N. 4) Leg 2 Due East along 60° N parallel: 15h × 8 knots = 120 NM; since 1° Lon at 60° N = 60×cos(60°) = 30 NM, 120/30 = 4° East -> 35°W - 4° = 31° W. 5) Final destination coordinate: 60°N, 31°W -> 6031.",
+        "exact_solution": "6031"
+      }
+    ],
+    "walkthrough_order": [
+      "Step 1: Inspect chart -> collect Brass Sextant Index Arm (chart_empty) and study VOC course log, equinox ☉ 0° emblem & 60°N scale bar",
+      "Step 2: Inspect window -> manually equip Sextant Index Arm -> 2-step open harbor shutters & sight equinox solar noon -> triggers wide_shot_changed & reads 35° altitude (Start Lat = 90°-35° = 55°N)",
+      "Step 3: Inspect chronometer -> read 14:20 GMT at local noon (+2h20m = 140m / 4 = Start Lon 35°W)",
+      "Step 4: Compute dead-reckoning voyage: Leg 1 North 30h×10kn = 300NM (+5° -> 60°N); Leg 2 East along 60°N 15h×8kn = 120NM (120/30 = 4°E -> 35°W-4° = 31°W) -> 6031",
+      "Step 5: Inspect maptube -> dial 6031 -> 2-step unlatch seam & twist end-cap off -> collect VOC Harbor-Hall Master Key (maptube_empty)",
+      "Step 6: Inspect door -> manually equip Harbor-Hall Master Key -> 2-step unlock & open Amsterdam harbor doors (Act III Grandmaster Finale Escape)"
+    ],
+    "photo_count": 15,
+    "photo_manifest": [
+      "r28_room_main.jpg",
+      "r28_room_changed.jpg",
+      "r28_chart_full.jpg",
+      "r28_chart_empty.jpg",
+      "r28_window_closed.jpg",
+      "r28_window_arm_in.jpg",
+      "r28_window_reading.jpg",
+      "r28_chronometer_gmt.jpg",
+      "r28_maptube_locked.jpg",
+      "r28_maptube_aligned.jpg",
+      "r28_maptube_open.jpg",
+      "r28_maptube_empty.jpg",
+      "r28_door_closed.jpg",
+      "r28_door_key_in.jpg",
+      "r28_door_open.jpg"
+    ]
+  }
+]

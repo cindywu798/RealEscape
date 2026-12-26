@@ -1,0 +1,2211 @@
+[
+  {
+    "id": 83,
+    "act": 10,
+    "act_name": "Grand Palaces, Secret Archives & Master Guilds",
+    "difficulty_tier": "Grandmaster",
+    "difficulty_score": 92,
+    "title_en": "Spiral Archive Rotunda",
+    "title_zh": "螺旋秘档穹厅",
+    "setting_en": "19th-century Vienna-inspired circular walnut rotunda library with a 12-bay brass mezzanine rail, rolling oak ladder, marble-and-brass lectern, and leaded glass dome",
+    "setting_zh": "19世纪维也纳风格圆形胡桃木档案穹厅，配十二分格黄铜滑轨、移动橡木书梯、大理石黄铜讲台与彩绘玻璃穹顶",
+    "lighting_mood": "Filtered amber dome light over polished walnut shelves -> warm golden gallery sconce illuminating Bay VI",
+    "wide_shot_initial": "r83_room_main.jpg (rolling oak ladder locked at Bay I on West side, central brass lectern cryptex sealed, mahogany North archive door shut)",
+    "wide_shot_changed": "r83_room_ladder_aligned.jpg (rolling oak ladder positioned at Bay VI under illuminated brass folio niche, wainscot panel retracted, lectern opened)",
+    "zoom_spots": [
+      "desk",
+      "rail",
+      "alcove",
+      "lectern",
+      "door"
+    ],
+    "items": [
+      {
+        "id": "railCrank",
+        "name_en": "Brass Ratchet Crank",
+        "name_zh": "黄铜棘轮摇柄",
+        "found_in": "desk",
+        "used_on": "rail"
+      },
+      {
+        "id": "keyBow",
+        "name_en": "Engraved Archive Key Bow",
+        "name_zh": "雕花秘档钥匙柄",
+        "found_in": "alcove",
+        "used_on": "inspectKeyShaft"
+      },
+      {
+        "id": "keyShaft",
+        "name_en": "Hardened Steel Bit Shaft",
+        "name_zh": "精钢钥匙齿杆",
+        "found_in": "lectern",
+        "used_on": "inspectKeyShaft"
+      },
+      {
+        "id": "rotundaKey",
+        "name_en": "Rotunda Master Key",
+        "name_zh": "穹厅秘档总钥匙",
+        "found_in": "combine",
+        "used_on": "door"
+      }
+    ],
+    "toolbox_combines": [
+      {
+        "item_a": "keyShaft",
+        "item_b": "keyBow",
+        "result": "rotundaKey",
+        "mechanic": "Inspect Hardened Steel Bit Shaft, manually select Engraved Archive Key Bow from toolbox, tap threaded collar to screw into Rotunda Master Key"
+      }
+    ],
+    "two_step_actions": [
+      {
+        "target": "circular ladder rail brake carriage",
+        "step1_state": "r83_rail_crank_in.jpg (Brass Ratchet Crank manually fitted onto square drive spindle)",
+        "step2_result": "r83_room_ladder_aligned.jpg (ratchet levers unlocked to drive ladder along bays I -> VIII -> X -> VI)"
+      },
+      {
+        "target": "twin-seal mahogany archive portal",
+        "step1_state": "r83_door_key_in.jpg (Rotunda Master Key manually inserted into central bronze escutcheon)",
+        "step2_result": "r83_door_open.jpg (turn key 180° and pull bronze handle ring to unbolt archive exit)"
+      }
+    ],
+    "core_puzzles": [
+      {
+        "name": "Rolling Ladder 12-Bay Rail-Stop Permutation",
+        "type": "Modular cyclic pathfinding with blocked nodes",
+        "clues": [
+          "Circular mezzanine track has 12 clockwise bays (I-XII); ladder starts locked at Bay I (1) and must stop at Bay VI (6)",
+          "Brass floor-bolts physically block landing on Bays III (3), IV (4), and IX (9)",
+          "Carriage ratchet accepts exactly one pull of each fixed-arc lever: +7 bays, +2 bays, and -4 bays"
+        ],
+        "deduction_steps": "Test all 3! = 6 permutations of {+7, +2, -4} modulo 12 from Bay 1 (total shift +5 -> Bay 6). Starting with -4 hits blocked Bay 9; starting with +2 hits blocked Bay 3; sequence +7 -> -4 -> +2 hits blocked Bay 4 (1 -> 8 -> 4). Only +7 -> +2 -> -4 traverses 1 -> 8 -> 10 -> 6 cleanly without touching {3, 4, 9}.",
+        "exact_solution": "+7 -> +2 -> -4 (Bay I -> VIII -> X -> VI)"
+      },
+      {
+        "name": "Dewey-Style Shelf Coordinate Cipher & Brass Lectern Cryptex",
+        "type": "Arithmetic catalog cipher with cross-spot missing entry",
+        "clues": [
+          "Card index lists 4 of 5 forbidden codices in Bay.Tier.Tome format: (1) IV.4.06, (2) III.4.07, (3) II.5.02, (4) [Missing — see Bay VI Folio], (5) I.5.03",
+          "Bay VI upper alcove folio (reached after ladder puzzle) supplies entry (4): V.3.06",
+          "Brass catalog plaque formula: Letter Index = ((Bay x Tier) + Tome) - Crimson_Tier2_Count (mod 26, 1=A..26=Z); physical shelf Tier 2 holds exactly 3 crimson-spined volumes"
+        ],
+        "deduction_steps": "Compute ((Bay * Tier) + Tome) - 3 for each tuple: (1) 4*4+6-3 = 19 (S); (2) 3*4+7-3 = 16 (P); (3) 2*5+2-3 = 9 (I); (4) 5*3+6-3 = 18 (R); (5) 1*5+3-3 = 5 (E). Align the 5 brass cryptex rings on the central lectern to SPIRE.",
+        "exact_solution": "SPIRE"
+      }
+    ],
+    "walkthrough_order": [
+      "Inspect Archivist's Desk drawer -> collect Brass Ratchet Crank (r83_desk_empty.jpg) and note 4 Dewey tuples + 3 crimson Tier-2 volumes",
+      "Rail carriage -> 2-step manual Brass Ratchet Crank -> execute unique rail sequence +7 -> +2 -> -4 (Bay I -> VIII -> X -> VI) -> wide-shot shifts to r83_room_ladder_aligned.jpg",
+      "Climb to Bay VI Folio Alcove -> read missing 4th tuple V.3.06 and collect Engraved Archive Key Bow (r83_alcove_empty.jpg)",
+      "Decode all 5 Dewey tuples ((Bay*Tier)+Tome-3) -> SPIRE -> dial Brass Lectern Cryptex -> collect Hardened Steel Bit Shaft (r83_lectern_empty.jpg)",
+      "Toolbox combine: Inspect Steel Bit Shaft + manually select Archive Key Bow -> Rotunda Master Key",
+      "North Archive Portal -> 2-step manual Rotunda Master Key (insert -> turn & pull) -> Escape (r83_door_open.jpg)"
+    ],
+    "photo_count": 14,
+    "photo_manifest": [
+      "r83_room_main.jpg",
+      "r83_room_ladder_aligned.jpg",
+      "r83_desk_drawer.jpg",
+      "r83_desk_empty.jpg",
+      "r83_rail_locked.jpg",
+      "r83_rail_crank_in.jpg",
+      "r83_alcove_folio.jpg",
+      "r83_alcove_empty.jpg",
+      "r83_lectern_closed.jpg",
+      "r83_lectern_open.jpg",
+      "r83_lectern_empty.jpg",
+      "r83_door_closed.jpg",
+      "r83_door_key_in.jpg",
+      "r83_door_open.jpg"
+    ]
+  },
+  {
+    "id": 84,
+    "act": 10,
+    "act_name": "Grand Palaces, Secret Archives & Master Guilds",
+    "difficulty_tier": "Grandmaster",
+    "difficulty_score": 92,
+    "title_en": "Grand Parliamentary Clockwork Belfry",
+    "title_zh": "议会钟楼大机芯室",
+    "setting_en": "Monumental Gothic limestone clocktower interior behind four frosted-glass amber clock dials, towering bronze Westminster quarter-chime bells, exposed steel gear trains, and an iron floor belfry hatch",
+    "setting_zh": "哥特式石灰岩议会大钟楼内部，四面琥珀色磨砂钟盘环绕，巨型威斯敏斯特报时铜钟、精密钢制齿轮组与铸铁钟楼逃生暗门",
+    "lighting_mood": "Dim amber moonlight glowing through frozen clock faces -> blazing golden synchronized clocktower luminescence",
+    "wide_shot_initial": "r84_room_main.jpg (giant brass pendulum halted vertically at center, four frosted tower dials dim, iron floor belfry hatch triple-bolted)",
+    "wide_shot_changed": "r84_room_chime_active.jpg (calibrated brass pendulum swinging in golden arc, all four tower dials shining warm gold, iron belfry hatch unlatched)",
+    "zoom_spots": [
+      "ledger",
+      "chimePanel",
+      "pendulum",
+      "escapement",
+      "hatch"
+    ],
+    "items": [
+      {
+        "id": "leverRod",
+        "name_en": "Forged Iron Lever Rod",
+        "name_zh": "锻铁杠杆手柄",
+        "found_in": "ledger",
+        "used_on": "inspectTKey"
+      },
+      {
+        "id": "calibWrench",
+        "name_en": "Horologist's Calibration Wrench",
+        "name_zh": "钟表师校准扳手",
+        "found_in": "chimePanel",
+        "used_on": "pendulum"
+      },
+      {
+        "id": "hatchTHead",
+        "name_en": "Belfry Hatch T-Socket Head",
+        "name_zh": "暗门T型套筒头",
+        "found_in": "escapement",
+        "used_on": "inspectTKey"
+      },
+      {
+        "id": "weightedTWrench",
+        "name_en": "Weighted Belfry T-Wrench",
+        "name_zh": "配重钟楼T型扳手",
+        "found_in": "combine",
+        "used_on": "hatch"
+      }
+    ],
+    "toolbox_combines": [
+      {
+        "item_a": "hatchTHead",
+        "item_b": "leverRod",
+        "result": "weightedTWrench",
+        "mechanic": "Inspect Belfry Hatch T-Socket Head, manually select Forged Iron Lever Rod from toolbox, tap crossbar bore to assemble Weighted Belfry T-Wrench"
+      }
+    ],
+    "two_step_actions": [
+      {
+        "target": "pendulum jam-nut collar",
+        "step1_state": "r84_pendulum_wrench_in.jpg (Horologist's Calibration Wrench manually seated on brass hex jam-nut)",
+        "step2_result": "r84_pendulum_unlocked.jpg (nut loosened, allowing sliding brass bob rack to be dialed to 225 cm)"
+      },
+      {
+        "target": "iron floor belfry hatch",
+        "step1_state": "r84_hatch_wrench_in.jpg (Weighted Belfry T-Wrench manually inserted into recessed square floor boss)",
+        "step2_result": "r84_hatch_open.jpg (crank 180° counterclockwise to retract three radial bolts and lift hatch)"
+      }
+    ],
+    "core_puzzles": [
+      {
+        "name": "4-Face Westminster Quarter-Chime Algebra",
+        "type": "Simultaneous constraint deduction",
+        "clues": [
+          "Four tower faces (N, E, S, W) each hold a unique quarter-hour setting from {:15 = 4 notes, :30 = 8 notes, :45 = 12 notes, :00 = 16 notes} (total = 40 notes)",
+          "Horologist's Logbook Rule 1: North plays exactly double West's note count (N = 2W)",
+          "Rule 2: East and South combined equal North's note count (E + S = N)",
+          "Rule 3: East plays strictly more notes than West (E > W)"
+        ],
+        "deduction_steps": "Since N + E + S + W = 40 and E + S = N, substitute to get 2N + W = 40. Using N = 2W yields 5W = 40, uniquely forcing W = 8 (:30) and N = 16 (:00). The remaining pair {4, 12} sums to 16 = N; since E > W (8), E = 12 (:45) and S = 4 (:15).",
+        "exact_solution": "N=:00 (16), E=:45 (12), S=:15 (4), W=:30 (8)"
+      },
+      {
+        "name": "Pendulum Length-Period Squared Ratio",
+        "type": "Classical mechanics quadratic scaling (T^2 proportional to L)",
+        "clues": [
+          "Brass escapement plaque: Reference pendulum bob at L1 = 100 cm swings with full period T1 = 2.0 seconds",
+          "Chime drum reveal card: Master escapement pawl requires exact period T2 = 3.0 seconds",
+          "Engraved Galileo diagram inside logbook shows period squared scales linearly with length: L2 / L1 = (T2 / T1)^2"
+        ],
+        "deduction_steps": "Compute L2 = 100 * (3.0 / 2.0)^2 = 100 * (9 / 4) = 225 cm. Loosen the pendulum jam-nut via 2-step Calibration Wrench and set the graduated brass vernier rack to 225 cm.",
+        "exact_solution": "225 cm"
+      }
+    ],
+    "walkthrough_order": [
+      "Horologist's Ledger Table -> read Westminster chime rules & Galileo pendulum ratio, collect Forged Iron Lever Rod (r84_ledger_empty.jpg)",
+      "Chime Drum Panel -> set N=:00, E=:45, S=:15, W=:30 -> drum opens -> collect Horologist's Calibration Wrench (r84_chime_empty.jpg) and read T2 = 3.0 s",
+      "Pendulum Assembly -> 2-step manual Calibration Wrench (seat wrench -> loosen jam-nut) -> calculate L2 = 100*(3/2)^2 = 225 cm -> dial 225 cm -> wide-shot shifts to r84_room_chime_active.jpg",
+      "Master Escapement Chute -> collect dropped Belfry Hatch T-Socket Head (r84_escapement_empty.jpg)",
+      "Toolbox combine: Inspect Belfry Hatch T-Socket Head + manually select Forged Iron Lever Rod -> Weighted Belfry T-Wrench",
+      "Iron Belfry Hatch -> 2-step manual Weighted Belfry T-Wrench (insert -> crank 180° to unbolt) -> Escape (r84_hatch_open.jpg)"
+    ],
+    "photo_count": 14,
+    "photo_manifest": [
+      "r84_room_main.jpg",
+      "r84_room_chime_active.jpg",
+      "r84_ledger_open.jpg",
+      "r84_ledger_empty.jpg",
+      "r84_chime_closed.jpg",
+      "r84_chime_open.jpg",
+      "r84_chime_empty.jpg",
+      "r84_pendulum_locked.jpg",
+      "r84_pendulum_wrench_in.jpg",
+      "r84_pendulum_unlocked.jpg",
+      "r84_escapement_key.jpg",
+      "r84_escapement_empty.jpg",
+      "r84_hatch_wrench_in.jpg",
+      "r84_hatch_open.jpg"
+    ]
+  },
+  {
+    "id": 85,
+    "act": 10,
+    "act_name": "Grand Palaces, Secret Archives & Master Guilds",
+    "difficulty_tier": "Grandmaster",
+    "difficulty_score": 93,
+    "title_en": "Royal Mint Die-Engraving Chamber",
+    "title_zh": "皇家造币厂钢模雕刻室",
+    "setting_en": "Vaulted neo-classical cut-stone and cast-iron royal mint chamber with hardened steel coining dies, a towering cast-iron bullion screw press, precision apothecary balance scale, and gilded bullion vault door",
+    "setting_zh": "新古典主义拱顶皇家造币厂钢模雕刻室，陈列硬化钢币模、铸铁螺旋压币机、精密双盘天平与镀金金库重门",
+    "lighting_mood": "Crisp north-clerestory workshop light over dark steel and warm gold -> dramatic spotlight gleaming on struck golden sovereign",
+    "wide_shot_initial": "r85_room_main.jpg (cast-iron bullion screw press raised idle at center, 9 gold sovereign blanks on balance desk, gilded vault door locked)",
+    "wide_shot_changed": "r85_room_press_struck.jpg (screw press flywheel cranked down onto cracked tungsten fake on steel anvil, vault indicator unlocked)",
+    "zoom_spots": [
+      "bench",
+      "scale",
+      "press",
+      "anvil",
+      "door"
+    ],
+    "items": [
+      {
+        "id": "silverMirror",
+        "name_en": "Polished Silver Proof Mirror",
+        "name_zh": "抛光银质反光镜",
+        "found_in": "bench",
+        "used_on": "bench"
+      },
+      {
+        "id": "flywheelBar",
+        "name_en": "Forged Press Flywheel Handle",
+        "name_zh": "压币机锻铁飞轮杆",
+        "found_in": "bench",
+        "used_on": "press"
+      },
+      {
+        "id": "counterfeitC7",
+        "name_en": "Heavy Counterfeit Blank #7",
+        "name_zh": "七号重钨伪币坯",
+        "found_in": "scale",
+        "used_on": "press"
+      },
+      {
+        "id": "keyBlank",
+        "name_en": "Hidden Vault Key Blade",
+        "name_zh": "伪币藏匿钥匙刃",
+        "found_in": "anvil",
+        "used_on": "inspectKeyBlank"
+      },
+      {
+        "id": "mintHandle",
+        "name_en": "Mintmaster's Brass Bow",
+        "name_zh": "造币官黄铜钥匙柄",
+        "found_in": "scale",
+        "used_on": "inspectKeyBlank"
+      },
+      {
+        "id": "sovereignKey",
+        "name_en": "Royal Mint Sovereign Key",
+        "name_zh": "皇家造币至尊钥匙",
+        "found_in": "combine",
+        "used_on": "door"
+      }
+    ],
+    "toolbox_combines": [
+      {
+        "item_a": "keyBlank",
+        "item_b": "mintHandle",
+        "result": "sovereignKey",
+        "mechanic": "Inspect Hidden Vault Key Blade split from counterfeit C7, manually select Mintmaster's Brass Bow from toolbox, tap dovetail pin to forge Royal Mint Sovereign Key"
+      }
+    ],
+    "two_step_actions": [
+      {
+        "target": "cast-iron bullion screw press anvil",
+        "step1_state": "r85_press_loaded.jpg (Heavy Counterfeit Blank #7 seated in anvil collar and Forged Press Flywheel Handle fitted)",
+        "step2_result": "r85_anvil_cracked.jpg (spin flywheel to shear tungsten counterfeit open, exposing Hidden Vault Key Blade inside)"
+      },
+      {
+        "target": "royal mint bullion vault door",
+        "step1_state": "r85_door_key_in.jpg (Royal Mint Sovereign Key manually inserted into gilded crown keyhole)",
+        "step2_result": "r85_door_open.jpg (turn key clockwise and throw cast-iron lockbar to open exit)"
+      }
+    ],
+    "core_puzzles": [
+      {
+        "name": "Reverse-Intaglio Coin Die Orientation Reading",
+        "type": "Mirror-image horizontal reflection + 180° rotational invariance",
+        "clues": [
+          "Four numbered steel coining dies (I-IV) are carved in reverse intaglio so they strike right-reading coins",
+          "Every die bears a tiny Royal Crown mintmark that MUST sit upright at 12 o'clock when stamped",
+          "Die I: crown at 12 o'clock, mirror-reversed '7'; Die II: crown at 6 o'clock (upside down), inverted mirror-'6' (resembling mirrored '9'); Die III: crown at 12 o'clock, mirror-reversed '4'; Die IV: crown at 6 o'clock (upside down), inverted mirror-'3'"
+        ],
+        "deduction_steps": "First rotate Dies II and IV 180° so all crowns stand at 12 o'clock, then mirror laterally (or hold Polished Silver Proof Mirror manually beside each die): Die I -> 7, Die II -> 6 (not 9!), Die III -> 4, Die IV -> 3. Dial 7643 on the Bullion Press Die-Collar Lock.",
+        "exact_solution": "7643"
+      },
+      {
+        "name": "9-Coin Counterfeit 2-Weighing Balance Deduction",
+        "type": "Information-theoretic ternary balance tree (3^2 = 9)",
+        "clues": [
+          "Nine identical gold sovereign blanks (C1-C9); exactly ONE contains a denser tungsten core (strictly heavier)",
+          "Precision balance locks after exactly 2 weighings per cycle (resets on incorrect identification)",
+          "Deterministic balance behavior: C7 is the sole heavy counterfeit"
+        ],
+        "deduction_steps": "Weighing 1: Place {C1, C2, C3} on Left vs {C4, C5, C6} on Right -> BALANCED (eliminates C1-C6, isolating counterfeit in {C7, C8, C9}). Weighing 2: Place {C7} on Left vs {C8} on Right -> LEFT PAN DROPS -> uniquely proves C7 is the heavy counterfeit in 2 weighings. Unlocks Mintmaster's Brass Bow and releases C7.",
+        "exact_solution": "C7 (Weigh 1: {1,2,3} vs {4,5,6} = Balanced; Weigh 2: {7} vs {8} = Left Heavy)"
+      }
+    ],
+    "walkthrough_order": [
+      "Engraver's Bench -> collect Polished Silver Proof Mirror & Forged Press Flywheel Handle (r85_bench_empty.jpg)",
+      "Orient steel dies I-IV (crowns upright at 12 o'clock) + laterally mirror via Silver Proof Mirror -> deduce 7643",
+      "Assay Balance -> solve 9-coin counterfeit in exactly 2 weighings ({C1,C2,C3} vs {C4,C5,C6} = Equal; {C7} vs {C8} = Left Heavy) -> collect Heavy Counterfeit Blank #7 and Mintmaster's Brass Bow (r85_scale_empty.jpg)",
+      "Bullion Screw Press -> enter 7643 on collar safety dial -> 2-step load C7 + attach Forged Press Flywheel Handle -> crank down (wide-shot updates to r85_room_press_struck.jpg) -> collect Hidden Vault Key Blade (r85_anvil_empty.jpg)",
+      "Toolbox combine: Inspect Hidden Vault Key Blade + manually select Mintmaster's Brass Bow -> Royal Mint Sovereign Key",
+      "Vault Door -> 2-step manual Royal Mint Sovereign Key (insert -> twist & unbar) -> Escape (r85_door_open.jpg)"
+    ],
+    "photo_count": 14,
+    "photo_manifest": [
+      "r85_room_main.jpg",
+      "r85_room_press_struck.jpg",
+      "r85_bench_dies.jpg",
+      "r85_bench_empty.jpg",
+      "r85_scale_coins.jpg",
+      "r85_scale_empty.jpg",
+      "r85_press_locked.jpg",
+      "r85_press_loaded.jpg",
+      "r85_anvil_cracked.jpg",
+      "r85_anvil_empty.jpg",
+      "r85_door_closed.jpg",
+      "r85_door_key_in.jpg",
+      "r85_door_open.jpg",
+      "r85_bench_mirror_view.jpg"
+    ]
+  },
+  {
+    "id": 86,
+    "act": 10,
+    "act_name": "Grand Palaces, Secret Archives & Master Guilds",
+    "difficulty_tier": "Grandmaster",
+    "difficulty_score": 93,
+    "title_en": "Alchemical Grand Orrery Chamber",
+    "title_zh": "炼金星仪穹顶密室",
+    "setting_en": "Octagonal Renaissance dark-ebony and inlaid-brass observatory atelier centered on a geared planetary Grand Orrery, ceiling zodiacal fresco, meridian pedestal, and bronze eclipse exit portal",
+    "setting_zh": "文艺复兴八角乌木镶铜炼金天文密室，中央矗立巨型行星齿轮星仪、穹顶黄道十二宫壁画、子午线底座与青铜日食密门",
+    "lighting_mood": "Candlelit deep indigo dome and warm brass sheen -> focused amber syzygy light-beam piercing straight to meridian keyhole",
+    "wide_shot_initial": "r86_room_main.jpg (Grand Orrery planetary spheres scattered off-axis, bronze meridian portal darkened and locked)",
+    "wide_shot_changed": "r86_room_orrery_aligned.jpg (all four geared planetary spheres locked in golden syzygy aiming a glowing amber beam onto the unlocked meridian door)",
+    "zoom_spots": [
+      "cabinet",
+      "orrery",
+      "fresco",
+      "plinth",
+      "door"
+    ],
+    "items": [
+      {
+        "id": "orreryCrank",
+        "name_en": "Brass Epoch Winding Crank",
+        "name_zh": "黄铜星历摇柄",
+        "found_in": "cabinet",
+        "used_on": "orrery"
+      },
+      {
+        "id": "astrolabeRing",
+        "name_en": "Engraved Meridian Outer Ring",
+        "name_zh": "子午线刻度铜环",
+        "found_in": "cabinet",
+        "used_on": "inspectSunDisk"
+      },
+      {
+        "id": "sunDisk",
+        "name_en": "Gilded Sun-Disk Core",
+        "name_zh": "鎏金太阳核心圆盘",
+        "found_in": "plinth",
+        "used_on": "inspectSunDisk"
+      },
+      {
+        "id": "meridianSeal",
+        "name_en": "Meridian Master Seal",
+        "name_zh": "子午线至尊印盘",
+        "found_in": "combine",
+        "used_on": "door"
+      }
+    ],
+    "toolbox_combines": [
+      {
+        "item_a": "sunDisk",
+        "item_b": "astrolabeRing",
+        "result": "meridianSeal",
+        "mechanic": "Inspect Gilded Sun-Disk Core, manually select Engraved Meridian Outer Ring from toolbox, tap concentric lugs to snap into Meridian Master Seal"
+      }
+    ],
+    "two_step_actions": [
+      {
+        "target": "Grand Orrery epoch drive shaft",
+        "step1_state": "r86_orrery_crank_in.jpg (Brass Epoch Winding Crank manually mounted on central drive spindle)",
+        "step2_result": "r86_orrery_aligned.jpg (dial epoch counter 047 and engage crank to lock all 4 planets into golden syzygy)"
+      },
+      {
+        "target": "bronze eclipse meridian portal",
+        "step1_state": "r86_door_seal_in.jpg (Meridian Master Seal manually pressed into recessed circular door medallion)",
+        "step2_result": "r86_door_open.jpg (rotate seal 90° clockwise to part interlocking bronze eclipse plates)"
+      }
+    ],
+    "core_puzzles": [
+      {
+        "name": "Planetary Orbital-Period Syzygy (Chinese Remainder Theorem)",
+        "type": "System of coprime modular congruences",
+        "clues": [
+          "Four geared brass planets advance +1 tick per crank turn along clockwise rings numbered 0..P-1 (0 = Meridian Conjunction)",
+          "Engraved periods & initial offsets: Mercury (P=3, start=1), Venus (P=4, start=1), Mars (P=5, start=3), Jupiter (P=7, start=2)",
+          "Epoch counter accepts 001..420 (LCM(3,4,5,7) = 420)"
+        ],
+        "deduction_steps": "Solve simultaneously: (1+t)≡0 mod 3 -> t≡2 (mod 3); (1+t)≡0 mod 4 -> t≡3 (mod 4); (3+t)≡0 mod 5 -> t≡2 (mod 5); (2+t)≡0 mod 7 -> t≡5 (mod 7). Combining mod 3 and mod 5 gives t≡2 (mod 15) -> candidates in 1..60 are 2, 17, 32, 47. Only 47 satisfies 47≡3 (mod 4). Check mod 7: 47 = 6*7 + 5 ≡ 5 (mod 7). Unique solution in 1..420 is t = 047! Syzygy reveals 3 meridian node longitudes: 105°, 234°, 306°.",
+        "exact_solution": "047 turns -> reveals longitudes 105°, 234°, 306°"
+      },
+      {
+        "name": "Zodiacal Degree-to-Glyph & Alchemical Decan Matrix",
+        "type": "Two-tier angular sector decoding",
+        "clues": [
+          "Ceiling Zodiacal Fresco divides 360° into twelve 30° signs starting at 0° Aries (0-29 Aries, 30-59 Taurus, 60-89 Gemini, 90-119 Cancer ♋, 120-149 Leo, 150-179 Virgo, 180-209 Libra, 210-239 Scorpio ♏, 240-269 Sagittarius, 270-299 Capricorn, 300-329 Aquarius ♒, 330-359 Pisces)",
+          "Each 30° sign subdivides into three 10° Alchemical Decans: 0°-9° = Salt (🜔), 10°-19° = Sulfur (🜍), 20°-29° = Mercury (☿)",
+          "Aligned Orrery longitudes: 105°, 234°, 306°"
+        ],
+        "deduction_steps": "105° = 90° + 15° -> Cancer (♋) + 2nd decan Sulfur (🜍); 234° = 210° + 24° -> Scorpio (♏) + 3rd decan Mercury (☿); 306° = 300° + 6° -> Aquarius (♒) + 1st decan Salt (🜔). Set the three paired glyph rings on the Meridian Plinth.",
+        "exact_solution": "[Cancer+Sulfur (♋🜍), Scorpio+Mercury (♏☿), Aquarius+Salt (♒🜔)]"
+      }
+    ],
+    "walkthrough_order": [
+      "Ephemeris Cabinet -> read planetary periods & alchemical decan rule, collect Brass Epoch Winding Crank & Engraved Meridian Outer Ring (r86_cabinet_empty.jpg)",
+      "Grand Orrery -> 2-step manual Brass Epoch Winding Crank -> solve CRT system for t = 047 -> lock syzygy (wide-shot updates to r86_room_orrery_aligned.jpg) and read 105°, 234°, 306°",
+      "Inspect Ceiling Zodiacal Fresco -> map 105° -> Cancer/Sulfur, 234° -> Scorpio/Mercury, 306° -> Aquarius/Salt",
+      "Brass Meridian Plinth -> dial [♋🜍, ♏☿, ♒🜔] -> compartment opens -> collect Gilded Sun-Disk Core (r86_plinth_empty.jpg)",
+      "Toolbox combine: Inspect Gilded Sun-Disk Core + manually select Engraved Meridian Outer Ring -> Meridian Master Seal",
+      "Meridian Portal -> 2-step manual Meridian Master Seal (press into recess -> rotate 90° clockwise) -> Escape (r86_door_open.jpg)"
+    ],
+    "photo_count": 14,
+    "photo_manifest": [
+      "r86_room_main.jpg",
+      "r86_room_orrery_aligned.jpg",
+      "r86_cabinet_open.jpg",
+      "r86_cabinet_empty.jpg",
+      "r86_orrery_scattered.jpg",
+      "r86_orrery_crank_in.jpg",
+      "r86_orrery_aligned.jpg",
+      "r86_fresco_zodiac.jpg",
+      "r86_plinth_closed.jpg",
+      "r86_plinth_open.jpg",
+      "r86_plinth_empty.jpg",
+      "r86_door_closed.jpg",
+      "r86_door_seal_in.jpg",
+      "r86_door_open.jpg"
+    ]
+  },
+  {
+    "id": 87,
+    "act": 10,
+    "act_name": "Grand Palaces, Secret Archives & Master Guilds",
+    "difficulty_tier": "Grandmaster",
+    "difficulty_score": 94,
+    "title_en": "Grand Theatre Understage Rigging",
+    "title_zh": "大剧院舞台地下机械层",
+    "setting_en": "Dramatic 19th-century timber-and-cast-iron theatrical understage beneath the trapdoor floor, laced with hemp fly-loft rigging, iron counterweights, colored glass spotlight gels, and a geared iron bulkhead",
+    "setting_zh": "19世纪维多利亚木构铸铁大剧院舞台地下机械层，悬吊麻绳配重滑轮组、滤色片聚光灯架、活板绞车齿轮锁与铸铁暗门",
+    "lighting_mood": "Harsh white backstage work-lamps cutting dusty timber beams -> saturated crimson, emerald, and sapphire beams illuminating cue plaques",
+    "wide_shot_initial": "r87_room_main.jpg (fly-loft counterweight arbors skewed unevenly, three white spotlights shining raw onto cue board, trapdoor winch locked)",
+    "wide_shot_changed": "r87_room_rigging_balanced.jpg (all three iron counterweight arbors dead-level, red/green/blue gelled spotlights hitting cue board, understage trapdoor lowered and iron bulkhead open)",
+    "zoom_spots": [
+      "flyRail",
+      "gelRack",
+      "promptDesk",
+      "winch",
+      "door"
+    ],
+    "items": [
+      {
+        "id": "ratchetPin",
+        "name_en": "Cast-Iron Ratchet Pin",
+        "name_zh": "铸铁棘轮插销",
+        "found_in": "promptDesk",
+        "used_on": "inspectWinchCrank"
+      },
+      {
+        "id": "winchCrank",
+        "name_en": "Stage Winch Crank Arm",
+        "name_zh": "舞台绞车摇臂",
+        "found_in": "flyRail",
+        "used_on": "inspectWinchCrank"
+      },
+      {
+        "id": "lockedWinchHandle",
+        "name_en": "Pinned Winch Crank Handle",
+        "name_zh": "锁定绞车摇柄",
+        "found_in": "combine",
+        "used_on": "winch"
+      },
+      {
+        "id": "bulkheadKey",
+        "name_en": "Understage Bulkhead Passkey",
+        "name_zh": "地下隔舱通道钥匙",
+        "found_in": "winch",
+        "used_on": "door"
+      }
+    ],
+    "toolbox_combines": [
+      {
+        "item_a": "winchCrank",
+        "item_b": "ratchetPin",
+        "result": "lockedWinchHandle",
+        "mechanic": "Inspect Stage Winch Crank Arm, manually select Cast-Iron Ratchet Pin from toolbox, tap clevis hole to lock into Pinned Winch Crank Handle"
+      }
+    ],
+    "two_step_actions": [
+      {
+        "target": "trapdoor winch gear-lock shaft",
+        "step1_state": "r87_winch_crank_in.jpg (code 836 dialed and Pinned Winch Crank Handle manually slipped onto drive axle)",
+        "step2_result": "r87_winch_open.jpg (crank winch clockwise to lower stage counterweight and pop Understage Bulkhead Passkey)"
+      },
+      {
+        "target": "iron understage exit bulkhead",
+        "step1_state": "r87_door_key_in.jpg (Understage Bulkhead Passkey manually inserted into brass mortise lock)",
+        "step2_result": "r87_door_open.jpg (turn key and lift iron dog-latch to swing bulkhead open)"
+      }
+    ],
+    "core_puzzles": [
+      {
+        "name": "Fly-Loft Pulley Advantage & Counterweight Partition",
+        "type": "Mechanical advantage division + unique subset-sum partition",
+        "clues": [
+          "Line A (Velvet Curtain): 120 kg load through 2:1 movable pulley (MA = 2 -> requires 60 kg counterweight)",
+          "Line B (Chandelier Truss): 135 kg load through 3:1 block-and-tackle (MA = 3 -> requires 45 kg counterweight)",
+          "Line C (Backdrop Frame): 80 kg load through 1:1 fixed sheave (MA = 1 -> requires 80 kg counterweight)",
+          "Six slotted cast-iron weights available in cradle (must use all 6): {12, 18, 22, 33, 42, 58} kg (total = 185 kg)"
+        ],
+        "deduction_steps": "Compute target counterweights: A = 120/2 = 60 kg, B = 135/3 = 45 kg, C = 80/1 = 80 kg. Partitioning {12, 18, 22, 33, 42, 58} into (60, 45, 80) has a mathematically unique solution: Line A = {18, 42} (60 kg), Line B = {12, 33} (45 kg), Line C = {22, 58} (80 kg). Balancing unlocks the Stage Winch Crank Arm.",
+        "exact_solution": "Line A: 18+42=60 kg; Line B: 12+33=45 kg; Line C: 22+58=80 kg"
+      },
+      {
+        "name": "Spotlight CMY Color-Gel Subtractive Optics",
+        "type": "Subtractive filter color physics + complementary ink revelation",
+        "clues": [
+          "Three white spotlights project onto three velvet cue plaques printed with Cyan, Magenta, and Yellow overlapping numerals",
+          "Each lamp holder accepts exactly TWO stacked subtractive color gels chosen from {Cyan (blocks R), Magenta (blocks G), Yellow (blocks B)}",
+          "Stage Cue Book: Lamp 1 must shine pure RED (darkening Cyan ink); Lamp 2 pure GREEN (darkening Magenta ink); Lamp 3 pure BLUE (darkening Yellow ink)"
+        ],
+        "deduction_steps": "To isolate pure Red, block Green (Magenta) + Blue (Yellow) -> Lamp 1 = Magenta+Yellow -> Cyan-ink numeral '8' turns jet black. Pure Green requires Cyan+Yellow -> Lamp 2 reveals Magenta-ink '3'. Pure Blue requires Cyan+Magenta -> Lamp 3 reveals Yellow-ink '6'. Winch Gear-Lock Code = 836.",
+        "exact_solution": "Lamp 1=M+Y (Red->8), Lamp 2=C+Y (Green->3), Lamp 3=C+M (Blue->6) -> Code 836"
+      }
+    ],
+    "walkthrough_order": [
+      "Stage Manager's Prompt Desk -> read pulley ratios & spotlight gel cue sheet, collect Cast-Iron Ratchet Pin (r87_prompt_empty.jpg)",
+      "Fly-Loft Counterweight Rail -> place {18,42} on Line A, {12,33} on Line B, {22,58} on Line C -> counterweight chest opens -> collect Stage Winch Crank Arm (r87_fly_empty.jpg)",
+      "Spotlight Gel Rack -> stack M+Y (Lamp 1), C+Y (Lamp 2), C+M (Lamp 3) -> wide-shot updates to r87_room_rigging_balanced.jpg and illuminates cue code 8-3-6",
+      "Toolbox combine: Inspect Stage Winch Crank Arm + manually select Cast-Iron Ratchet Pin -> Pinned Winch Crank Handle",
+      "Trapdoor Winch -> dial 836 -> 2-step manual Pinned Winch Crank Handle (attach -> crank) -> collect Understage Bulkhead Passkey (r87_winch_empty.jpg)",
+      "Iron Bulkhead Door -> 2-step manual Understage Bulkhead Passkey (insert -> unlatch) -> Escape (r87_door_open.jpg)"
+    ],
+    "photo_count": 14,
+    "photo_manifest": [
+      "r87_room_main.jpg",
+      "r87_room_rigging_balanced.jpg",
+      "r87_prompt_desk.jpg",
+      "r87_prompt_empty.jpg",
+      "r87_fly_unbalanced.jpg",
+      "r87_fly_balanced.jpg",
+      "r87_fly_empty.jpg",
+      "r87_gel_white.jpg",
+      "r87_gel_filtered.jpg",
+      "r87_winch_crank_in.jpg",
+      "r87_winch_open.jpg",
+      "r87_winch_empty.jpg",
+      "r87_door_key_in.jpg",
+      "r87_door_open.jpg"
+    ]
+  },
+  {
+    "id": 88,
+    "act": 10,
+    "act_name": "Grand Palaces, Secret Archives & Master Guilds",
+    "difficulty_tier": "Grandmaster",
+    "difficulty_score": 94,
+    "title_en": "Secret Gold Assay Office",
+    "title_zh": "秘密黄金成色检定室",
+    "setting_en": "1920s Zurich bullion assay laboratory with stone acid-fume hood, graduated glass Archimedes immersion cylinders, black Lydian touchstone slab, nitric acid droppers, and a dual-tumbler steel strongroom door",
+    "setting_zh": "1920年代苏黎世秘密黄金检定实验室，配石砌排烟柜、阿基米德排水量筒、黑曜试金石与硝酸滴瓶、双拨盘钢制保险库门",
+    "lighting_mood": "Green banker's-lamp shadows over slate benches -> glowing amber fluid in illuminated immersion cylinder and magnified gold streaks",
+    "wide_shot_initial": "r88_room_main.jpg (acid-fume sash lowered, immersion cylinder dry on bench, steel strongroom door deadlocked)",
+    "wide_shot_changed": "r88_room_assay_complete.jpg (fume sash raised revealing illuminated amber immersion test & glowing gold touchstone streaks, strongroom twin bolts withdrawn)",
+    "zoom_spots": [
+      "desk",
+      "cylinder",
+      "touchstone",
+      "tumbler",
+      "door"
+    ],
+    "items": [
+      {
+        "id": "glassPipette",
+        "name_en": "Graduated Glass Pipette",
+        "name_zh": "刻度玻璃滴管",
+        "found_in": "desk",
+        "used_on": "inspectAcidBottle"
+      },
+      {
+        "id": "nitricBottle",
+        "name_en": "22K Nitric Acid Vial",
+        "name_zh": "22K硝酸试剂瓶",
+        "found_in": "cylinder",
+        "used_on": "inspectAcidBottle"
+      },
+      {
+        "id": "loadedPipette",
+        "name_en": "Acid-Loaded Assay Pipette",
+        "name_zh": "装液硝酸检定滴管",
+        "found_in": "combine",
+        "used_on": "touchstone"
+      },
+      {
+        "id": "strongroomKey",
+        "name_en": "Steel Strongroom Master Key",
+        "name_zh": "钢制金库总钥匙",
+        "found_in": "tumbler",
+        "used_on": "door"
+      }
+    ],
+    "toolbox_combines": [
+      {
+        "item_a": "nitricBottle",
+        "item_b": "glassPipette",
+        "result": "loadedPipette",
+        "mechanic": "Inspect 22K Nitric Acid Vial, manually select Graduated Glass Pipette from toolbox, tap rubber bulb to draw Acid-Loaded Assay Pipette"
+      }
+    ],
+    "two_step_actions": [
+      {
+        "target": "black Lydian touchstone four-bar streaks",
+        "step1_state": "r88_touchstone_acid_in.jpg (Acid-Loaded Assay Pipette manually poised over streaked bars #4, #7, #2, #9)",
+        "step2_result": "r88_touchstone_reacted.jpg (22K nitric dissolves #4 & #2; #7 reveals dull grey tungsten scratch; only #9 holds bright 24K gold streak)"
+      },
+      {
+        "target": "dual-tumbler steel strongroom door",
+        "step1_state": "r88_door_key_in.jpg (Steel Strongroom Master Key manually inserted into recessed keyway)",
+        "step2_result": "r88_door_open.jpg (turn key and spin spoked chrome vault wheel to swing strongroom open)"
+      }
+    ],
+    "core_puzzles": [
+      {
+        "name": "Archimedes Water-Displacement Specific Gravity",
+        "type": "Density calculation (rho = m / delta_V) with tungsten forgery trap",
+        "clues": [
+          "Assay Density Chart: 24K Pure Gold = 19.3 g/cm³, 18K Gold = 15.6 g/cm³, 14K Gold = 13.1 g/cm³, Tungsten Core Counterfeit = 19.3 g/cm³ (identical density to 24K!)",
+          "Four stamped bars immersed in 100 mL cylinder: Bar #4 (262 g, +20 mL), Bar #7 (482.5 g, +25 mL), Bar #2 (234 g, +15 mL), Bar #9 (579 g, +30 mL)"
+        ],
+        "deduction_steps": "Calculate rho = m / delta_V: Bar #4 = 262/20 = 13.1 g/cm³ (14K); Bar #2 = 234/15 = 15.6 g/cm³ (18K); Bar #7 = 482.5/25 = 19.3 g/cm³ (24K OR Tungsten); Bar #9 = 579/30 = 19.3 g/cm³ (24K OR Tungsten). Archimedes alone leaves a deliberate tie between #7 and #9 that requires the Acid-Touchstone test.",
+        "exact_solution": "#4=14K (13.1), #2=18K (15.6), #7 & #9 tied at 19.3 g/cm³"
+      },
+      {
+        "name": "Lydian Touchstone Acid-Streak & Dual-Tumbler Strongroom Lock",
+        "type": "Chemical reactivity ordering + dual-parameter lock synthesis",
+        "clues": [
+          "Touchstone test under 22K nitric acid: Bar #7 leaves a hard metallic-grey streak (0K Tungsten counterfeit); Bar #9 leaves a bright golden streak untouched by 22K acid (True 24K Pure Gold)",
+          "Strongroom Left Tumbler plaque: 'Enter 4 Bar Stamps in STRICT ASCENDING GOLD PURITY (0K -> 14K -> 18K -> 24K)'",
+          "Strongroom Right Tumbler plaque: 'Enter Mass in Grams of the True 24K Gold Bar'"
+        ],
+        "deduction_steps": "Ascending gold purity order: #7 (0K Tungsten) < #4 (14K) < #2 (18K) < #9 (24K) -> Left Tumbler = 7-4-2-9. True 24K bar is #9 with engraved mass 579 g -> Right Tumbler = 5-7-9.",
+        "exact_solution": "Left Tumbler = 7429; Right Tumbler = 579"
+      }
+    ],
+    "walkthrough_order": [
+      "Assayer's Desk -> read density reference chart, collect Graduated Glass Pipette (r88_desk_empty.jpg)",
+      "Archimedes Cylinder -> immerse all 4 bars to compute densities (#4=13.1, #2=15.6, #7=19.3, #9=19.3) and collect 22K Nitric Acid Vial from fume-hood rack (r88_cylinder_empty.jpg)",
+      "Toolbox combine: Inspect 22K Nitric Acid Vial + manually select Graduated Glass Pipette -> Acid-Loaded Assay Pipette",
+      "Lydian Touchstone -> 2-step manual Acid-Loaded Assay Pipette -> identify #7 as 0K Tungsten and #9 as True 24K Gold (579 g) -> wide-shot updates to r88_room_assay_complete.jpg",
+      "Dual-Tumbler Lockbox -> enter Left 7429 and Right 579 -> collect Steel Strongroom Master Key (r88_tumbler_empty.jpg)",
+      "Strongroom Door -> 2-step manual Steel Strongroom Master Key (insert -> turn & spin wheel) -> Escape (r88_door_open.jpg)"
+    ],
+    "photo_count": 14,
+    "photo_manifest": [
+      "r88_room_main.jpg",
+      "r88_room_assay_complete.jpg",
+      "r88_desk_chart.jpg",
+      "r88_desk_empty.jpg",
+      "r88_cylinder_bars.jpg",
+      "r88_cylinder_empty.jpg",
+      "r88_touchstone_dry.jpg",
+      "r88_touchstone_acid_in.jpg",
+      "r88_touchstone_reacted.jpg",
+      "r88_tumbler_closed.jpg",
+      "r88_tumbler_open.jpg",
+      "r88_tumbler_empty.jpg",
+      "r88_door_key_in.jpg",
+      "r88_door_open.jpg"
+    ]
+  },
+  {
+    "id": 89,
+    "act": 10,
+    "act_name": "Grand Palaces, Secret Archives & Master Guilds",
+    "difficulty_tier": "Grandmaster",
+    "difficulty_score": 95,
+    "title_en": "Imperial Porcelain Kiln Vault",
+    "title_zh": "御窑青花金缮密室",
+    "setting_en": "Vaulted Jingdezhen-style brick dragon-kiln chamber glowing with cooling embers, celadon and cobalt test tiles, cypress kintsugi restoration bench, and a vaulted kiln-brick keystone exit arch",
+    "setting_zh": "景德镇古风砖砌龙窑密室，余烬微红，陈列青瓷青花釉色试片、柏木金缮修复案与拱券窑砖拱心石暗门",
+    "lighting_mood": "Warm terracotta kiln embers against soot-darkened arches -> luminous golden lacquer veins glowing across restored porcelain",
+    "wide_shot_initial": "r89_room_main.jpg (kiln flue vents darkened, un-gilded cracked porcelain plate on table, brick arch keystone locked flush)",
+    "wide_shot_changed": "r89_room_kiln_glowing.jpg (four kiln pyrometric vents glowing calibrated amber-red, gold kintsugi veins gleaming on charger plate, arch keystone retracted upward)",
+    "zoom_spots": [
+      "ashPit",
+      "pyrometer",
+      "kintsugiTable",
+      "keystone",
+      "door"
+    ],
+    "items": [
+      {
+        "id": "urushiVial",
+        "name_en": "Raw Urushi Lacquer Vial",
+        "name_zh": "天然生漆小瓶",
+        "found_in": "ashPit",
+        "used_on": "inspectGoldBrush"
+      },
+      {
+        "id": "goldBrush",
+        "name_en": "Fine Gold-Dust Brush",
+        "name_zh": "金粉毛笔",
+        "found_in": "pyrometer",
+        "used_on": "inspectGoldBrush"
+      },
+      {
+        "id": "kintsugiBrush",
+        "name_en": "Gilded Kintsugi Brush",
+        "name_zh": "调金漆金缮笔",
+        "found_in": "combine",
+        "used_on": "kintsugiTable"
+      },
+      {
+        "id": "keystoneHandle",
+        "name_en": "Bronze Keystone Pull-Handle",
+        "name_zh": "青铜拱心石拉手",
+        "found_in": "keystone",
+        "used_on": "door"
+      }
+    ],
+    "toolbox_combines": [
+      {
+        "item_a": "goldBrush",
+        "item_b": "urushiVial",
+        "result": "kintsugiBrush",
+        "mechanic": "Inspect Fine Gold-Dust Brush, manually select Raw Urushi Lacquer Vial from toolbox, tap bristles to coat into Gilded Kintsugi Brush"
+      }
+    ],
+    "two_step_actions": [
+      {
+        "target": "fractured Ming charger porcelain plate",
+        "step1_state": "r89_kintsugi_brushed.jpg (Gilded Kintsugi Brush manually applied across carved repair channels)",
+        "step2_result": "r89_kintsugi_gold_graph.jpg (excess lacquer wiped clean, exposing ONLY the 7 true gold-seam graph edges while decoy cracks fade)"
+      },
+      {
+        "target": "kiln-brick keystone vaulted arch",
+        "step1_state": "r89_door_handle_in.jpg (Bronze Keystone Pull-Handle manually threaded into central arch brick socket)",
+        "step2_result": "r89_door_open.jpg (heave handle upward to release counterweighted keystone and part kiln arch)"
+      }
+    ],
+    "core_puzzles": [
+      {
+        "name": "Cone-Temperature & Reduction/Oxidation Glaze Matrix",
+        "type": "Ceramic kiln chemistry parameter matching",
+        "clues": [
+          "Master Potter's Glaze Scroll: Oxblood Red = Copper (Cu) + Cone 10 + Reduction (CO); Imperial Plum = Manganese (Mn) + Cone 8 + Oxidation (O2); Celadon Jade = Iron (Fe) + Cone 9 + Reduction (CO); Imperial Blue = Cobalt (Co) + Cone 10 + Oxidation (O2)",
+          "Four numbered firing chambers show target test-tile colors: Chamber I = Oxblood Red, Chamber II = Imperial Plum, Chamber III = Celadon Jade, Chamber IV = Imperial Blue"
+        ],
+        "deduction_steps": "Configure each chamber's 3-way damper levers (Oxide, Orton Cone, Flue Atmosphere): I=[Cu, Cone 10, CO], II=[Mn, Cone 8, O2], III=[Fe, Cone 9, CO], IV=[Co, Cone 10, O2]. Correct firing balance pops the pyrometer drawer holding the Fine Gold-Dust Brush.",
+        "exact_solution": "I:[Cu,10,CO] | II:[Mn,8,O2] | III:[Fe,9,CO] | IV:[Co,10,O2]"
+      },
+      {
+        "name": "Cracked-Kintsugi Gold-Line Hamiltonian Maze",
+        "type": "Planar graph unique Hamiltonian path",
+        "clues": [
+          "Applying the Gilded Kintsugi Brush illuminates 6 gilded junction nodes: Start Dragon Seal (S), End Phoenix Seal (E), and four numbered pearl junctions N1(3), N2(8), N3(5), N4(2)",
+          "True gilded seams form 7 undirected edges: (S,N1), (S,N3), (N1,N2), (N2,N3), (N2,E), (N3,N4), (N4,E)",
+          "Kiln Scroll Rule: 'Trace ONE continuous gold vein from Dragon (S) to Phoenix (E) visiting EVERY pearl junction exactly once'"
+        ],
+        "deduction_steps": "From S, going S->N3->N4->E skips N1,N2; going S->N3->N2->N1 dead-ends at N1 (degree 2 with S already visited). Going S->N1 forces N1->N2; jumping N2->E skips N3,N4, so the path MUST continue N2->N3->N4->E. Unique Hamiltonian path: S -> N1(3) -> N2(8) -> N3(5) -> N4(2) -> E -> Relief Brick Code = 3852.",
+        "exact_solution": "3852 (S -> N1[3] -> N2[8] -> N3[5] -> N4[2] -> E)"
+      }
+    ],
+    "walkthrough_order": [
+      "Kiln Ash Pit Damper Box -> collect Raw Urushi Lacquer Vial (r89_ash_empty.jpg) and read Master Potter's Glaze Scroll",
+      "Pyrometer Glaze Rack -> set four chamber vents [Cu/10/CO, Mn/8/O2, Fe/9/CO, Co/10/O2] -> collect Fine Gold-Dust Brush (r89_pyro_empty.jpg)",
+      "Toolbox combine: Inspect Fine Gold-Dust Brush + manually select Raw Urushi Lacquer Vial -> Gilded Kintsugi Brush",
+      "Kintsugi Table -> 2-step manual Gilded Kintsugi Brush (paint -> wipe) -> wide-shot shifts to r89_room_kiln_glowing.jpg -> trace unique Hamiltonian gold path S->N1(3)->N2(8)->N3(5)->N4(2)->E = 3852",
+      "Kiln Keystone Relief Lock -> slide four numbered bricks to 3-8-5-2 -> collect Bronze Keystone Pull-Handle (r89_keystone_empty.jpg)",
+      "Brick Arch Door -> 2-step manual Bronze Keystone Pull-Handle (thread socket -> heave upward) -> Escape (r89_door_open.jpg)"
+    ],
+    "photo_count": 14,
+    "photo_manifest": [
+      "r89_room_main.jpg",
+      "r89_room_kiln_glowing.jpg",
+      "r89_ash_vial.jpg",
+      "r89_ash_empty.jpg",
+      "r89_pyro_closed.jpg",
+      "r89_pyro_empty.jpg",
+      "r89_kintsugi_raw.jpg",
+      "r89_kintsugi_brushed.jpg",
+      "r89_kintsugi_gold_graph.jpg",
+      "r89_keystone_locked.jpg",
+      "r89_keystone_open.jpg",
+      "r89_keystone_empty.jpg",
+      "r89_door_handle_in.jpg",
+      "r89_door_open.jpg"
+    ]
+  },
+  {
+    "id": 90,
+    "act": 10,
+    "act_name": "Grand Palaces, Secret Archives & Master Guilds",
+    "difficulty_tier": "Grandmaster",
+    "difficulty_score": 95,
+    "title_en": "Grand Star-Map Guild Hall",
+    "title_zh": "星图公会大殿",
+    "setting_en": "Vaulted midnight-blue and gilded marble celestial cartographers' guild hall with an inlaid brass floor constellation mosaic, marine astrolabe table, celestial globe cabinet, and Corinthian twin-pillar marble portal",
+    "setting_zh": "穹顶午夜蓝镶金大理石星图公会大殿，地面镶嵌黄铜星座星轨、航海星盘测绘台、天球仪柜与科林斯双柱大理石门廊",
+    "lighting_mood": "Starlit vaulted dome twilight over dark lapis marble -> radiant gold floor constellation filaments and aligned astrolabe light-axis",
+    "wide_shot_initial": "r90_room_main.jpg (floor constellation brass bridges unlit, astrolabe table incomplete, twin Corinthian marble pillars sealed shut)",
+    "wide_shot_changed": "r90_room_constellation_lit.jpg (entire 9-bridge constellation glowing golden starlight, assembled astrolabe projecting azimuth line toward parted twin-pillar portal)",
+    "zoom_spots": [
+      "globe",
+      "mosaic",
+      "astrolabe",
+      "pillarLeft",
+      "door"
+    ],
+    "items": [
+      {
+        "id": "astrolabeTympan",
+        "name_en": "Brass Astrolabe Tympan Plate",
+        "name_zh": "黄铜星盘经纬底盘",
+        "found_in": "globe",
+        "used_on": "inspectRete"
+      },
+      {
+        "id": "reteOverlay",
+        "name_en": "Engraved Star Rete Overlay",
+        "name_zh": "雕花星网叠加盘",
+        "found_in": "mosaic",
+        "used_on": "inspectRete"
+      },
+      {
+        "id": "masterAstrolabe",
+        "name_en": "Assembled Guild Astrolabe",
+        "name_zh": "完整公会航海星盘",
+        "found_in": "combine",
+        "used_on": "astrolabe"
+      },
+      {
+        "id": "signetKey",
+        "name_en": "Marble Guild Signet Key",
+        "name_zh": "大理石公会印章钥匙",
+        "found_in": "pillarLeft",
+        "used_on": "door"
+      }
+    ],
+    "toolbox_combines": [
+      {
+        "item_a": "reteOverlay",
+        "item_b": "astrolabeTympan",
+        "result": "masterAstrolabe",
+        "mechanic": "Inspect Engraved Star Rete Overlay, manually select Brass Astrolabe Tympan Plate from toolbox, tap central horse-pin to lock Assembled Guild Astrolabe"
+      }
+    ],
+    "two_step_actions": [
+      {
+        "target": "meridian astrolabe sighting table",
+        "step1_state": "r90_astrolabe_in.jpg (Assembled Guild Astrolabe manually seated onto brass meridian gimbals)",
+        "step2_result": "r90_astrolabe_aligned.jpg (rotate Rete & Alidade to Alt 35° / Az 210° to expose four perimeter vernier digits 6-2-9-4)"
+      },
+      {
+        "target": "twin-pillar Corinthian marble portal",
+        "step1_state": "r90_door_key_in.jpg (Marble Guild Signet Key manually pressed into central bronze boss)",
+        "step2_result": "r90_door_open.jpg (twist signet 90° clockwise to glide both marble slabs apart)"
+      }
+    ],
+    "core_puzzles": [
+      {
+        "name": "Constellation 9-Bridge Euler-Path Tracing",
+        "type": "Graph-theory Eulerian trail with forced odd-degree endpoints",
+        "clues": [
+          "Six floor stars (α, β, γ, δ, ε, ζ) linked by 9 brass star-bridges: (α,β), (α,γ), (α,δ), (β,γ), (γ,δ), (γ,ζ), (δ,ε), (δ,ζ), (ε,ζ)",
+          "Guild Charter Rule: 'Trace all 9 star-bridges continuously without repeating any bridge; begin at the brightest odd-degree star (α, Magnitude 1.2)'"
+        ],
+        "deduction_steps": "Count vertex degrees: deg(α)=3 (ODD), deg(β)=2, deg(γ)=4, deg(δ)=4, deg(ε)=2, deg(ζ)=3 (ODD). By Euler's Theorem, an Eulerian trail MUST start at one odd vertex (α) and end at the other (ζ). One valid 9-edge trace: α -> β -> γ -> α -> δ -> γ -> ζ -> δ -> ε -> ζ. Completing the circuit opens the floor vault beneath ζ holding the Engraved Star Rete Overlay and coordinates Alt 35° / Az 210°.",
+        "exact_solution": "Start α, End ζ (e.g. α-β-γ-α-δ-γ-ζ-δ-ε-ζ) -> reveals Alt 35°, Az 210°"
+      },
+      {
+        "name": "Astrolabe Altitude-Azimuth Vernier Overlay",
+        "type": "Spherical coordinate grid intersection & opposite-alidade reading",
+        "clues": [
+          "Tympan plate bears concentric Altitude almucantar rings (15°, 30°, 35°, 45°, 60°) and radiating Azimuth arcs (0°-330° in 30° steps)",
+          "Floor star ζ coordinates: Altitude = 35°, Azimuth = 210°",
+          "Plaque on sighting ring: 'Read North, East, South windows at target intersection, then West digit at reciprocal alidade (Az - 180° = 30°)'"
+        ],
+        "deduction_steps": "Seat Assembled Guild Astrolabe in 2 steps and align the Rete pointer precisely onto (Alt 35°, Az 210°). The four perimeter brass vernier windows frame digits: North=6, East=2, South=9, Reciprocal West (30°)=4 -> Twin-Pillar Dial Code = 6294.",
+        "exact_solution": "6294"
+      }
+    ],
+    "walkthrough_order": [
+      "Celestial Globe Cabinet -> read Guild Charter Euler rule and collect Brass Astrolabe Tympan Plate (r90_globe_empty.jpg)",
+      "Floor Constellation Mosaic -> prove odd-degree endpoints α & ζ and trace all 9 bridges continuously from α to ζ -> wide-shot shifts to r90_room_constellation_lit.jpg -> collect Engraved Star Rete Overlay (r90_mosaic_empty.jpg) and note Alt 35°, Az 210°",
+      "Toolbox combine: Inspect Engraved Star Rete Overlay + manually select Brass Astrolabe Tympan Plate -> Assembled Guild Astrolabe",
+      "Astrolabe Table -> 2-step manual Assembled Guild Astrolabe (seat -> dial Alt 35° / Az 210°) -> read perimeter vernier windows 6-2-9-4",
+      "Left Corinthian Pillar Dial -> enter 6294 -> collect Marble Guild Signet Key (r90_pillar_empty.jpg)",
+      "Twin-Pillar Portal -> 2-step manual Marble Guild Signet Key (press -> twist 90°) -> Escape (r90_door_open.jpg)"
+    ],
+    "photo_count": 14,
+    "photo_manifest": [
+      "r90_room_main.jpg",
+      "r90_room_constellation_lit.jpg",
+      "r90_globe_open.jpg",
+      "r90_globe_empty.jpg",
+      "r90_mosaic_dim.jpg",
+      "r90_mosaic_empty.jpg",
+      "r90_astrolabe_base.jpg",
+      "r90_astrolabe_in.jpg",
+      "r90_astrolabe_aligned.jpg",
+      "r90_pillar_locked.jpg",
+      "r90_pillar_empty.jpg",
+      "r90_door_closed.jpg",
+      "r90_door_key_in.jpg",
+      "r90_door_open.jpg"
+    ]
+  },
+  {
+    "id": 91,
+    "act": 11,
+    "act_name": "Finale Gauntlet — The 10 Sovereign Vaults",
+    "difficulty_tier": "Grandmaster",
+    "difficulty_score": 96,
+    "title_en": "Magnetic Levitation Lab",
+    "title_zh": "磁悬浮超导密室",
+    "setting_en": "Brushed-aluminum and cobalt-glass superconducting levitation vault featuring a hovering neodymium alloy sphere over a 3x3 electromagnet coil grid, Hall-effect flux consoles, copper busbars, and an electromagnetic vault door",
+    "setting_zh": "拉丝铝与钴蓝玻璃超导磁悬浮实验室，悬浮钕合金球悬于3×3电磁线圈阵上方，配霍尔磁通控制台、铜母线排与电磁重锁金库门",
+    "lighting_mood": "Pulsing crimson coil warnings against cool steel -> tranquil unified cyan superconducting equilibrium glow",
+    "wide_shot_initial": "r91_room_main.jpg (neodymium sphere wobbling off-axis above mixed Red/Cyan 3x3 coil LEDs, electromagnetic door shear-bolts glowing red)",
+    "wide_shot_changed": "r91_room_maglev_cut.jpg (all 9 coils stabilized steady cyan, alloy sphere docked gently in cradle, electromagnetic door bolts de-energized green)",
+    "zoom_spots": [
+      "coilGrid",
+      "toolboxBench",
+      "hallConsole",
+      "busbar",
+      "door"
+    ],
+    "items": [
+      {
+        "id": "copperShunt",
+        "name_en": "Copper Calibration Shunt",
+        "name_zh": "铜质校准分流器",
+        "found_in": "toolboxBench",
+        "used_on": "inspectHallProbe"
+      },
+      {
+        "id": "hallProbe",
+        "name_en": "Hall-Effect Sensor Wand",
+        "name_zh": "霍尔磁通探针",
+        "found_in": "coilGrid",
+        "used_on": "inspectHallProbe"
+      },
+      {
+        "id": "calibratedProbe",
+        "name_en": "Calibrated Flux Probe",
+        "name_zh": "校准磁通测量仪",
+        "found_in": "combine",
+        "used_on": "busbar"
+      },
+      {
+        "id": "breakerHandle",
+        "name_en": "Insulated Override Breaker Handle",
+        "name_zh": "绝缘断路器拉杆",
+        "found_in": "hallConsole",
+        "used_on": "door"
+      }
+    ],
+    "toolbox_combines": [
+      {
+        "item_a": "hallProbe",
+        "item_b": "copperShunt",
+        "result": "calibratedProbe",
+        "mechanic": "Inspect Hall-Effect Sensor Wand, manually select Copper Calibration Shunt from toolbox, tap BNC connector collar to assemble Calibrated Flux Probe"
+      }
+    ],
+    "two_step_actions": [
+      {
+        "target": "copper magnetic busbar test ports",
+        "step1_state": "r91_busbar_probe_in.jpg (Calibrated Flux Probe manually clipped onto busbars B1-B4)",
+        "step2_result": "r91_busbar_readings.jpg (trigger sweep to log signed axial flux readings: +214, -78, +319, -87 mT)"
+      },
+      {
+        "target": "electromagnetic bolt vault door",
+        "step1_state": "r91_door_handle_in.jpg (Insulated Override Breaker Handle manually locked onto mechanical shear cam)",
+        "step2_result": "r91_door_open.jpg (pull lever downward to mechanically retract de-energized vault bolts)"
+      }
+    ],
+    "core_puzzles": [
+      {
+        "name": "3x3 Polarity-Flip Lights-Out Array",
+        "type": "Linear algebra over GF(2) (invertible 9x9 toggle matrix)",
+        "clues": [
+          "3x3 electromagnet array: tapping any coil flips polarity (Red N <-> Cyan S) of itself plus its orthogonal neighbors",
+          "Initial polarized state: Row 1 [R, R, R], Row 2 [C, C, C], Row 3 [R, C, R]",
+          "Goal: Unify all 9 coils to Cyan S to safely dock the levitating sphere"
+        ],
+        "deduction_steps": "Over GF(2), the 3x3 Lights-Out toggle matrix has determinant 1, guaranteeing a unique minimum solution subset. Toggling {R1C1, R1C3, R2C2, R3C2} cancels every interior parity overlap: R1C1+R1C3+R2C2 leaves Row 1 all-flipped and cancels (2,1),(2,3); adding R3C2 flips (3,1),(3,3) and cancels (2,2),(3,2) -> all 9 cells become Cyan in exactly 4 presses!",
+        "exact_solution": "Press {R1C1, R1C3, R2C2, R3C2} (4 unique toggles)"
+      },
+      {
+        "name": "Hall-Sensor Signed Flux Sum & Cutoff Code",
+        "type": "Signed algebraic summation linked to Lights-Out toggle count",
+        "clues": [
+          "Probing busbars B1-B4 with Calibrated Flux Probe yields: B1 = +214 mT, B2 = -78 mT, B3 = +319 mT, B4 = -87 mT",
+          "Hall Cutoff Console laser-etched rule: 'CUTOFF PIN = [Net Signed Flux ΣB in mT (3 digits)] followed by [Minimum Lights-Out Toggle Count (1 digit)]'"
+        ],
+        "deduction_steps": "Compute ΣB = +214 - 78 + 319 - 87 = +368 mT. Minimum unique Lights-Out presses = 4. Concatenate -> 3684.",
+        "exact_solution": "3684"
+      }
+    ],
+    "walkthrough_order": [
+      "Superconductor Cryo-Bench -> collect Copper Calibration Shunt (r91_bench_empty.jpg)",
+      "3x3 Coil Array -> solve unique GF(2) Lights-Out by toggling {R1C1, R1C3, R2C2, R3C2} -> sphere docks -> collect Hall-Effect Sensor Wand from magnetic drawer (r91_coil_empty.jpg)",
+      "Toolbox combine: Inspect Hall-Effect Sensor Wand + manually select Copper Calibration Shunt -> Calibrated Flux Probe",
+      "Copper Busbar Rack -> 2-step manual Calibrated Flux Probe (clip -> sweep) -> read +214, -78, +319, -87 mT",
+      "Hall Console -> compute ΣB = 368 and toggle count = 4 -> enter 3684 -> wide-shot shifts to r91_room_maglev_cut.jpg -> collect Insulated Override Breaker Handle (r91_hall_empty.jpg)",
+      "Electromagnetic Vault Door -> 2-step manual Override Breaker Handle (lock cam -> pull down) -> Escape (r91_door_open.jpg)"
+    ],
+    "photo_count": 14,
+    "photo_manifest": [
+      "r91_room_main.jpg",
+      "r91_room_maglev_cut.jpg",
+      "r91_bench_shunt.jpg",
+      "r91_bench_empty.jpg",
+      "r91_coil_red_grid.jpg",
+      "r91_coil_empty.jpg",
+      "r91_busbar_idle.jpg",
+      "r91_busbar_probe_in.jpg",
+      "r91_busbar_readings.jpg",
+      "r91_hall_locked.jpg",
+      "r91_hall_empty.jpg",
+      "r91_door_closed.jpg",
+      "r91_door_handle_in.jpg",
+      "r91_door_open.jpg"
+    ]
+  },
+  {
+    "id": 92,
+    "act": 11,
+    "act_name": "Finale Gauntlet — The 10 Sovereign Vaults",
+    "difficulty_tier": "Grandmaster",
+    "difficulty_score": 96,
+    "title_en": "Holographic Prism Chamber",
+    "title_zh": "全息棱镜光学殿",
+    "setting_en": "Obsidian-slate laser optics gallery with precision optical breadboard tables, cascading CMY dichroic beam-splitters, brass Brewster-angle polarization goniometers, and a faceted crystal keystone vault door",
+    "setting_zh": "黑曜岩全息激光光学密室，配精密光学面包板、分色分光棱镜组、黄铜布儒斯特角偏振测角仪与多面水晶拱心门",
+    "lighting_mood": "Dark matte obsidian sliced by one stark white laser -> dazzling split red/green/blue beams illuminating a glowing translucent crystal portal",
+    "wide_shot_initial": "r92_room_main.jpg (white broadband laser hitting dead-stop baffle, optical sockets empty, faceted crystal door opaque and sealed)",
+    "wide_shot_changed": "r92_room_spectrum_locked.jpg (white laser cascaded through Yellow/Cyan/Magenta dichroics into pure Blue, Red, Green receptor beams; crystal door glowing clear prismatic white)",
+    "zoom_spots": [
+      "opticsCabinet",
+      "opticsTable",
+      "brewsterMount",
+      "prismLock",
+      "door"
+    ],
+    "items": [
+      {
+        "id": "goniometerCradle",
+        "name_en": "Brass Goniometer Cradle",
+        "name_zh": "黄铜测角仪托架",
+        "found_in": "opticsCabinet",
+        "used_on": "inspectFlintWedge"
+      },
+      {
+        "id": "flintWedge",
+        "name_en": "Dense Flint Glass Wedge (n=1.732)",
+        "name_zh": "重火石玻璃棱镜楔",
+        "found_in": "opticsTable",
+        "used_on": "inspectFlintWedge"
+      },
+      {
+        "id": "mountedPolarizer",
+        "name_en": "Mounted Flint Polarizer",
+        "name_zh": "装架火石偏振片",
+        "found_in": "combine",
+        "used_on": "brewsterMount"
+      },
+      {
+        "id": "crystalKeystone",
+        "name_en": "Faceted Crystal Keystone",
+        "name_zh": "多面水晶拱心钥",
+        "found_in": "brewsterMount",
+        "used_on": "door"
+      }
+    ],
+    "toolbox_combines": [
+      {
+        "item_a": "flintWedge",
+        "item_b": "goniometerCradle",
+        "result": "mountedPolarizer",
+        "mechanic": "Inspect Dense Flint Glass Wedge, manually select Brass Goniometer Cradle from toolbox, tap thumbscrews to secure Mounted Flint Polarizer"
+      }
+    ],
+    "two_step_actions": [
+      {
+        "target": "Brewster polarization goniometer stage",
+        "step1_state": "r92_brewster_mount_in.jpg (Mounted Flint Polarizer manually slotted into Stage B rotary track)",
+        "step2_result": "r92_brewster_aligned.jpg (dial Stages A/B/C to 53° / 60° / 67° to extinguish p-wave glare and eject Faceted Crystal Keystone)"
+      },
+      {
+        "target": "faceted obsidian-crystal keystone door",
+        "step1_state": "r92_door_crystal_in.jpg (Faceted Crystal Keystone manually seated into hexagonal door recess)",
+        "step2_result": "r92_door_open.jpg (twist crystal 60° clockwise to complete rainbow refraction ring and slide portal open)"
+      }
+    ],
+    "core_puzzles": [
+      {
+        "name": "CMY/RGB Dichroic Beam-Splitter Cascading",
+        "type": "Dichroic reflect-vs-transmit spectral routing",
+        "clues": [
+          "White laser (R+G+B) passes sequentially through Stations S1 -> S2 -> S3; each station reflects ONE primary 90° onto its side detector and transmits the remaining beam forward",
+          "Dichroic rules (optics spec card): Yellow transmits R+G / reflects B; Cyan transmits G+B / reflects R; Magenta transmits R+B / reflects G",
+          "Detector requirements: Detector 1 (90° off S1) = BLUE; Detector 2 (90° off S2) = RED; Detector 3 (90° off S3) = GREEN"
+        ],
+        "deduction_steps": "At S1, incoming {R,G,B} must reflect pure B -> S1 MUST be Yellow (transmitting R+G to S2). At S2, incoming {R,G} must reflect pure R -> S2 MUST be Cyan (transmitting G to S3). At S3, incoming {G} must reflect G onto Detector 3 -> S3 MUST be Magenta. Unique assignment: S1=Yellow, S2=Cyan, S3=Magenta.",
+        "exact_solution": "S1=Yellow, S2=Cyan, S3=Magenta"
+      },
+      {
+        "name": "Brewster Angle Polarization Alignment",
+        "type": "Physical optics (theta_B = arctan(n2 / n1)) with brass tangent ring",
+        "clues": [
+          "Engraved brass tangent ring on goniometer: tan(30°)=0.577, tan(45°)=1.000, tan(53°)=1.333, tan(56°)=1.500, tan(60°)=1.732, tan(67°)=2.414",
+          "Three optical media in air (n1 = 1.000): Stage A Water Cell (n = 1.333), Stage B Inserted Dense Flint Wedge (n = 1.732), Stage C Diamond Facet (n = 2.414)",
+          "Plaque: 'Extinguish reflected glare by aligning each stage to Brewster's Angle tan(theta_B) = n2 / n1'"
+        ],
+        "deduction_steps": "Match each refractive index n2 to the engraved tangent scale: Stage A arctan(1.333) = 53°; Stage B arctan(1.732) = 60°; Stage C arctan(2.414) = 67°. Dialing 53° - 60° - 67° zeroes glare and releases the Faceted Crystal Keystone.",
+        "exact_solution": "53° - 60° - 67°"
+      }
+    ],
+    "walkthrough_order": [
+      "Optics Cabinet -> read dichroic rules & refractive indices, collect Brass Goniometer Cradle (r92_cabinet_empty.jpg)",
+      "Optical Breadboard Table -> place Yellow at S1, Cyan at S2, Magenta at S3 -> wide-shot shifts to r92_room_spectrum_locked.jpg -> collect Dense Flint Glass Wedge (r92_table_empty.jpg)",
+      "Toolbox combine: Inspect Dense Flint Glass Wedge + manually select Brass Goniometer Cradle -> Mounted Flint Polarizer",
+      "Brewster Goniometer -> 2-step manual Mounted Flint Polarizer (slot Stage B -> dial 53° / 60° / 67°) -> collect Faceted Crystal Keystone (r92_brewster_empty.jpg)",
+      "Crystal Keystone Door -> 2-step manual Faceted Crystal Keystone (seat into hex recess -> twist 60°) -> Escape (r92_door_open.jpg)"
+    ],
+    "photo_count": 14,
+    "photo_manifest": [
+      "r92_room_main.jpg",
+      "r92_room_spectrum_locked.jpg",
+      "r92_cabinet_open.jpg",
+      "r92_cabinet_empty.jpg",
+      "r92_table_idle.jpg",
+      "r92_table_empty.jpg",
+      "r92_brewster_idle.jpg",
+      "r92_brewster_mount_in.jpg",
+      "r92_brewster_aligned.jpg",
+      "r92_brewster_empty.jpg",
+      "r92_prism_lock_glow.jpg",
+      "r92_door_closed.jpg",
+      "r92_door_crystal_in.jpg",
+      "r92_door_open.jpg"
+    ]
+  },
+  {
+    "id": 93,
+    "act": 11,
+    "act_name": "Finale Gauntlet — The 10 Sovereign Vaults",
+    "difficulty_tier": "Grandmaster",
+    "difficulty_score": 97,
+    "title_en": "Abyssal Hydrothermal Control Deck",
+    "title_zh": "深渊热液控制舱",
+    "setting_en": "High-pressure titanium deep-sea bathyscaphe control deck 3,800 meters beneath the ocean, circular quartz viewport over glowing hydrothermal vents, hydraulic pipe manifolds, and a dual-valve titanium bulkhead hatch",
+    "setting_zh": "海面下3800米钛合金深海热液控制舱，圆形石英舷窗外可见热液喷口，舱内密布液压回路管网、压力表与双阀钛合金潜艇舱门",
+    "lighting_mood": "Flashing crimson emergency depth strobes on wet grating -> steady cool cyan deck lights and amber vent glow",
+    "wide_shot_initial": "r93_room_main.jpg (manifold pressure needles spiking crimson, emergency red floodlights flashing, titanium bulkhead dual-valves clamped shut)",
+    "wide_shot_changed": "r93_room_pressure_nominal.jpg (all four manifold gauges steady blue-green, deck illuminated crisp white, titanium bulkhead hatch swung open)",
+    "zoom_spots": [
+      "viewport",
+      "locker",
+      "manifold",
+      "valvePanel",
+      "door"
+    ],
+    "items": [
+      {
+        "id": "valveCollar",
+        "name_en": "Titanium Valve Collar V41",
+        "name_zh": "V41钛合金阀箍",
+        "found_in": "locker",
+        "used_on": "manifold"
+      },
+      {
+        "id": "torqueBar",
+        "name_en": "Titanium Torque Bar",
+        "name_zh": "钛钢力矩加力杆",
+        "found_in": "locker",
+        "used_on": "inspectOverrideKey"
+      },
+      {
+        "id": "overrideKey",
+        "name_en": "Bulkhead Override Hub Key",
+        "name_zh": "舱门越权轮毂钥匙",
+        "found_in": "manifold",
+        "used_on": "inspectOverrideKey"
+      },
+      {
+        "id": "masterWheelKey",
+        "name_en": "Master Bulkhead Wheel-Key",
+        "name_zh": "主舱门重型扳钥",
+        "found_in": "combine",
+        "used_on": "door"
+      }
+    ],
+    "toolbox_combines": [
+      {
+        "item_a": "overrideKey",
+        "item_b": "torqueBar",
+        "result": "masterWheelKey",
+        "mechanic": "Inspect Bulkhead Override Hub Key, manually select Titanium Torque Bar from toolbox, tap lever bore to assemble Master Bulkhead Wheel-Key"
+      }
+    ],
+    "two_step_actions": [
+      {
+        "target": "4-node hydraulic manifold branch V41",
+        "step1_state": "r93_manifold_collar_in.jpg (Titanium Valve Collar V41 manually clamped onto fourth manifold pipe)",
+        "step2_result": "r93_manifold_balanced.jpg (dial throttle valves V12=9, V23=5, V34=6, V41=2 L/s to stabilize deck and unlock Override Hub Key)"
+      },
+      {
+        "target": "titanium submarine bulkhead hatch",
+        "step1_state": "r93_door_key_in.jpg (after P-S-P-S equalization, Master Bulkhead Wheel-Key manually inserted into central dog-hub)",
+        "step2_result": "r93_door_open.jpg (crank heavy wheel-key to unseat pressurized dogs and swing hatch open)"
+      }
+    ],
+    "core_puzzles": [
+      {
+        "name": "4-Node Pressure-Flow Kirchhoff Network",
+        "type": "Conservation of flow (KCL) + loop head-loss law (KVL)",
+        "clues": [
+          "Closed clockwise square pipe loop N1 -> N2 -> N3 -> N4 -> N1 with adjustable throttle flow rates q1(V12), q2(V23), q3(V34), q4(V41) in L/s",
+          "Fixed external pipes: N1 intake +7 L/s, N2 exhaust -4 L/s, N3 intake +1 L/s, N4 exhaust -4 L/s",
+          "Loop Pressure Law plaque: Hydrothermal booster supplies exactly 31 bar; hydraulic resistance is R=2 bar/(L/s) on V12 and R=1 bar/(L/s) on V23, V34, V41 -> 2*q1 + q2 + q3 + q4 = 31"
+        ],
+        "deduction_steps": "By node conservation: q1 = q4 + 7, q2 = q1 - 4 = q4 + 3, q3 = q2 + 1 = q4 + 4. Substitute into the loop head-loss equation: 2(q4+7) + (q4+3) + (q4+4) + q4 = 31 -> 5*q4 + 21 = 31 -> q4 = 2. Therefore q1 = 9, q2 = 5, q3 = 6, q4 = 2 (unique integer solution!).",
+        "exact_solution": "V12=9, V23=5, V34=6, V41=2 L/s"
+      },
+      {
+        "name": "Titanium Bulkhead Dual-Valve Equalization Sequence",
+        "type": "Constrained state-space transition logic",
+        "clues": [
+          "Start pressures: Outer Vestibule V = 18 bar, Inner Deck D = 4 bar. Goal: exact equilibrium V == D (with D <= 8 bar and V >= D always)",
+          "Port Bleed Valve (P): V -> V - 3 (D unchanged). Starboard Equalizer (S): V -> V - 2, D -> D + 2",
+          "Safety Interlocks: (1) S is locked whenever V - D > 11 bar; (2) Neither P nor S may be turned twice consecutively (no PP, no SS)"
+        ],
+        "deduction_steps": "At (18, 4), V - D = 14 > 11 so S is blocked -> Move 1 MUST be P -> (15, 4). No consecutive P -> Move 2 MUST be S (15-4=11 <= 11 OK) -> (13, 6). No consecutive S -> Move 3 MUST be P -> (10, 6). No consecutive P -> Move 4 MUST be S -> (8, 8) EQUILIBRIUM! Exhaustively unique sequence under <= 6 moves: P -> S -> P -> S.",
+        "exact_solution": "P -> S -> P -> S (18,4 -> 15,4 -> 13,6 -> 10,6 -> 8,8 bar)"
+      }
+    ],
+    "walkthrough_order": [
+      "Quartz Viewport Schematic -> note Kirchhoff loop booster (31 bar) & bulkhead valve interlock rules",
+      "Dive Engineer's Locker -> collect Titanium Valve Collar V41 & Titanium Torque Bar (r93_locker_empty.jpg)",
+      "Hydraulic Manifold -> 2-step manual Valve Collar V41 -> solve KCL+KVL -> set V12=9, V23=5, V34=6, V41=2 -> wide-shot updates to r93_room_pressure_nominal.jpg -> collect Bulkhead Override Hub Key (r93_manifold_empty.jpg)",
+      "Toolbox combine: Inspect Bulkhead Override Hub Key + manually select Titanium Torque Bar -> Master Bulkhead Wheel-Key",
+      "Dual-Valve Sequencer -> execute unique safety sequence P -> S -> P -> S to equalize Vestibule & Deck at 8 bar",
+      "Titanium Bulkhead Hatch -> 2-step manual Master Bulkhead Wheel-Key (insert -> crank) -> Escape (r93_door_open.jpg)"
+    ],
+    "photo_count": 14,
+    "photo_manifest": [
+      "r93_room_main.jpg",
+      "r93_room_pressure_nominal.jpg",
+      "r93_viewport_schematic.jpg",
+      "r93_locker_open.jpg",
+      "r93_locker_empty.jpg",
+      "r93_manifold_open.jpg",
+      "r93_manifold_collar_in.jpg",
+      "r93_manifold_balanced.jpg",
+      "r93_manifold_empty.jpg",
+      "r93_valves_initial.jpg",
+      "r93_valves_equalized.jpg",
+      "r93_door_closed.jpg",
+      "r93_door_key_in.jpg",
+      "r93_door_open.jpg"
+    ]
+  },
+  {
+    "id": 94,
+    "act": 11,
+    "act_name": "Finale Gauntlet — The 10 Sovereign Vaults",
+    "difficulty_tier": "Grandmaster",
+    "difficulty_score": 97,
+    "title_en": "Chrono-Pendulum Hall of Mirrors",
+    "title_zh": "时摆镜厅迷宫",
+    "setting_en": "Opulent Baroque octagonal gilded hall lined with floor-to-ceiling beveled mirrors, twin tall-case mahogany regulator clocks (one forward, one retrograde), central brass laser collimator, and seamless mirrored secret door",
+    "setting_zh": "巴洛克八角鎏金镜厅，四壁落地斜角镜面环绕，并列正走与逆行两座红木落地标准钟、中央黄铜准直激光座与无痕镜面密门",
+    "lighting_mood": "Crisp chandelier reflections across beveled gold mirrors -> razor-sharp golden collimator beams zigzagging straight into secret gilt photo-sensor",
+    "wide_shot_initial": "r94_room_main.jpg (seamless mirrored gallery closed on all walls, twin regulator clocks halted at 02:10 and 09:40, central collimator capped)",
+    "wide_shot_changed": "r94_room_mirror_open.jpg (golden collimator beam reflecting cleanly across angled wall mirrors into north gilt crest, hidden mirror panel swung inward)",
+    "zoom_spots": [
+      "pedestal",
+      "mirrorGrid",
+      "clockPair",
+      "giltFrame",
+      "door"
+    ],
+    "items": [
+      {
+        "id": "suspensionSpring",
+        "name_en": "Silver Suspension Spring",
+        "name_zh": "银质摆钟游丝片",
+        "found_in": "pedestal",
+        "used_on": "inspectPendulumBob"
+      },
+      {
+        "id": "pendulumBob",
+        "name_en": "Brass Regulator Pendulum Bob",
+        "name_zh": "黄铜标准钟摆锤",
+        "found_in": "clockPair",
+        "used_on": "inspectPendulumBob"
+      },
+      {
+        "id": "regulatorPendulum",
+        "name_en": "Calibrated Regulator Pendulum",
+        "name_zh": "校准逆行摆钟组件",
+        "found_in": "combine",
+        "used_on": "clockPair"
+      },
+      {
+        "id": "suctionKey",
+        "name_en": "Beveled Mirror Suction-Key",
+        "name_zh": "斜角镜吸盘钥匙",
+        "found_in": "giltFrame",
+        "used_on": "door"
+      }
+    ],
+    "toolbox_combines": [
+      {
+        "item_a": "pendulumBob",
+        "item_b": "suspensionSpring",
+        "result": "regulatorPendulum",
+        "mechanic": "Inspect Brass Regulator Pendulum Bob, manually select Silver Suspension Spring from toolbox, tap top hook to assemble Calibrated Regulator Pendulum"
+      }
+    ],
+    "two_step_actions": [
+      {
+        "target": "Retrograde Clock Beta movement",
+        "step1_state": "r94_clock_pendulum_in.jpg (Calibrated Regulator Pendulum manually hung on Beta escapement crutch)",
+        "step2_result": "r94_clock_running.jpg (release brass starter lever to verify retrograde 2x speed and unlock gilt frame dial)"
+      },
+      {
+        "target": "seamless north mirrored secret doorway",
+        "step1_state": "r94_door_key_in.jpg (Beveled Mirror Suction-Key manually locked onto north frame medallion)",
+        "step2_result": "r94_door_open.jpg (twist 90° and pull seamless mirrored wall inward to escape)"
+      }
+    ],
+    "core_puzzles": [
+      {
+        "name": "5x5 Multi-Bounce Reflection Ray-Trace Cipher",
+        "type": "Deterministic 45° planar optical ray-tracing",
+        "clues": [
+          "5x5 brass floor mirror map (Rows A-E, Cols 1-5) with fixed 45° mirrors: A4(\\), A5(\\), B1(/), B2(/), C1(/), D2(\\), D4(/), E1(\\), E5(/) plus ONE rotatable central mirror at C3 (/ or \\)",
+          "Only setting C3 = '/' routes Ray II (entering North of Col 3 -> South) across 6 bounces straight into the North gilt photo-sensor at 4-North (crest '9'); C3 = '\\' exits C-East after 1 bounce and fails",
+          "Three perimeter collimator ports: Ray I (A1 -> East), Ray II (A3 -> South), Ray III (A2 -> South); perimeter exit crests carry digits: B-East = 4, 4-North = 9, C-West = 2"
+        ],
+        "deduction_steps": "Set C3 = '/'. Trace Ray I (A1->E): A4(\\)->S, D4(/)->W, D2(\\)->N, B2(/)->E -> exits B-East (4 bounces) = 4. Trace Ray II (A3->S): C3(/)->W, C1(/)->S, E1(\\)->E, E5(/)->N, A5(\\)->W, A4(\\)->N -> exits 4-North (6 bounces, triggers sensor!) = 9. Trace Ray III (A2->S): B2(/)->W, B1(/)->S, C1(/)->W -> exits C-West (3 bounces) = 2. Clock-case lock code = 492.",
+        "exact_solution": "C3 = '/' -> Rays exit at B-East (4), 4-North (9), C-West (2) -> Code 492"
+      },
+      {
+        "name": "Dual-Clock Retrograde Drift Alignment",
+        "type": "Relative angular velocity modular equation",
+        "clues": [
+          "Clock Alpha (Forward, +1x speed = +1 min/min) starts at 02:10 (130 min after 12:00)",
+          "Clock Beta (Retrograde, -2x speed = -2 min/min backward) starts at 09:40 (580 min after 12:00)",
+          "Gilt Frame Plaque: 'Dial the exact FIRST time (HH:MM) when both released clocks display identical hour AND minute hands'"
+        ],
+        "deduction_steps": "Solve (130 + t) ≡ (580 - 2t) (mod 720) -> 3t ≡ 450 (mod 720) -> t ≡ 150 (mod 240). Smallest positive elapsed time is t = 150 min (2h 30m). Alpha reads 02:10 + 2:30 = 04:40; Beta reads 09:40 - 5:00 = 04:40 (both hour and minute hands overlap identically!).",
+        "exact_solution": "04:40 (after t = 2h 30m)"
+      }
+    ],
+    "walkthrough_order": [
+      "Central Pedestal -> collect Silver Suspension Spring (r94_pedestal_empty.jpg) and read mirror collimator rules",
+      "5x5 Mirror Grid -> rotate C3 to '/' to trigger 6-bounce photo-sensor -> trace Ray I (4), Ray II (9), Ray III (2) -> code 492",
+      "Twin Regulator Clocks -> enter 492 to open mahogany case -> collect Brass Regulator Pendulum Bob (r94_clock_empty.jpg)",
+      "Toolbox combine: Inspect Brass Regulator Pendulum Bob + manually select Silver Suspension Spring -> Calibrated Regulator Pendulum",
+      "Retrograde Clock Beta -> 2-step manual Calibrated Regulator Pendulum -> compute first meeting time (130+t = 580-2t -> t=150m -> 04:40)",
+      "Gilt Frame Dial -> set 04:40 -> wide-shot shifts to r94_room_mirror_open.jpg -> collect Beveled Mirror Suction-Key (r94_frame_empty.jpg)",
+      "Mirrored Secret Door -> 2-step manual Beveled Mirror Suction-Key (lock medallion -> twist & pull) -> Escape (r94_door_open.jpg)"
+    ],
+    "photo_count": 14,
+    "photo_manifest": [
+      "r94_room_main.jpg",
+      "r94_room_mirror_open.jpg",
+      "r94_pedestal_open.jpg",
+      "r94_pedestal_empty.jpg",
+      "r94_mirror_grid.jpg",
+      "r94_clock_locked.jpg",
+      "r94_clock_empty.jpg",
+      "r94_clock_pendulum_in.jpg",
+      "r94_clock_running.jpg",
+      "r94_frame_dial.jpg",
+      "r94_frame_empty.jpg",
+      "r94_door_closed.jpg",
+      "r94_door_key_in.jpg",
+      "r94_door_open.jpg"
+    ]
+  },
+  {
+    "id": 95,
+    "act": 11,
+    "act_name": "Finale Gauntlet — The 10 Sovereign Vaults",
+    "difficulty_tier": "Grandmaster",
+    "difficulty_score": 98,
+    "title_en": "Cryogenic Global Seed Ark Control",
+    "title_zh": "极地全球种子库低温中控室",
+    "setting_en": "Sub-zero Arctic Svalbard-style reinforced concrete and brushed-steel seed-vault bunker coated in rime frost, glowing glacial-blue telemetry consoles, liquid-nitrogen cryo-manifolds, and a heavy blast-seal bulkhead",
+    "setting_zh": "北极斯瓦尔巴风格零下强化混凝土与拉丝钢全球种子库中控室，覆盖白霜、冰蓝温区控制矩阵、液氮阀门排与防爆密封重门",
+    "lighting_mood": "Amber frost-fault alarms pulsing through cryogenic mist -> crystal-clear glacial cyan stabilization glow",
+    "wide_shot_initial": "r95_room_main.jpg (4x4 thermal console flashing amber, white liquid-nitrogen vapor jetting from manifold, frosted blast-seal bulkhead shut)",
+    "wide_shot_changed": "r95_room_cryo_stabilized.jpg (thermal matrix glowing steady glacial-cyan, LN2 manifold sealed vapor-free, blast-seal bulkhead hydraulic pins retracted)",
+    "zoom_spots": [
+      "thermalGrid",
+      "seedDrawer",
+      "ln2Manifold",
+      "overrideBox",
+      "door"
+    ],
+    "items": [
+      {
+        "id": "cryoValveHandle",
+        "name_en": "Cryo-Insulated Valve Handle",
+        "name_zh": "耐低温绝缘阀门手柄",
+        "found_in": "seedDrawer",
+        "used_on": "ln2Manifold"
+      },
+      {
+        "id": "thermalBattery",
+        "name_en": "Heated Thermal Power Cell",
+        "name_zh": "加热温控电池",
+        "found_in": "seedDrawer",
+        "used_on": "inspectBlastCard"
+      },
+      {
+        "id": "blastCard",
+        "name_en": "Unpowered Blast-Seal Keycard",
+        "name_zh": "未通电防爆门禁卡",
+        "found_in": "overrideBox",
+        "used_on": "inspectBlastCard"
+      },
+      {
+        "id": "poweredBlastCard",
+        "name_en": "Powered Cryo-Override Card",
+        "name_zh": "通电低温越权门禁卡",
+        "found_in": "combine",
+        "used_on": "door"
+      }
+    ],
+    "toolbox_combines": [
+      {
+        "item_a": "blastCard",
+        "item_b": "thermalBattery",
+        "result": "poweredBlastCard",
+        "mechanic": "Inspect Unpowered Blast-Seal Keycard, manually select Heated Thermal Power Cell from toolbox, tap micro-cell bay to snap into Powered Cryo-Override Card"
+      }
+    ],
+    "two_step_actions": [
+      {
+        "target": "liquid-nitrogen coupled valve rack",
+        "step1_state": "r95_ln2_handle_in.jpg (Cryo-Insulated Valve Handle manually fitted onto frozen manifold spline)",
+        "step2_result": "r95_ln2_sealed.jpg (actuate unique valve subset V1, V3, V4 to seal all 5 LN2 lines and clear frost off Override Keybox)"
+      },
+      {
+        "target": "cryogenic blast-seal bulkhead door",
+        "step1_state": "r95_door_card_in.jpg (Powered Cryo-Override Card manually inserted into thawed magnetic reader)",
+        "step2_result": "r95_door_open.jpg (pull down pneumatic locking lever to slide heavy blast-seal door open)"
+      }
+    ],
+    "core_puzzles": [
+      {
+        "name": "4x4 Thermal Sector Inequality Sudoku",
+        "type": "Futoshiki-Sudoku hybrid constraint satisfaction",
+        "clues": [
+          "4x4 cryogenic sector grid holds digits 1 (-10°C), 2 (-20°C), 3 (-30°C), 4 (-40°C); each row, column, and 2x2 quadrant contains {1,2,3,4} once",
+          "Pre-filled givens: R1C1 = 1, R2C4 = 1, R4C2 = 3",
+          "Five engraved cold-flow arrows (A < B): R1C3 < R1C4, R2C2 < R2C3, R3C2 < R3C3, R3C4 < R4C4, R1C3 < R2C3",
+          "Four yellow sensor target cells for Override PIN: [R1C4, R2C2, R3C1, R4C3]"
+        ],
+        "deduction_steps": "In top-right 2x2 box, R2C4=1 and R1C3<R1C4 and R1C3<R2C3 forces R1C3=2 (smallest remaining). In bottom-left box, R4C2=3 and Col 1 has 1 -> R3C2 must be 1 (since R3C2<R3C3 and R4C2=3) and R2C2=2 -> R2C3=4 -> R1C4=3 -> R1C2=4 -> R2C1=3. Vertical arrow R3C4<R4C4 breaks the {2,4} swap uniquely: R3C4=2, R4C4=4, R3C3=3, R4C3=1, R3C1=4, R4C1=2. Unique grid: [1,4,2,3 / 3,2,4,1 / 4,1,3,2 / 2,3,1,4]. Yellow sensor cells [R1C4, R2C2, R3C1, R4C3] = 3-2-4-1.",
+        "exact_solution": "Grid [1423 / 3241 / 4132 / 2314] -> Override PIN 3241"
+      },
+      {
+        "name": "Liquid-Nitrogen 4-Valve 5-Line Parity Manifold",
+        "type": "Overdetermined linear system over GF(2)",
+        "clues": [
+          "Five pressurized LN2 lines (L1-L5) start with lines L1, L3, L5 OPEN (state 10101) and L2, L4 SEALED",
+          "Four coupled cryo-valves toggle fixed subsets of lines: V1 flips {L1,L2,L4}; V2 flips {L2,L3,L5}; V3 flips {L1,L3,L4}; V4 flips {L1,L2,L5}",
+          "Goal: Seal ALL 5 lines simultaneously (00000)"
+        ],
+        "deduction_steps": "Because all 4 valve bitmasks are linearly independent over GF(2) (rank 4 in 5-space), any solvable target has a unique toggle subset. XOR check: V1(11010) ^ V3(10110) = (01100); XOR with V4(11001) = (10101) = exact initial open lines {L1, L3, L5}! Turning {V1, V3, V4} (leaving V2 untouched) uniquely seals all 5 lines.",
+        "exact_solution": "Turn V1, V3, V4 (leave V2 off)"
+      }
+    ],
+    "walkthrough_order": [
+      "4x4 Thermal Sector Console -> solve unique Futoshiki-Sudoku [1423/3241/4132/2314] -> note yellow sensor code 3241 -> thaws Seed Containment Drawer",
+      "Seed Containment Drawer -> collect Cryo-Insulated Valve Handle & Heated Thermal Power Cell (r95_seed_empty.jpg)",
+      "LN2 Manifold -> 2-step manual Cryo-Insulated Valve Handle -> solve GF(2) parity & toggle {V1, V3, V4} -> wide-shot shifts to r95_room_cryo_stabilized.jpg",
+      "Blast-Seal Override Box -> enter 3241 -> collect Unpowered Blast-Seal Keycard (r95_override_empty.jpg)",
+      "Toolbox combine: Inspect Unpowered Blast-Seal Keycard + manually select Heated Thermal Power Cell -> Powered Cryo-Override Card",
+      "Cryogenic Blast-Seal Door -> 2-step manual Powered Cryo-Override Card (insert -> pull pneumatic lever) -> Escape (r95_door_open.jpg)"
+    ],
+    "photo_count": 14,
+    "photo_manifest": [
+      "r95_room_main.jpg",
+      "r95_room_cryo_stabilized.jpg",
+      "r95_thermal_grid.jpg",
+      "r95_seed_open.jpg",
+      "r95_seed_empty.jpg",
+      "r95_ln2_frozen.jpg",
+      "r95_ln2_handle_in.jpg",
+      "r95_ln2_sealed.jpg",
+      "r95_override_locked.jpg",
+      "r95_override_open.jpg",
+      "r95_override_empty.jpg",
+      "r95_door_closed.jpg",
+      "r95_door_card_in.jpg",
+      "r95_door_open.jpg"
+    ]
+  },
+  {
+    "id": 96,
+    "act": 11,
+    "act_name": "Finale Gauntlet — The 10 Sovereign Vaults",
+    "difficulty_tier": "Grandmaster",
+    "difficulty_score": 98,
+    "title_en": "Lunar Habitat Airlock Module",
+    "title_zh": "月球基地气闸舱",
+    "setting_en": "Clean white-and-charcoal aerospace aluminum lunar base airlock with armored crater-horizon viewport, glowing telemetry screen, wall-mounted EVA spacesuit & PLSS tank manifold, and circular dual-latch airlock hatch",
+    "setting_zh": "洁白与炭灰航空铝月球基地气闸舱，装甲舷窗俯瞰宁静海环形山，配十六进制遥测终端、EVA航天服压力级联管路与双锁圆舱门",
+    "lighting_mood": "Stark lunar sunlight slicing across red depressurization warning strips -> serene emerald cycle-ready cabin illumination",
+    "wide_shot_initial": "r96_room_main.jpg (airlock status strip pulsing crimson DEPESS LOCKOUT, EVA spacesuit umbilical disconnected, circular dual-latch hatch sealed)",
+    "wide_shot_changed": "r96_room_airlock_ready.jpg (status strip emerald CYCLE READY, EVA suit PLSS pressurized green, dual mechanical dogs unlatched and airlock hatch open)",
+    "zoom_spots": [
+      "avionics",
+      "telemetry",
+      "evaRack",
+      "hatchPanel",
+      "door"
+    ],
+    "items": [
+      {
+        "id": "torqueRatchet",
+        "name_en": "Aerospace Torque Ratchet",
+        "name_zh": "航空扭矩棘轮柄",
+        "found_in": "avionics",
+        "used_on": "inspectLatchPin"
+      },
+      {
+        "id": "oxygenCoupler",
+        "name_en": "PLSS Oxygen Coupler Hose",
+        "name_zh": "PLSS氧气耦合软管",
+        "found_in": "telemetry",
+        "used_on": "evaRack"
+      },
+      {
+        "id": "latchPin",
+        "name_en": "Dual-Latch Release Pin",
+        "name_zh": "双锁释压销头",
+        "found_in": "evaRack",
+        "used_on": "inspectLatchPin"
+      },
+      {
+        "id": "airlockTool",
+        "name_en": "Airlock Dual-Latch Tool",
+        "name_zh": "气闸双锁开启工具",
+        "found_in": "combine",
+        "used_on": "door"
+      }
+    ],
+    "toolbox_combines": [
+      {
+        "item_a": "latchPin",
+        "item_b": "torqueRatchet",
+        "result": "airlockTool",
+        "mechanic": "Inspect Dual-Latch Release Pin, manually select Aerospace Torque Ratchet from toolbox, tap splined drive to lock Airlock Dual-Latch Tool"
+      }
+    ],
+    "two_step_actions": [
+      {
+        "target": "EVA spacesuit PLSS oxygen manifold",
+        "step1_state": "r96_eva_hose_in.jpg (PLSS Oxygen Coupler Hose manually snapped onto EVA umbilical port)",
+        "step2_result": "r96_eva_pressurized.jpg (execute valve cascade AB -> BC -> AC to reach 45/27/45 kPa and eject Dual-Latch Release Pin)"
+      },
+      {
+        "target": "dual-latch circular lunar airlock hatch",
+        "step1_state": "r96_door_latch_in.jpg (Airlock Dual-Latch Tool manually engaged onto upper & lower rotary dogs)",
+        "step2_result": "r96_door_open.jpg (rotate dogs to neutral and haul central hatch lever open)"
+      }
+    ],
+    "core_puzzles": [
+      {
+        "name": "Checksummed Telemetry Hex-to-Decimal Frame",
+        "type": "Bitwise XOR checksum error-detection + Base-16 conversion",
+        "clues": [
+          "Four solar-flare telemetry frames displayed as [BYTE1] [BYTE2] | [CHK]: Frame A (3A 4C | 74), Frame B (2F 56 | 79), Frame C (1D 63 | 7C), Frame D (45 3B | 7A)",
+          "Avionics Manual Rule: 'Exactly ONE frame passes BYTE1 XOR BYTE2 == CHK; discard corrupted frames and convert its two hex bytes to 2-digit decimal numbers to form the 4-digit PLSS Override PIN'"
+        ],
+        "deduction_steps": "Test XOR per frame: Frame A 0x3A ^ 0x4C = 0x76 != 0x74 (corrupt); Frame B 0x2F (00101111) ^ 0x56 (01010110) = 01111001 = 0x79 == 0x79 (VALID!); Frame C 0x1D ^ 0x63 = 0x7E != 0x7C (corrupt); Frame D 0x45 ^ 0x3B = 0x7E != 0x7A (corrupt). Convert Frame B bytes to decimal: 0x2F = 2*16+15 = 47; 0x56 = 5*16+6 = 86 -> Override PIN = 4786.",
+        "exact_solution": "Frame B (0x2F, 0x56) -> 4786"
+      },
+      {
+        "name": "EVA Suit Boyle's-Law Pressure-Cascade",
+        "type": "Volume-weighted tank equalization sequence",
+        "clues": [
+          "Three interconnected PLSS gas tanks: Tank A (20 L, initial 72 kPa), Tank B (10 L, initial 18 kPa), Tank C (10 L, initial 0 kPa)",
+          "Opening inter-tank valve X-Y equalizes both tanks to P_new = (Px*Vx + Py*Vy) / (Vx + Vy), then closes before next valve",
+          "Target EVA cycle-ready pressures (transmitted after PIN 4786): Tank A = 45 kPa, Tank B = 27 kPa, Tank C = 45 kPa"
+        ],
+        "deduction_steps": "Step 1 Open A-B: (72*20 + 18*10) / 30 = 1620/30 = 54 kPa -> (54, 54, 0). Step 2 Open B-C: (54*10 + 0) / 20 = 27 kPa -> (54, 27, 27). Step 3 Open A-C: (54*20 + 27*10) / 30 = 1350/30 = 45 kPa -> (45, 27, 45) kPa! Exhaustively proven unique across all valve sequences of length <= 4.",
+        "exact_solution": "A-B -> B-C -> A-C (reaches 45, 27, 45 kPa)"
+      }
+    ],
+    "walkthrough_order": [
+      "Avionics Panel -> read XOR checksum rule & Boyle's-law tank volumes, collect Aerospace Torque Ratchet (r96_avionics_empty.jpg)",
+      "Telemetry Console -> filter corrupted frames via XOR -> identify Frame B (0x2F, 0x56) -> convert to 4786 -> collect PLSS Oxygen Coupler Hose (r96_telemetry_empty.jpg) and read target (45, 27, 45) kPa",
+      "EVA Suit Rack -> 2-step manual PLSS Oxygen Coupler Hose -> run unique pressure cascade A-B -> B-C -> A-C -> wide-shot shifts to r96_room_airlock_ready.jpg -> collect Dual-Latch Release Pin (r96_eva_empty.jpg)",
+      "Toolbox combine: Inspect Dual-Latch Release Pin + manually select Aerospace Torque Ratchet -> Airlock Dual-Latch Tool",
+      "Lunar Airlock Hatch -> 2-step manual Airlock Dual-Latch Tool (engage dogs -> swing circular hatch open) -> Escape (r96_door_open.jpg)"
+    ],
+    "photo_count": 14,
+    "photo_manifest": [
+      "r96_room_main.jpg",
+      "r96_room_airlock_ready.jpg",
+      "r96_avionics_open.jpg",
+      "r96_avionics_empty.jpg",
+      "r96_telemetry_frames.jpg",
+      "r96_telemetry_empty.jpg",
+      "r96_eva_unplugged.jpg",
+      "r96_eva_hose_in.jpg",
+      "r96_eva_pressurized.jpg",
+      "r96_eva_empty.jpg",
+      "r96_hatch_status.jpg",
+      "r96_door_closed.jpg",
+      "r96_door_latch_in.jpg",
+      "r96_door_open.jpg"
+    ]
+  },
+  {
+    "id": 97,
+    "act": 11,
+    "act_name": "Finale Gauntlet — The 10 Sovereign Vaults",
+    "difficulty_tier": "Grandmaster",
+    "difficulty_score": 99,
+    "title_en": "Subterranean Central Bank Gold Core",
+    "title_zh": "地下央行黄金核心库",
+    "setting_en": "Ultra-modern subterranean brushed-titanium bullion core 40 meters underground, laser-lit pallets of 400-oz gold bars, a 5x5 seismic pressure-sensor floor grid, three separated custodian key pillars, and a multi-bar steel portcullis gate",
+    "setting_zh": "地下四十米现代拉丝钛合金央行黄金核心库，激光照亮整排标准金锭、5×5防震测重地砖阵、三权分立保管柱与重钢闸门",
+    "lighting_mood": "Cold museum-grade LED shafts over stacks of gold ingots and crimson floor laser edges -> green safe-tile trail and raised steel gate",
+    "wide_shot_initial": "r97_room_main.jpg (5x5 seismic floor tiles rimmed in crimson laser sensors, 3-key custody console empty, heavy steel portcullis dropped shut)",
+    "wide_shot_changed": "r97_room_gate_raised.jpg (9-tile safe seismic path glowing steady emerald across vault floor, all 3 custodian keys turned green in unison, steel portcullis raised overhead)",
+    "zoom_spots": [
+      "ledgerTerminal",
+      "pillarA",
+      "seismicFloor",
+      "custodyConsole",
+      "door"
+    ],
+    "items": [
+      {
+        "id": "biometricHead",
+        "name_en": "Director's Biometric Key Head",
+        "name_zh": "行长生物识别钥匙头",
+        "found_in": "ledgerTerminal",
+        "used_on": "inspectKeyShaft3"
+      },
+      {
+        "id": "custodyKey1",
+        "name_en": "Custodian Key #1 (Gold)",
+        "name_zh": "一号黄金保管钥匙",
+        "found_in": "pillarA",
+        "used_on": "custodyConsole"
+      },
+      {
+        "id": "custodyKey2",
+        "name_en": "Custodian Key #2 (Platinum)",
+        "name_zh": "二号铂金保管钥匙",
+        "found_in": "seismicFloor",
+        "used_on": "custodyConsole"
+      },
+      {
+        "id": "titaniumShaft",
+        "name_en": "Titanium Director Key Shaft",
+        "name_zh": "钛钢行长钥匙杆",
+        "found_in": "seismicFloor",
+        "used_on": "inspectKeyShaft3"
+      },
+      {
+        "id": "custodyKey3",
+        "name_en": "Custodian Key #3 (Director's Key)",
+        "name_zh": "三号行长保管钥匙",
+        "found_in": "combine",
+        "used_on": "custodyConsole"
+      }
+    ],
+    "toolbox_combines": [
+      {
+        "item_a": "titaniumShaft",
+        "item_b": "biometricHead",
+        "result": "custodyKey3",
+        "mechanic": "Inspect Titanium Director Key Shaft, manually select Director's Biometric Key Head from toolbox, tap magnetic bayonet lock to forge Custodian Key #3 (Director's Key)"
+      }
+    ],
+    "two_step_actions": [
+      {
+        "target": "3-Key Custody Split titanium console",
+        "step1_state": "r97_custody_keys_in.jpg (Custodian Keys #1, #2, and #3 manually inserted into Slots A, B, and C)",
+        "step2_result": "r97_custody_turned.jpg (pull simultaneous synchronization bar to rotate all 3 cylinders together and release portcullis lock)"
+      },
+      {
+        "target": "hardened steel portcullis exit gate",
+        "step1_state": "r97_door_unlocked.jpg (portcullis counterweight brake disengaged with green release bar illuminated)",
+        "step2_result": "r97_door_open.jpg (pull hydraulic hoist handle to raise heavy steel portcullis gate overhead)"
+      }
+    ],
+    "core_puzzles": [
+      {
+        "name": "Playfair 5x5 Digraph Cipher (Keyword: BULLION)",
+        "type": "Classical polygraphic substitution exercising all 3 Playfair rules",
+        "clues": [
+          "Security Binder gives the 5x5 Playfair square built from keyword BULLION (I/J merged): Row 0 [B U L I O], Row 1 [N A C D E], Row 2 [F G H K M], Row 3 [P Q R S T], Row 4 [V W X Y Z]",
+          "Gold Ingot Barcode Plaque ciphertext: HX NE OS (3 digraphs)",
+          "Standard Playfair decryption rules: same column -> shift UP 1; same row -> shift LEFT 1; rectangle -> swap columns"
+        ],
+        "deduction_steps": "Decrypt each digraph in the BULLION square: HX (both in Col 2: H(2,2)->C(1,2), X(4,2)->R(3,2)) = CR; NE (both in Row 1: N(1,0)->E(1,4), E(1,4)->D(1,3)) = ED; OS (rectangle O(0,4) & S(3,3) -> (0,3)=I, (3,4)=T) = IT. Plaintext password = CREDIT.",
+        "exact_solution": "CREDIT"
+      },
+      {
+        "name": "5x5 Seismic Floor-Weight Exact-Sum Tile Path",
+        "type": "Constrained directed-grid path sum (unique among all trap-free paths)",
+        "clues": [
+          "5x5 pressure-tile matrix from R1C1 (Start) to R5C5 (Pillar B) with armed red laser traps [X]: Row1 [4,7,3,X,8], Row2 [6,X,5,2,9], Row3 [2,8,6,4,X], Row4 [X,3,X,7,5], Row5 [9,4,2,6,3]",
+          "Rules etched on vault rail: Move ONLY Right or Down (9 tiles total); avoid all [X] traps; total weight sum MUST equal exactly 44"
+        ],
+        "deduction_steps": "Enumerating all trap-free Right/Down paths from R1C1 to R5C5 yields only 7 valid paths with sums {38, 40, 41, 44, 45, 45, 46}. Exactly ONE path sums to 44: R1C1(4) -> R1C2(7) -> R1C3(3) -> R2C3(5) -> R3C3(6) -> R3C4(4) -> R4C4(7) -> R4C5(5) -> R5C5(3) = 44. Unlocks Pillar B holding Custodian Key #2 and Titanium Director Key Shaft.",
+        "exact_solution": "R1C1->R1C2->R1C3->R2C3->R3C3->R3C4->R4C4->R4C5->R5C5 (sum = 44)"
+      }
+    ],
+    "walkthrough_order": [
+      "Bullion Ledger Terminal -> read BULLION 5x5 Playfair square & ciphertext HX NE OS, collect Director's Biometric Key Head (r97_ledger_empty.jpg)",
+      "Decrypt Playfair HX NE OS -> CREDIT -> enter CREDIT on Custodian Pillar A -> collect Custodian Key #1 (Gold) (r97_pillarA_empty.jpg) and read seismic tare target 44",
+      "5x5 Seismic Floor Grid -> activate unique Right/Down sum-44 path R1C1..R5C5 -> collect Custodian Key #2 (Platinum) & Titanium Director Key Shaft (r97_seismic_empty.jpg)",
+      "Toolbox combine: Inspect Titanium Director Key Shaft + manually select Director's Biometric Key Head -> Custodian Key #3 (Director's Key)",
+      "3-Key Custody Split Console -> 2-step manually insert Keys #1, #2, #3 into Slots A/B/C -> pull sync bar -> wide-shot shifts to r97_room_gate_raised.jpg",
+      "Steel Portcullis Gate -> 2-step disengage brake & pull hydraulic hoist -> Escape (r97_door_open.jpg)"
+    ],
+    "photo_count": 15,
+    "photo_manifest": [
+      "r97_room_main.jpg",
+      "r97_room_gate_raised.jpg",
+      "r97_ledger_playfair.jpg",
+      "r97_ledger_empty.jpg",
+      "r97_pillarA_locked.jpg",
+      "r97_pillarA_empty.jpg",
+      "r97_seismic_grid.jpg",
+      "r97_seismic_solved.jpg",
+      "r97_seismic_empty.jpg",
+      "r97_custody_empty.jpg",
+      "r97_custody_keys_in.jpg",
+      "r97_custody_turned.jpg",
+      "r97_door_closed.jpg",
+      "r97_door_unlocked.jpg",
+      "r97_door_open.jpg"
+    ]
+  },
+  {
+    "id": 98,
+    "act": 11,
+    "act_name": "Finale Gauntlet — The 10 Sovereign Vaults",
+    "difficulty_tier": "Grandmaster",
+    "difficulty_score": 99,
+    "title_en": "Acoustic Resonance Cathedral Vault",
+    "title_zh": "共鸣管风琴穹顶圣库",
+    "setting_en": "Soaring Romanesque stone acoustic chamber beneath a cathedral choir, dominated by four monumental tuned bronze organ pipes, a parabolic echo-chamber gallery with brass chronometer, a Chladni gold-sand plate, and a cast-bronze resonance vault door",
+    "setting_zh": "罗马式大教堂唱诗班地下声学共鸣圣库，矗立四根巨型青铜管风琴音管、抛物线回声测距廊、克拉尼金沙共鸣盘与铸铜共鸣密门",
+    "lighting_mood": "Solemn stained-glass dust shafts over weathered bronze and travertine -> radiant golden soundwave geometry shimmering on Chladni resonance seal",
+    "wide_shot_initial": "r98_room_main.jpg (four bronze organ pipes muted behind closed wind-chests, sand scattered randomly on Chladni plate, bronze cathedral vault sealed)",
+    "wide_shot_changed": "r98_room_resonance_active.jpg (organ pipes energized in golden resonance, symmetrical Chladni rosette locked bright on central console, bronze vault doors parted wide)",
+    "zoom_spots": [
+      "cabinet",
+      "echoHall",
+      "organPipes",
+      "chladniLock",
+      "door"
+    ],
+    "items": [
+      {
+        "id": "ebonyHandle",
+        "name_en": "Turned Ebony Mallet Handle",
+        "name_zh": "乌木音槌手柄",
+        "found_in": "cabinet",
+        "used_on": "inspectBrassHead"
+      },
+      {
+        "id": "brassHead",
+        "name_en": "Felt-Wrapped Brass Gong Head",
+        "name_zh": "绒面黄铜音槌头",
+        "found_in": "cabinet",
+        "used_on": "inspectBrassHead"
+      },
+      {
+        "id": "chimeMallet",
+        "name_en": "Resonance Gong Mallet",
+        "name_zh": "共鸣青铜音槌",
+        "found_in": "combine",
+        "used_on": "echoHall"
+      },
+      {
+        "id": "bronzeTuningKey",
+        "name_en": "Cast-Bronze Tuning Key",
+        "name_zh": "铸铜调音圣钥",
+        "found_in": "organPipes",
+        "used_on": "door"
+      }
+    ],
+    "toolbox_combines": [
+      {
+        "item_a": "brassHead",
+        "item_b": "ebonyHandle",
+        "result": "chimeMallet",
+        "mechanic": "Inspect Felt-Wrapped Brass Gong Head, manually select Turned Ebony Mallet Handle from toolbox, tap threaded ferrule to assemble Resonance Gong Mallet"
+      }
+    ],
+    "two_step_actions": [
+      {
+        "target": "parabolic echo-chamber resonance gong",
+        "step1_state": "r98_echo_mallet_in.jpg (Resonance Gong Mallet manually poised before bronze gong beside chronometer)",
+        "step2_result": "r98_echo_measured.jpg (strike gong to capture round-trip echo chronometer reading t = 0.400 s at air speed v = 340 m/s)"
+      },
+      {
+        "target": "cast-bronze resonance cathedral door",
+        "step1_state": "r98_door_key_in.jpg (after dialing 068 m on acoustic bezel, Cast-Bronze Tuning Key manually inserted into central rosette lock)",
+        "step2_result": "r98_door_open.jpg (turn tuning key clockwise to vibrate bronze locking pins free and swing doors wide)"
+      }
+    ],
+    "core_puzzles": [
+      {
+        "name": "Echo-Delay Distance Calculation",
+        "type": "Acoustic wave round-trip kinematics (d = v * t / 2)",
+        "clues": [
+          "Cathedral thermometer & acoustic plate: Speed of sound in cool vault air v = 340 m/s",
+          "Striking the resonance gong with the assembled mallet records exact round-trip echo return time t = 0.400 s on the brass chronometer",
+          "Bronze Door Acoustic Bezel requires the ONE-WAY chamber distance d in meters (3 digits)"
+        ],
+        "deduction_steps": "Sound travels to the far parabolic reflector and back (2d = v * t), so one-way distance d = (340 * 0.400) / 2 = 136 / 2 = 68 meters -> Bezel Dial = 068.",
+        "exact_solution": "068 meters"
+      },
+      {
+        "name": "4-Pipe Just-Intonation Harmonic Chord Factorization",
+        "type": "Proportional ratio factorization linked to echo distance",
+        "clues": [
+          "Organ Wind-Chest brass plaque: 'Total 4-Pipe Harmonic Frequency Σf = 20 * d + 20 Hz, tuned to a pure Just-Intonation Major Octave chord (4 : 5 : 6 : 8)'",
+          "Measured one-way chamber distance d = 68 m"
+        ],
+        "deduction_steps": "Compute Σf = 20(68) + 20 = 1380 Hz. Sum of ratio parts = 4 + 5 + 6 + 8 = 23. Fundamental unit f0 = 1380 / 23 = 60 Hz (exact integer). Multiply across ratios: Pipe I = 4*60 = 240 Hz, Pipe II = 5*60 = 300 Hz, Pipe III = 6*60 = 360 Hz, Pipe IV = 8*60 = 480 Hz. Tuning all 4 sleeves vibrates the Chladni rosette and drops the Cast-Bronze Tuning Key.",
+        "exact_solution": "240 Hz, 300 Hz, 360 Hz, 480 Hz (f0 = 60 Hz, sum = 1380 Hz)"
+      }
+    ],
+    "walkthrough_order": [
+      "Choirmaster's Cabinet -> read Just-Intonation chord plaque, collect Turned Ebony Mallet Handle & Felt-Wrapped Brass Gong Head (r98_cabinet_empty.jpg)",
+      "Toolbox combine: Inspect Felt-Wrapped Brass Gong Head + manually select Turned Ebony Mallet Handle -> Resonance Gong Mallet",
+      "Echo Gallery -> 2-step manual Resonance Gong Mallet (poise -> strike) -> read t = 0.400 s at v = 340 m/s -> compute one-way distance d = 068 m",
+      "4-Pipe Organ Wind-Chest -> compute Σf = 20(68)+20 = 1380 Hz, unit = 60 Hz -> slide pipes to 240, 300, 360, 480 Hz -> wide-shot shifts to r98_room_resonance_active.jpg -> collect Cast-Bronze Tuning Key (r98_organ_empty.jpg)",
+      "Bronze Door Acoustic Bezel -> dial 068 -> unlocks rosette shroud -> 2-step manual Cast-Bronze Tuning Key (insert -> turn) -> Escape (r98_door_open.jpg)"
+    ],
+    "photo_count": 14,
+    "photo_manifest": [
+      "r98_room_main.jpg",
+      "r98_room_resonance_active.jpg",
+      "r98_cabinet_open.jpg",
+      "r98_cabinet_empty.jpg",
+      "r98_echo_gong.jpg",
+      "r98_echo_mallet_in.jpg",
+      "r98_echo_measured.jpg",
+      "r98_organ_muted.jpg",
+      "r98_organ_tuned.jpg",
+      "r98_organ_empty.jpg",
+      "r98_chladni_rosette.jpg",
+      "r98_door_closed.jpg",
+      "r98_door_key_in.jpg",
+      "r98_door_open.jpg"
+    ]
+  },
+  {
+    "id": 99,
+    "act": 11,
+    "act_name": "Finale Gauntlet — The 10 Sovereign Vaults",
+    "difficulty_tier": "Grandmaster",
+    "difficulty_score": 99,
+    "title_en": "Dual-Reality Twin-Light Mirror Suite",
+    "title_zh": "昼夜双界紫外幻镜套房",
+    "setting_en": "Surreal neo-modern obsidian and white-marble gallery governed by a master Daylight-5600K <-> UV-Midnight-365nm spectral switch, featuring a dual-spectrum minimalist painting, four alabaster busts, a glass prism desk, and a twin-key obsidian-silver portal",
+    "setting_zh": "超现实黑曜石与白大理石双界幻镜套房，由墙面昼夜光谱总闸（5600K日光↔365nm紫外午夜）切换双层线索，配双光谱抽象画、四尊雪花石膏像与双钥黑银大门",
+    "lighting_mood": "Crisp museum 5600K white daylight <-> deep velvety 365nm ultraviolet midnight blazing with fluorescent cyan and magenta glyphs",
+    "wide_shot_initial": "r99_room_daylight.jpg (crisp 5600K daylight across white marble, painting showing black horizontal segments only, busts matte white, twin-key portal shut)",
+    "wide_shot_changed": "r99_room_uv_midnight.jpg (toggleable room-wide 365nm UV-Midnight mode: black ink vanishes while fluorescent vertical painting strokes, glowing bust letters D-U-S-K, and UV floor arcs blaze violet-cyan)",
+    "zoom_spots": [
+      "lightSwitch",
+      "painting",
+      "marbleDesk",
+      "safeNiche",
+      "door"
+    ],
+    "items": [
+      {
+        "id": "chromeBow",
+        "name_en": "Chrome Midnight Key Bow",
+        "name_zh": "镀铬午夜钥匙柄",
+        "found_in": "marbleDesk",
+        "used_on": "inspectObsidianBlade"
+      },
+      {
+        "id": "daylightKey",
+        "name_en": "Silver Daylight Key",
+        "name_zh": "白银白昼钥匙",
+        "found_in": "safeNiche",
+        "used_on": "door"
+      },
+      {
+        "id": "obsidianBlade",
+        "name_en": "Obsidian UV-Key Blade",
+        "name_zh": "黑曜紫外钥匙刃",
+        "found_in": "marbleDesk",
+        "used_on": "inspectObsidianBlade"
+      },
+      {
+        "id": "midnightKey",
+        "name_en": "Obsidian Midnight Key",
+        "name_zh": "黑曜午夜钥匙",
+        "found_in": "combine",
+        "used_on": "door"
+      }
+    ],
+    "toolbox_combines": [
+      {
+        "item_a": "obsidianBlade",
+        "item_b": "chromeBow",
+        "result": "midnightKey",
+        "mechanic": "Inspect Obsidian UV-Key Blade, manually select Chrome Midnight Key Bow from toolbox, tap silver collar pin to fuse Obsidian Midnight Key"
+      }
+    ],
+    "two_step_actions": [
+      {
+        "target": "master spectral Daylight <-> UV-Midnight room switch",
+        "step1_state": "r99_switch_daylight.jpg (brass knife-switch locked in 5600K Daylight position)",
+        "step2_result": "r99_room_uv_midnight.jpg (throw heavy spectral switch downward to shift entire suite into 365nm UV-Midnight reality)"
+      },
+      {
+        "target": "twin-key obsidian-silver portal",
+        "step1_state": "r99_door_keys_in.jpg (Silver Daylight Key manually inserted in left silver lock AND Obsidian Midnight Key inserted in right obsidian lock)",
+        "step2_result": "r99_door_open.jpg (turn both twin keys simultaneously to part the dual-reality obsidian-silver portal)"
+      }
+    ],
+    "core_puzzles": [
+      {
+        "name": "Cross-State Dual-Spectrum 7-Segment Overlay",
+        "type": "Room-wide alternating-lighting visual synthesis",
+        "clues": [
+          "In Daylight 5600K mode (r99_painting_daylight.jpg), the framed canvas shows ONLY horizontal black segments {top, mid, bot}: Pos1=[top,mid,bot], Pos2=[top,mid,bot], Pos3=[top,mid,bot], Pos4=[mid]",
+          "In UV-Midnight 365nm mode (r99_painting_uv.jpg), black ink disappears and ONLY vertical fluorescent cyan segments glow: Pos1=[top-R,bot-R], Pos2=[top-L,bot-R], Pos3=[top-L,top-R,bot-R], Pos4=[top-L,top-R,bot-R]",
+          "Neither lighting state is solvable alone (Daylight Pos1-3 are identical; UV Pos3-4 are identical)"
+        ],
+        "deduction_steps": "Superimpose Daylight horizontal strokes + UV-Midnight vertical strokes per position: Pos1 {a,g,d}+{b,c} = 3; Pos2 {a,g,d}+{f,c} = 5; Pos3 {a,g,d}+{f,b,c} = 9; Pos4 {g}+{f,b,c} = 4. Safe Niche Code = 3594.",
+        "exact_solution": "3594"
+      },
+      {
+        "name": "Twin-Spectrum Vigenère Cipher (Daylight Ciphertext + UV Keyword)",
+        "type": "Polyalphabetic Vigenère decryption across dual light states",
+        "clues": [
+          "Inside the unlocked Safe Niche (visible in Daylight): brass plaque etched with ciphertext 'H W Z Y' and indexing key 'A=0, B=1 ... Z=25'",
+          "Flip room switch to UV-Midnight: four alabaster busts on the marble desk glow with Roman order I-IV and fluorescent letters 'D - U - S - K'"
+        ],
+        "deduction_steps": "Decrypt HWZY using Vigenère key DUSK (A=0: D=3, U=20, S=18, K=10): H(7)-D(3)=4(E); W(22)-U(20)=2(C); Z(25)-S(18)=7(H); Y(24)-K(10)=14(O). Plaintext = ECHO. Dial ECHO on the UV-lit glass prism desk wheel to release the Obsidian UV-Key Blade.",
+        "exact_solution": "ECHO"
+      }
+    ],
+    "walkthrough_order": [
+      "Observe Geometric Painting in Daylight (r99_painting_daylight.jpg) -> record horizontal bars; check marble desk bust plinth -> collect Chrome Midnight Key Bow (r99_desk_daylight_empty.jpg)",
+      "Spectral Wall Switch -> 2-step throw to UV-Midnight (wide-shot toggles to r99_room_uv_midnight.jpg)",
+      "Observe Painting in UV-Midnight (r99_painting_uv.jpg) -> superimpose Daylight + UV strokes -> deduce 3594; read glowing UV bust keyword D-U-S-K",
+      "Safe Niche -> enter 3594 -> collect Silver Daylight Key (r99_safe_empty.jpg) and read Daylight Vigenère plaque HWZY (A=0)",
+      "Decrypt Vigenère HWZY minus DUSK -> ECHO -> dial ECHO on Glass Prism Desk UV wheel -> collect Obsidian UV-Key Blade (r99_desk_uv_empty.jpg)",
+      "Toolbox combine: Inspect Obsidian UV-Key Blade + manually select Chrome Midnight Key Bow -> Obsidian Midnight Key",
+      "Obsidian-Silver Portal -> 2-step manually insert Silver Daylight Key & Obsidian Midnight Key -> turn simultaneously -> Escape (r99_door_open.jpg)"
+    ],
+    "photo_count": 15,
+    "photo_manifest": [
+      "r99_room_daylight.jpg",
+      "r99_room_uv_midnight.jpg",
+      "r99_switch_daylight.jpg",
+      "r99_painting_daylight.jpg",
+      "r99_painting_uv.jpg",
+      "r99_desk_daylight.jpg",
+      "r99_desk_daylight_empty.jpg",
+      "r99_desk_uv_busts.jpg",
+      "r99_desk_uv_empty.jpg",
+      "r99_safe_locked.jpg",
+      "r99_safe_open.jpg",
+      "r99_safe_empty.jpg",
+      "r99_door_closed.jpg",
+      "r99_door_keys_in.jpg",
+      "r99_door_open.jpg"
+    ]
+  },
+  {
+    "id": 100,
+    "act": 11,
+    "act_name": "Finale Gauntlet — The 10 Sovereign Vaults",
+    "difficulty_tier": "Grandmaster",
+    "difficulty_score": 100,
+    "title_en": "The Architect's Sovereign Master Vault",
+    "title_zh": "建筑师至尊主金库 · 终极殿堂",
+    "setting_en": "Monumental circular neo-classical and futuristic brushed-gold, dark walnut, and obsidian-marble Sovereign Master Vault — the inner sanctum of the Architect of all 100 rooms, centered on a Triple-Stage Circular Sovereign Vault Door flanked by a dormant 3-bus power conduit, geometric cipher monolith, and precision calibration forge",
+    "setting_zh": "宏伟圆形新古典与未来主义拉丝金、胡桃木与黑曜大理石建筑师至尊主金库——百室终极圣殿，中央矗立三重同心圆至尊主金库大门，环绕三总线配电墙、几何密文方尖碑与精密校准锻造台",
+    "lighting_mood": "Dim emergency amber vault twilight -> triumphant golden-white architectural floodlights blazing across marble & gold inlays into blinding daylight freedom",
+    "wide_shot_initial": "r100_room_main.jpg (chamber in dim emergency amber gloom, power conduits dead, cipher monolith dark, Triple-Stage Sovereign Circular Vault Door sealed with all 3 concentric rings crimson)",
+    "wide_shot_changed": "r100_room_sovereign_lit.jpg (full golden architectural floodlights blazing, monolith illuminated emerald, induction forge glowing warm gold, Triple-Stage Sovereign Circular Vault Door aligned and swung wide onto pure sunlit freedom)",
+    "zoom_spots": [
+      "powerPanel",
+      "monolith",
+      "calibrator",
+      "stagePanel",
+      "door"
+    ],
+    "items": [
+      {
+        "id": "copperJumper",
+        "name_en": "Heavy Copper Jumper Bar",
+        "name_zh": "重型紫铜跨接排",
+        "found_in": "powerPanel",
+        "used_on": "powerPanel"
+      },
+      {
+        "id": "sovereignBlade",
+        "name_en": "Unforged Sovereign Key Blade",
+        "name_zh": "未锻至尊主钥刃",
+        "found_in": "powerPanel",
+        "used_on": "inspectSovereignBlade"
+      },
+      {
+        "id": "sovereignBow",
+        "name_en": "Master Sovereign Key Bow",
+        "name_zh": "建筑师至尊钥柄",
+        "found_in": "monolith",
+        "used_on": "inspectSovereignBlade"
+      },
+      {
+        "id": "unfusedKey",
+        "name_en": "Unfused Sovereign Key Assembly",
+        "name_zh": "待熔合至尊主钥胚",
+        "found_in": "combine",
+        "used_on": "calibrator"
+      },
+      {
+        "id": "sovereignMasterKey",
+        "name_en": "Architect's Sovereign Master Key",
+        "name_zh": "建筑师至尊终极总钥匙",
+        "found_in": "calibrator",
+        "used_on": "door"
+      }
+    ],
+    "toolbox_combines": [
+      {
+        "item_a": "sovereignBlade",
+        "item_b": "sovereignBow",
+        "result": "unfusedKey",
+        "mechanic": "Inspect Unforged Sovereign Key Blade, manually select Master Sovereign Key Bow from toolbox, tap interlocking crest joint to assemble Unfused Sovereign Key Assembly ready for induction forging"
+      }
+    ],
+    "two_step_actions": [
+      {
+        "target": "System A master power conduit breaker",
+        "step1_state": "r100_power_jumper_in.jpg (Heavy Copper Jumper Bar manually clamped across dead main bus lugs)",
+        "step2_result": "r100_room_sovereign_lit.jpg (route prime amperages to Bus L=18A, Bus M=30A, Bus F=23A -> throws main lighting & unlocks Unforged Sovereign Key Blade)"
+      },
+      {
+        "target": "System C induction key-forge anvil",
+        "step1_state": "r100_calibrator_forging.jpg (after 36T gear & 100g balance calibration, Unfused Sovereign Key Assembly manually seated in glowing induction cradle)",
+        "step2_result": "r100_calibrator_empty.jpg (pull induction weld lever to fuse solid-gold Architect's Sovereign Master Key and collect it)"
+      },
+      {
+        "target": "System D Triple-Stage Sovereign Circular Vault Door",
+        "step1_state": "r100_door_key_in.jpg (Stages 1 APEX & Stage 2 36/100 unlocked; Architect's Sovereign Master Key manually inserted into central gold crest)",
+        "step2_result": "r100_door_open.jpg (turn Sovereign Master Key and spin 8-spoked gold great wheel to retract all 12 titanium bolts and escape the 100-room gauntlet)"
+      }
+    ],
+    "core_puzzles": [
+      {
+        "name": "System A: 3-Bus Prime-Amperage Power Restoration",
+        "type": "Unique multi-way subset-sum load balancing",
+        "clues": [
+          "Five circuit breaker switches carry stamped prime amperages: {7A, 11A, 13A, 17A, 23A} (total = 71A; every switch must route to exactly one bus)",
+          "Engraved conduit load limits: Lighting Bus L = 18 A, Monolith Bus M = 30 A, Forge Bus F = 23 A"
+        ],
+        "deduction_steps": "From {7, 11, 13, 17, 23}, the ONLY subset summing to 18 is {7, 11} -> Bus L = {7A, 11A}. From remaining {13, 17, 23}, the ONLY subset summing to 23 is {23} -> Bus F = {23A}, uniquely forcing Bus M = {13A, 17A} (30A). Restores full Sovereign gold illumination, powers the Monolith & Forge, and ejects the Unforged Sovereign Key Blade.",
+        "exact_solution": "Bus L = {7A, 11A} (18A); Bus M = {13A, 17A} (30A); Bus F = {23A} (23A)"
+      },
+      {
+        "name": "System B: Geometric Polygon Axiom + Polybius-Caesar Monolith Cipher",
+        "type": "Two-layer Euclidean geometry + Polybius square + reverse Caesar decryption",
+        "clues": [
+          "Illuminated marble floor medallion engraves 3 concentric regular polygons: Square (4), Pentagon (5), Hexagon (6)",
+          "Architect's Axiom: 'Master Shift K = (Interior Angle of Regular Hexagon - Interior Angle of Regular Pentagon) / 3'",
+          "Powered Obsidian Monolith displays standard 5x5 Polybius grid (A-Z, I/J at 24) and four glowing coordinate pairs: 15 · 44 · 24 · 12 (encrypted via forward +K Caesar shift)"
+        ],
+        "deduction_steps": "Layer 1 Geometry: Hexagon interior angle = (6-2)*180/6 = 120°; Pentagon interior angle = (5-2)*180/5 = 108°; Shift K = (120 - 108) / 3 = 4. Layer 2 Polybius lookup: 15=E, 44=T, 24=I, 12=B -> raw string ETIB. Apply reverse Caesar shift (-4, cyclic A-Z): E->A, T->P, I->E, B->X -> APEX! Unlocks Vault Door Stage 1 (Outer Concentric Ring) and yields Master Sovereign Key Bow.",
+        "exact_solution": "K = 4; Polybius ETIB -> Caesar(-4) -> APEX"
+      },
+      {
+        "name": "System C: Precision Gear-Ratio & 100g Two-Pan Balance + Sovereign Key Forging",
+        "type": "Mechanical gear-train ratio + unique two-sided 100g mass equilibrium",
+        "clues": [
+          "Planetary Gear Train spec: Input pinion = 12 teeth, idler = 18 teeth; output shaft must turn 1 revolution per 3 input revolutions (exact 3:1 reduction); selectable gears: {16T, 24T, 30T, 36T}",
+          "Micro-Balance spec: Fixed left ingot = 37 g; four movable calibration weights {18g, 29g, 45g, 71g} must ALL be distributed between Left and Right pans to balance at Room 100's signature equilibrium of 100 g = 100 g"
+        ],
+        "deduction_steps": "Gear Ratio: Idler cancels out; Output Teeth = 12 * 3 = 36T. Balance: Left needs 100 - 37 = 63 g -> unique subset of {18, 29, 45, 71} summing to 63 is {18g, 45g} (Left = 37+18+45 = 100g); remaining {29g, 71g} go Right (29+71 = 100g). Calibration unlocks Stage 2 Vault Bezels (36 / 100) and energizes the Induction Forge Anvil to weld the Unfused Sovereign Key Assembly into the Architect's Sovereign Master Key.",
+        "exact_solution": "Gear = 36T; Balance Left = 37+18+45=100g, Right = 29+71=100g -> Stage 2 Bezels = 36 / 100"
+      },
+      {
+        "name": "System D: Triple-Stage Sovereign Circular Vault Exit Door",
+        "type": "Three-stage cumulative lock integration (Cipher Ring + Mechanical Bezel + Forged Master Key)",
+        "clues": [
+          "Stage 1 Outer Concentric Ring: unlocked by System B Monolith codeword APEX",
+          "Stage 2 Inner Calibration Bezels: dial System C calibrated values Outer = 36 (teeth) and Inner = 100 (grams)",
+          "Stage 3 Central Sovereign Crest: requires the induction-forged Architect's Sovereign Master Key in 2 physical steps"
+        ],
+        "deduction_steps": "Verify Stage 1 emerald glow (APEX), dial Stage 2 concentric bezels to 36 and 100 (r100_door_stages_ready.jpg), then manually select Architect's Sovereign Master Key, insert into central crest (r100_door_key_in.jpg), turn and spin the 8-spoked golden great wheel to conquer Room 100 (r100_door_open.jpg).",
+        "exact_solution": "Stage 1: APEX -> Stage 2: 36 / 100 -> Stage 3: Architect's Sovereign Master Key -> Grand Finale Escape"
+      }
+    ],
+    "walkthrough_order": [
+      "System A Power Conduit -> collect Heavy Copper Jumper Bar from tray -> 2-step clamp Jumper Bar -> assign prime breakers Bus L={7,11}(18A), Bus M={13,17}(30A), Bus F={23}(23A) -> wide-shot illuminates to r100_room_sovereign_lit.jpg -> collect Unforged Sovereign Key Blade (r100_power_empty.jpg)",
+      "System B Obsidian Monolith -> deduce polygon shift K=(120-108)/3=4 -> decode Polybius 15·44·24·12 = ETIB -> Caesar(-4) = APEX -> unlocks Vault Stage 1 -> collect Master Sovereign Key Bow (r100_monolith_empty.jpg)",
+      "Toolbox combine: Inspect Unforged Sovereign Key Blade + manually select Master Sovereign Key Bow -> Unfused Sovereign Key Assembly",
+      "System C Calibration Bench -> mount 36T Output Gear (3:1 of 12T) + balance 100g=100g (Left: 37+18+45, Right: 29+71) -> energizes Induction Forge -> 2-step seat Unfused Key Assembly & weld -> collect Architect's Sovereign Master Key (r100_calibrator_empty.jpg)",
+      "System D Triple-Stage Sovereign Vault Door -> dial Stage 2 bezels to 36 / 100 (r100_door_stages_ready.jpg) -> 2-step manual Architect's Sovereign Master Key (insert into central crest -> turn & spin 8-spoked gold wheel) -> GRAND FINALE ESCAPE (r100_door_open.jpg)!"
+    ],
+    "photo_count": 15,
+    "photo_manifest": [
+      "r100_room_main.jpg",
+      "r100_room_sovereign_lit.jpg",
+      "r100_power_closed.jpg",
+      "r100_power_jumper_in.jpg",
+      "r100_power_empty.jpg",
+      "r100_monolith_dark.jpg",
+      "r100_monolith_lit.jpg",
+      "r100_monolith_empty.jpg",
+      "r100_calibrator_idle.jpg",
+      "r100_calibrator_forging.jpg",
+      "r100_calibrator_empty.jpg",
+      "r100_door_closed.jpg",
+      "r100_door_stages_ready.jpg",
+      "r100_door_key_in.jpg",
+      "r100_door_open.jpg"
+    ]
+  }
+]

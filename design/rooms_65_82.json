@@ -1,0 +1,2290 @@
+[
+  {
+    "id": 65,
+    "act": 8,
+    "act_name": "Extreme Expeditions & Subterranean",
+    "difficulty_tier": "Master",
+    "difficulty_score": 83,
+    "title_en": "Antarctic Glaciology Ice-Core Lab",
+    "title_zh": "南极冰芯冰川实验室",
+    "setting_en": "Sub-zero Dome C polar glaciology clean-cold vault (-35°C) with backlit acrylic ice-core trough, thermal melter bench, cryo-archive locker, and heavy frost-encrusted steel bulkhead",
+    "setting_zh": "零下35°C南极冰穹C冰川洁净冷库实验室，配备背光亚克力冰芯槽、热能熔芯台、低温档案柜与结满厚霜的重型钢质气密舱门",
+    "lighting_mood": "Crisp sub-zero ice-blue LED core trough backlighting → warm amber overhead defrost lamps once bulkhead thaws",
+    "wide_shot_initial": "r65_room_main.jpg (heavy crystalline frost sealing the red bulkhead wheel; amber defrost bar dark)",
+    "wide_shot_changed": "r65_room_thawed.jpg (bulkhead frost sheets melted into wet glistening droplets; amber defrost beacons lit)",
+    "zoom_spots": [
+      "bench",
+      "coreTrough",
+      "locker",
+      "extractor",
+      "door"
+    ],
+    "items": [
+      {
+        "id": "coreLoupe",
+        "name_en": "Polarizing Core Loupe",
+        "name_zh": "偏光冰芯显微镜",
+        "found_in": "bench",
+        "used_on": "coreTrough"
+      },
+      {
+        "id": "cryoCell",
+        "name_en": "Lithium Cryo-Cell",
+        "name_zh": "低温锂电池芯",
+        "found_in": "locker",
+        "used_on": "inspectLance"
+      },
+      {
+        "id": "lanceBarrel",
+        "name_en": "De-Icer Lance Barrel",
+        "name_zh": "除冰热枪枪管",
+        "found_in": "extractor",
+        "used_on": "inspectLance"
+      },
+      {
+        "id": "thermalLance",
+        "name_en": "Powered Thermal Lance",
+        "name_zh": "通电热能除冰枪",
+        "found_in": "combine",
+        "used_on": "door"
+      }
+    ],
+    "toolbox_combines": [
+      {
+        "item_a": "lanceBarrel",
+        "item_b": "cryoCell",
+        "result": "thermalLance",
+        "mechanic": "Inspect De-Icer Lance Barrel in toolbox, manually select Lithium Cryo-Cell, and tap rear battery breech to lock and energize Powered Thermal Lance"
+      }
+    ],
+    "two_step_actions": [
+      {
+        "target": "backlit ice-core stratigraphy trough",
+        "step1_state": "r65_core_loupe.jpg (Polarizing Core Loupe clamped onto core rail)",
+        "step2_result": "coreMagnify (sliding cross-hair reveals 3 dark volcanic tephra bands at 24.0 m, 51.5 m, and 69.5 m plus capsule gauge 1.5 kg / -20°C)"
+      },
+      {
+        "target": "frost-locked polar bulkhead",
+        "step1_state": "r65_door_thawed.jpg (Powered Thermal Lance applied to frozen locking dog collar, melting ice seal)",
+        "step2_result": "r65_door_open.jpg (red dog-wheel rotated open revealing sunlit Antarctic corridor)"
+      }
+    ],
+    "core_puzzles": [
+      {
+        "name": "Ice-Layer Stratigraphy Volcanic Dating",
+        "type": "Piecewise linear depth-to-age stratigraphy",
+        "clues": [
+          "Lab bench drill log: Surface datum = 1986 CE; Stratum 1 (0–24.0 m) = 8 cm/yr; Stratum 2 (24.0–51.5 m) = 5 cm/yr; Stratum 3 (51.5–69.5 m) = 3 cm/yr",
+          "Polarizing Core Loupe on coreTrough exposes target volcanic ash spike at 69.5 m depth"
+        ],
+        "deduction_steps": "Convert meters to cm: Stratum 1 = 2400/8 = 300 yrs; Stratum 2 = 2750/5 = 550 yrs; Stratum 3 = 1800/3 = 600 yrs. Total elapsed = 1450 yrs. 1986 - 1450 = 536 CE -> 4-digit archive code 0536.",
+        "exact_solution": "0536"
+      },
+      {
+        "name": "Thermal Core-Extractor Wattage Calibration",
+        "type": "Thermodynamics sensible + latent heat power & unique coil subset sum",
+        "clues": [
+          "Core specimen gauge: Ice capsule mass m = 1.5 kg at T0 = -20°C; target complete melt at 0°C in exactly t = 300 s",
+          "Wall thermodynamic plaque: c_ice = 2100 J/(kg·K), L_f = 334,000 J/kg, P = (m·c·ΔT + m·L_f) / t",
+          "Extractor breaker bank offers 5 coils: 1200W, 600W, 320W, 160W, 80W (over-wattage trips thermal breaker)"
+        ],
+        "deduction_steps": "Sensible heat Q1 = 1.5 * 2100 * 20 = 63,000 J. Latent heat Q2 = 1.5 * 334,000 = 501,000 J. Total Q = 564,000 J. P = 564,000 / 300 = 1880 W. Since 600+320+160+80 = 1160 < 1880, 1200W is mandatory; remainder 680 > 320+160+80 = 560, so 600W is mandatory; remainder 80 requires 80W. Unique coil bank: 1200W + 600W + 80W.",
+        "exact_solution": "1880W (1200W + 600W + 80W)"
+      },
+      {
+        "name": "Frost-Locked Bulkhead Meta-Interlock",
+        "type": "Dual-system component assembly & thermal release",
+        "clues": [
+          "Cryo-Archive Locker (unlocked by 0536) yields Lithium Cryo-Cell",
+          "Thermal Core-Extractor (melted cleanly at 1880W) yields De-Icer Lance Barrel"
+        ],
+        "deduction_steps": "Combine De-Icer Lance Barrel + Lithium Cryo-Cell manually in toolbox to assemble Powered Thermal Lance, thaw frozen bulkhead collar in Step 1, then crank steel wheel open in Step 2.",
+        "exact_solution": "thermalLance -> Thaw Collar -> Turn Bulkhead Wheel"
+      }
+    ],
+    "walkthrough_order": [
+      "Bench -> Collect Polarizing Core Loupe + read stratigraphy rates & thermodynamic constants",
+      "Core Trough -> 2-step mount Core Loupe -> record tephra depths (24.0/51.5/69.5 m) & ice capsule (1.5 kg, -20°C)",
+      "Cryo-Locker -> Deduce 0536 CE -> open locker -> collect Lithium Cryo-Cell",
+      "Thermal Core-Extractor -> Compute 1880 W -> engage unique coils 1200W + 600W + 80W -> melt ice block -> collect De-Icer Lance Barrel",
+      "Toolbox Combine -> Inspect Lance Barrel + manually equip Cryo-Cell -> Powered Thermal Lance",
+      "Frost-Locked Bulkhead -> 2-step thaw collar with Thermal Lance (wide shot thaws) -> crank wheel -> Escape"
+    ],
+    "photo_count": 15,
+    "photo_manifest": [
+      "r65_room_main.jpg",
+      "r65_room_thawed.jpg",
+      "r65_bench_full.jpg",
+      "r65_bench_empty.jpg",
+      "r65_core_idle.jpg",
+      "r65_core_loupe.jpg",
+      "r65_locker_locked.jpg",
+      "r65_locker_open.jpg",
+      "r65_locker_empty.jpg",
+      "r65_extractor_idle.jpg",
+      "r65_extractor_melted.jpg",
+      "r65_extractor_empty.jpg",
+      "r65_door_frozen.jpg",
+      "r65_door_thawed.jpg",
+      "r65_door_open.jpg"
+    ]
+  },
+  {
+    "id": 66,
+    "act": 8,
+    "act_name": "Extreme Expeditions & Subterranean",
+    "difficulty_tier": "Master",
+    "difficulty_score": 83,
+    "title_en": "Deep-Earth Geothermal Shaft Control",
+    "title_zh": "深地地热竖井控制室",
+    "setting_en": "Reinforced basalt-rock subterranean geothermal borehole control bunker 3.6 km underground with copper heat-exchanger manifolds, pressure telemetry console, and armored blast-valve exit door",
+    "setting_zh": "地下3.6公里玄武岩深地地热钻井控制地堡，配备铜制热交换管道总成、地层压力遥测台与装甲防爆阀舱门",
+    "lighting_mood": "Hazy amber sodium industrial lighting swirling with vented steam → clear sharp emerald-accented illumination once steam clears",
+    "wide_shot_initial": "r66_room_main.jpg (upper steam haze venting around manifold; blast-valve status beacon red)",
+    "wide_shot_changed": "r66_room_vented.jpg (steam mist cleared cleanly; green pressure-equalized beacon glowing above blast door)",
+    "zoom_spots": [
+      "rack",
+      "manifold",
+      "telemetry",
+      "door"
+    ],
+    "items": [
+      {
+        "id": "valveKey",
+        "name_en": "Brass Valve Key",
+        "name_zh": "黄铜阀门扳键",
+        "found_in": "rack",
+        "used_on": "manifold"
+      },
+      {
+        "id": "wheelRim",
+        "name_en": "Cast-Iron Wheel Rim",
+        "name_zh": "铸铁阀轮外环",
+        "found_in": "manifold",
+        "used_on": "inspectWheel"
+      },
+      {
+        "id": "driveHub",
+        "name_en": "Hex Drive Hub",
+        "name_zh": "六角驱动轮毂",
+        "found_in": "telemetry",
+        "used_on": "inspectWheel"
+      },
+      {
+        "id": "blastWheel",
+        "name_en": "Assembled Blast-Valve Wheel",
+        "name_zh": "组装防爆阀手轮",
+        "found_in": "combine",
+        "used_on": "door"
+      }
+    ],
+    "toolbox_combines": [
+      {
+        "item_a": "wheelRim",
+        "item_b": "driveHub",
+        "result": "blastWheel",
+        "mechanic": "Inspect Cast-Iron Wheel Rim in toolbox, manually select Hex Drive Hub, and tap center bore to bolt Assembled Blast-Valve Wheel"
+      }
+    ],
+    "two_step_actions": [
+      {
+        "target": "seized heat-exchanger manifold stem",
+        "step1_state": "r66_manifold_key_in.jpg (Brass Valve Key seated onto Bay 1 square stem)",
+        "step2_result": "r66_manifold_solved.jpg (Bays 1, 3, 4 routed active, hitting 216°C return and releasing Cast-Iron Wheel Rim)"
+      },
+      {
+        "target": "geothermal blast-valve exit lock",
+        "step1_state": "r66_door_wheel_in.jpg (Assembled Blast-Valve Wheel mounted onto splined blast spindle)",
+        "step2_result": "r66_door_open.jpg (blast-valve wheel spun full counter-clockwise, unsealing pressurized shaft lift door)"
+      }
+    ],
+    "core_puzzles": [
+      {
+        "name": "Heat-Exchanger Loop Thermal Routing",
+        "type": "Exact thermodynamic drop routing & unique subset selection",
+        "clues": [
+          "Manifold header gauge: Brine Inlet = 340°C; Required Turbine Return = 216°C (exact drop = 124°C)",
+          "Five independent cooling-coil bays (routable ON or Bypassed): Bay 1 (-72°C), Bay 2 (-46°C), Bay 3 (-33°C), Bay 4 (-19°C), Bay 5 (-12°C)"
+        ],
+        "deduction_steps": "Target drop = 340 - 216 = 124°C. Excluding Bay 1 gives max 46+33+19+12 = 110 < 124, so Bay 1 (72°C) is mandatory. Remaining 52°C cannot use Bay 2 (need 6°C, unavailable) and max of {19,12} is 31 < 52, so Bay 3 (33°C) is mandatory, leaving 19°C = Bay 4. Provably unique loop: Bays 1, 3, and 4.",
+        "exact_solution": "Bays 1 + 3 + 4 (72 + 33 + 19 = 124°C -> 216°C)"
+      },
+      {
+        "name": "Borehole Pressure-Depth Linear Interpolation",
+        "type": "Affine lithostatic gradient extrapolation",
+        "clues": [
+          "Telemetry log verifies linear rock-overburden pressure gradient: Depth 1.20 km = 388 bar; Depth 2.70 km = 793 bar",
+          "Shaft station brass plaque above blast door: Active Bulkhead Depth = 3.60 km"
+        ],
+        "deduction_steps": "Slope g = (793 - 388) / (2.70 - 1.20) = 405 / 1.50 = 270 bar/km. Extrapolate from 2.70 km to 3.60 km (Δz = 0.90 km): P = 793 + 0.90 * 270 = 793 + 243 = 1036 bar (confirmed from 1.20 km: 388 + 2.40 * 270 = 1036 bar).",
+        "exact_solution": "1036"
+      },
+      {
+        "name": "Blast-Valve Dual-Part Wheel Meta-Lock",
+        "type": "Two-system mechanical assembly",
+        "clues": [
+          "Solved heat-exchanger manifold pops steam-locked niche containing Cast-Iron Wheel Rim",
+          "Equalized telemetry console (1036 bar) opens armored drawer holding Hex Drive Hub"
+        ],
+        "deduction_steps": "Combine Wheel Rim + Hex Drive Hub manually into Blast-Valve Wheel, mount on splined shaft, and spin open.",
+        "exact_solution": "blastWheel -> Mount -> Spin Open"
+      }
+    ],
+    "walkthrough_order": [
+      "Clipboard Rack -> Collect Brass Valve Key + read 340°C->216°C return spec",
+      "Manifold -> 2-step fit Brass Valve Key -> route unique Bays 1, 3, 4 (steam clears in wide shot) -> collect Cast-Iron Wheel Rim",
+      "Telemetry Console -> Compute linear gradient 270 bar/km -> extrapolate 3.60 km = 1036 bar -> unlock drawer -> collect Hex Drive Hub",
+      "Toolbox Combine -> Inspect Wheel Rim + manually select Hex Drive Hub -> Assembled Blast-Valve Wheel",
+      "Blast-Valve Door -> 2-step fit Blast Wheel -> spin shaft open -> Escape"
+    ],
+    "photo_count": 14,
+    "photo_manifest": [
+      "r66_room_main.jpg",
+      "r66_room_vented.jpg",
+      "r66_rack_full.jpg",
+      "r66_rack_empty.jpg",
+      "r66_manifold_idle.jpg",
+      "r66_manifold_key_in.jpg",
+      "r66_manifold_solved.jpg",
+      "r66_manifold_empty.jpg",
+      "r66_telemetry_locked.jpg",
+      "r66_telemetry_open.jpg",
+      "r66_telemetry_empty.jpg",
+      "r66_door_closed.jpg",
+      "r66_door_wheel_in.jpg",
+      "r66_door_open.jpg"
+    ]
+  },
+  {
+    "id": 67,
+    "act": 8,
+    "act_name": "Extreme Expeditions & Subterranean",
+    "difficulty_tier": "Master",
+    "difficulty_score": 84,
+    "title_en": "Underground Salt-Mine Chapel",
+    "title_zh": "地下盐矿圣堂",
+    "setting_en": "Carved subterranean rock-salt chapel 130 m underground with crystalline halite altar, brass prism goniometer, vintage Davy gas-test chimney, and heavy oak timber mine-hoist cage",
+    "setting_zh": "地下130米整块岩盐雕凿的地下盐矿圣堂，配石盐棱镜祭坛、复古戴维甲烷检测灯筒与原木矿井提升绞车笼门",
+    "lighting_mood": "Dim subterranean amber candle glow across grey crystalline salt walls → radiant golden refracted halite beam across the nave",
+    "wide_shot_initial": "r67_room_main.jpg (dim halite chandelier unlit; timber hoist cage brake locked)",
+    "wide_shot_changed": "r67_room_lit.jpg (golden refracted beam striking chandelier crystal, bathing salt carvings in warm light)",
+    "zoom_spots": [
+      "bench",
+      "altarPrism",
+      "gasChimney",
+      "hoist"
+    ],
+    "items": [
+      {
+        "id": "davyLamp",
+        "name_en": "Miner's Davy Safety Lamp",
+        "name_zh": "矿工戴维安全灯",
+        "found_in": "bench",
+        "used_on": "gasChimney"
+      },
+      {
+        "id": "ratchetPawl",
+        "name_en": "Iron Ratchet Pawl",
+        "name_zh": "锻铁棘轮棘爪",
+        "found_in": "altarPrism",
+        "used_on": "inspectBrake"
+      },
+      {
+        "id": "brakeBar",
+        "name_en": "Oak Brake Lever Bar",
+        "name_zh": "橡木制动杠杆",
+        "found_in": "gasChimney",
+        "used_on": "inspectBrake"
+      },
+      {
+        "id": "hoistHandle",
+        "name_en": "Engaged Hoist Brake Handle",
+        "name_zh": "完整绞车制动柄",
+        "found_in": "combine",
+        "used_on": "hoist"
+      }
+    ],
+    "toolbox_combines": [
+      {
+        "item_a": "brakeBar",
+        "item_b": "ratchetPawl",
+        "result": "hoistHandle",
+        "mechanic": "Inspect Oak Brake Lever Bar in toolbox, manually select Iron Ratchet Pawl, and tap mortised pivot to pin Engaged Hoist Brake Handle"
+      }
+    ],
+    "two_step_actions": [
+      {
+        "target": "firedamp glass gas-testing chimney",
+        "step1_state": "r67_vent_lamp_in.jpg (lit Davy Safety Lamp seated inside sealed brass gas chimney)",
+        "step2_result": "r67_vent_box_open.jpg (blue methane halo heights measured at 20 mm, 48 mm, 68 mm -> dial 2.0-3.0-3.5 opens lockbox)"
+      },
+      {
+        "target": "timber mine-shaft hoist brake",
+        "step1_state": "r67_hoist_handle_in.jpg (Engaged Hoist Brake Handle slotted into iron brake quadrant)",
+        "step2_result": "r67_hoist_open.jpg (brake lever pulled back, releasing counterweight gate of timber shaft hoist)"
+      }
+    ],
+    "core_puzzles": [
+      {
+        "name": "Halite Crystal Snell Refraction Alignment",
+        "type": "Snell's Law optical refraction with mineralogical index n = 1.54",
+        "clues": [
+          "Carved salt altar brass optical plate: Halite (NaCl) n = 1.54; sin(θ_r) = sin(θ_i) / n",
+          "Etched sine reference table: sin(24°)=0.40, sin(30°)=0.50, sin(37°)=0.60, sin(38.0°)=0.616, sin(50.4°)=0.770, sin(67.5°)=0.924",
+          "Three nave crystal prism emitters enter rock-salt blocks at incident angles 38.0°, 50.4°, and 67.5°"
+        ],
+        "deduction_steps": "Prism 1: sin(θ_r) = 0.616 / 1.54 = 0.40 -> 24°. Prism 2: 0.770 / 1.54 = 0.50 -> 30°. Prism 3: 0.924 / 1.54 = 0.60 -> 37°. Aligning the 3 brass receiver mirrors to 24°-30°-37° directs the beam onto the chandelier crystal.",
+        "exact_solution": "24° - 30° - 37°"
+      },
+      {
+        "name": "Davy-Lamp Methane Flame-Cap Scale",
+        "type": "Second-order difference extrapolation on historic firedamp gas scale",
+        "clues": [
+          "Timber-beam canary & Davy-lamp chart: 1.5% CH4 = 12 mm cap; 2.0% = 20 mm; 2.5% = 32 mm; 3.0% = 48 mm",
+          "Davy Lamp inside test chimney shows blue cap heights: West Gallery = 20 mm, Crown Seam = 48 mm, Sump Drift = 68 mm"
+        ],
+        "deduction_steps": "Cap height increments per +0.5% CH4 step: 20-12=+8 mm, 32-20=+12 mm, 48-32=+16 mm (constant second difference +4 mm). Next step (3.5% CH4) = 48 + 20 = 68 mm. Thus West=2.0%, Crown=3.0%, Sump=3.5%.",
+        "exact_solution": "2.0 - 3.0 - 3.5"
+      },
+      {
+        "name": "Timber Hoist Counterweight Brake Meta-Lock",
+        "type": "Dual-system mechanical linkage",
+        "clues": [
+          "Refracted halite beam opens salt reliquary recess containing Iron Ratchet Pawl",
+          "Ventilation dial (2.0-3.0-3.5) unlocks gas-cage chest holding Oak Brake Lever Bar"
+        ],
+        "deduction_steps": "Pin Ratchet Pawl into Oak Brake Lever Bar manually in toolbox, seat into hoist drum quadrant, and disengage brake.",
+        "exact_solution": "hoistHandle -> Seat in Quadrant -> Release Cage"
+      }
+    ],
+    "walkthrough_order": [
+      "Miner's Bench -> Collect Miner's Davy Safety Lamp + note firedamp chart",
+      "Salt Altar Prism -> Compute Snell refractions (n=1.54) -> dial 24°-30°-37° (chapel illuminates in wide shot) -> collect Iron Ratchet Pawl",
+      "Gas Chimney -> 2-step place Davy Lamp -> read 20/48/68 mm caps -> extrapolate 3.5% -> set 2.0-3.0-3.5 -> collect Oak Brake Lever Bar",
+      "Toolbox Combine -> Inspect Oak Brake Lever Bar + manually equip Iron Ratchet Pawl -> Engaged Hoist Brake Handle",
+      "Timber Hoist -> 2-step slot Hoist Brake Handle -> throw lever to open hoist cage -> Escape"
+    ],
+    "photo_count": 14,
+    "photo_manifest": [
+      "r67_room_main.jpg",
+      "r67_room_lit.jpg",
+      "r67_bench_full.jpg",
+      "r67_bench_empty.jpg",
+      "r67_altar_idle.jpg",
+      "r67_altar_aligned.jpg",
+      "r67_altar_empty.jpg",
+      "r67_vent_idle.jpg",
+      "r67_vent_lamp_in.jpg",
+      "r67_vent_box_open.jpg",
+      "r67_vent_box_empty.jpg",
+      "r67_hoist_locked.jpg",
+      "r67_hoist_handle_in.jpg",
+      "r67_hoist_open.jpg"
+    ]
+  },
+  {
+    "id": 68,
+    "act": 8,
+    "act_name": "Extreme Expeditions & Subterranean",
+    "difficulty_tier": "Master",
+    "difficulty_score": 84,
+    "title_en": "Volcanic Observatory Thermal Bunker",
+    "title_zh": "火山观测站热力地堡",
+    "setting_en": "Basalt-reinforced caldera-rim volcanic monitoring bunker overlooking glowing lava fissures, equipped with FLIR infrared spectrometer wall, triple sulfur-vent scrubber pipes, and steel seismic blast shutter",
+    "setting_zh": "建于火山口边缘的玄武岩加固热力观测地堡，配备红外热成像光谱墙、三路硫磺排气阀组与重型防震钢制卷帘闸门",
+    "lighting_mood": "Pulsing volcanic lava-orange glare through narrow slit viewport and yellow sulfur haze → crisp scrubbed white-green telemetry light",
+    "wide_shot_initial": "r68_room_main.jpg (yellow sulfur haze clinging near ceiling vents; seismic shutter locked down)",
+    "wide_shot_changed": "r68_room_cleared.jpg (sulfur haze scrubbed completely clear; green seismic override beacon lit beside shutter)",
+    "zoom_spots": [
+      "gearCase",
+      "flirWall",
+      "sulfurBank",
+      "shutter"
+    ],
+    "items": [
+      {
+        "id": "irLens",
+        "name_en": "Germanium IR Filter Lens",
+        "name_zh": "锗晶体红外滤镜",
+        "found_in": "gearCase",
+        "used_on": "flirWall"
+      },
+      {
+        "id": "overrideChip",
+        "name_en": "Seismic Override Chip",
+        "name_zh": "防震越权芯片",
+        "found_in": "flirWall",
+        "used_on": "inspectKeyHousing"
+      },
+      {
+        "id": "keyHousing",
+        "name_en": "Ceramic Key Housing",
+        "name_zh": "耐热陶瓷钥匙壳",
+        "found_in": "sulfurBank",
+        "used_on": "inspectKeyHousing"
+      },
+      {
+        "id": "seismicKey",
+        "name_en": "Programmed Seismic Key",
+        "name_zh": "编程防震越权钥匙",
+        "found_in": "combine",
+        "used_on": "shutter"
+      }
+    ],
+    "toolbox_combines": [
+      {
+        "item_a": "keyHousing",
+        "item_b": "overrideChip",
+        "result": "seismicKey",
+        "mechanic": "Inspect Ceramic Key Housing in toolbox, manually select Seismic Override Chip, and tap insulated bay to seat Programmed Seismic Key"
+      }
+    ],
+    "two_step_actions": [
+      {
+        "target": "FLIR thermal spectrometer array",
+        "step1_state": "r68_flir_lens_in.jpg (Germanium IR Filter Lens threaded onto thermal camera objective)",
+        "step2_result": "r68_flir_solved.jpg (all 5 fumarole peak wavelengths resolved; sorting hottest-to-coolest pops chip slot)"
+      },
+      {
+        "target": "armored seismic blast shutter",
+        "step1_state": "r68_shutter_key_in.jpg (Programmed Seismic Key seated in hydraulic override socket)",
+        "step2_result": "r68_shutter_open.jpg (hydraulic release thrown, hoisting steel seismic shutter to expose evacuation tunnel)"
+      }
+    ],
+    "core_puzzles": [
+      {
+        "name": "Infrared Thermal Gradient Ranking (Wien's Law)",
+        "type": "Blackbody radiation inverse wavelength-to-temperature physics",
+        "clues": [
+          "Observatory wall spec plaque: Wien's Displacement Law λ_max · T = 2898 μm·K",
+          "Mounted Germanium IR Lens resolves peak emission wavelengths for 5 caldera fumaroles: Α = 2.8 μm, Β = 4.2 μm, Γ = 2.3 μm, Δ = 4.6 μm, Ε = 3.5 μm"
+        ],
+        "deduction_steps": "Compute exact Kelvin temperatures T = 2898 / λ_max: Γ = 2898/2.3 = 1260 K; Α = 2898/2.8 = 1035 K; Ε = 2898/3.5 = 828 K; Β = 2898/4.2 = 690 K; Δ = 2898/4.6 = 630 K. Rank strictly hottest to coolest (shortest λ to longest λ): Γ -> Α -> Ε -> Β -> Δ.",
+        "exact_solution": "Γ - Α - Ε - Β - Δ"
+      },
+      {
+        "name": "Sulfur-Vent Triple Surge Timing (CRT)",
+        "type": "Chinese Remainder Theorem modular synchronization",
+        "clues": [
+          "Analog strip-chart recorder on scrubber bank shows 3 periodic SO2 vent pulses within a 140 s capture window:",
+          "East Pipe blows at t ≡ 3 (mod 5 s); Center Pipe blows at t ≡ 5 (mod 7 s); West Pipe blows at t ≡ 2 (mod 4 s)"
+        ],
+        "deduction_steps": "Since gcd(4,5,7)=1, there is a unique solution in 1..140 s. Matching t ≡ 2 (mod 4) and t ≡ 3 (mod 5) yields t ≡ 18 (mod 20). Testing 18+20k mod 7: 18≡4, 38≡3, 58≡2, 78≡1, 98≡0, 118≡6, 138≡5. Check: 138=27*5+3, 19*7+5, 34*4+2. Unique purge timer = 138 s.",
+        "exact_solution": "138"
+      },
+      {
+        "name": "Seismic Shutter Electronic-Mechanical Meta-Lock",
+        "type": "Dual-system key fabrication",
+        "clues": [
+          "Thermal gradient console ejects Seismic Override Chip",
+          "Sulfur scrubber purge at 138 s releases Ceramic Key Housing"
+        ],
+        "deduction_steps": "Combine Ceramic Key Housing + Seismic Override Chip manually in toolbox, insert into shutter socket, and throw hydraulic release.",
+        "exact_solution": "seismicKey -> Insert -> Raise Shutter"
+      }
+    ],
+    "walkthrough_order": [
+      "Pelican Gear Case -> Collect Germanium IR Filter Lens + note Wien's Law constant",
+      "FLIR Wall -> 2-step thread Germanium IR Lens -> compute temperatures (1260..630 K) -> sort Γ-Α-Ε-Β-Δ -> collect Seismic Override Chip",
+      "Sulfur-Vent Bank -> Solve modular system (3 mod 5, 5 mod 7, 2 mod 4) = 138 s -> scrub sulfur haze (wide shot clears) -> collect Ceramic Key Housing",
+      "Toolbox Combine -> Inspect Ceramic Key Housing + manually select Override Chip -> Programmed Seismic Key",
+      "Seismic Shutter -> 2-step insert Seismic Key -> pull hydraulic release -> Escape"
+    ],
+    "photo_count": 14,
+    "photo_manifest": [
+      "r68_room_main.jpg",
+      "r68_room_cleared.jpg",
+      "r68_case_full.jpg",
+      "r68_case_empty.jpg",
+      "r68_flir_idle.jpg",
+      "r68_flir_lens_in.jpg",
+      "r68_flir_solved.jpg",
+      "r68_flir_empty.jpg",
+      "r68_sulfur_idle.jpg",
+      "r68_sulfur_open.jpg",
+      "r68_sulfur_empty.jpg",
+      "r68_shutter_closed.jpg",
+      "r68_shutter_key_in.jpg",
+      "r68_shutter_open.jpg"
+    ]
+  },
+  {
+    "id": 69,
+    "act": 8,
+    "act_name": "Extreme Expeditions & Subterranean",
+    "difficulty_tier": "Master",
+    "difficulty_score": 85,
+    "title_en": "Sub-Arctic Lighthouse Radio Room",
+    "title_zh": "亚北极灯塔无线电室",
+    "setting_en": "Granite-walled 68°N coastal lighthouse radio watchroom lit by emerald northern lights through frosted portholes, with Bakelite HF shortwave transceiver, brass pelorus compass binnacle, and heavy iron-barred storm door",
+    "setting_zh": "北纬68°花岗岩海岸灯塔无线电值班室，结霜舷窗外极光泛绿，配胶木高频短波收发机、黄铜方位罗经与重型铁闩防风门",
+    "lighting_mood": "Cold emerald aurora glow through storm portholes → warm amber vacuum-tube filaments & green relay lamps once transceiver powers up",
+    "wide_shot_initial": "r69_room_main.jpg (radio tubes dark, overhead relay lamps off, heavy iron storm bar bolted across door)",
+    "wide_shot_changed": "r69_room_powered.jpg (transceiver vacuum tubes glowing warm orange, emerald coastal relay beacon active)",
+    "zoom_spots": [
+      "chartDrawer",
+      "transceiver",
+      "pelorus",
+      "stormDoor"
+    ],
+    "items": [
+      {
+        "id": "vacuumTube",
+        "name_en": "Oscillator Vacuum Tube",
+        "name_zh": "振荡电子管",
+        "found_in": "chartDrawer",
+        "used_on": "transceiver"
+      },
+      {
+        "id": "clevisPin",
+        "name_en": "Threaded Tension Clevis",
+        "name_zh": "螺纹张紧U形销",
+        "found_in": "transceiver",
+        "used_on": "inspectBarHandle"
+      },
+      {
+        "id": "barHandle",
+        "name_en": "Forged Storm-Bar Handle",
+        "name_zh": "锻铁防风闩撬柄",
+        "found_in": "pelorus",
+        "used_on": "inspectBarHandle"
+      },
+      {
+        "id": "stormWrench",
+        "name_en": "Storm-Bar Jack Wrench",
+        "name_zh": "防风门闩千斤扳手",
+        "found_in": "combine",
+        "used_on": "stormDoor"
+      }
+    ],
+    "toolbox_combines": [
+      {
+        "item_a": "barHandle",
+        "item_b": "clevisPin",
+        "result": "stormWrench",
+        "mechanic": "Inspect Forged Storm-Bar Handle in toolbox, manually select Threaded Tension Clevis, and tap jaw bore to pin Storm-Bar Jack Wrench"
+      }
+    ],
+    "two_step_actions": [
+      {
+        "target": "Bakelite HF shortwave transceiver",
+        "step1_state": "r69_radio_tube_in.jpg (Oscillator Vacuum Tube seated in open octal chassis socket)",
+        "step2_result": "r69_radio_tuned.jpg (presets tuned to 8.0 / 12.5 / 16.0 MHz, lighting relay & unlocking clevis compartment)"
+      },
+      {
+        "target": "iron storm-bar exit door",
+        "step1_state": "r69_door_wrench_in.jpg (Storm-Bar Jack Wrench hooked onto seized storm-bar locking dog)",
+        "step2_result": "r69_door_open.jpg (iron storm bar heaved clear, swinging open outer lighthouse gallery door)"
+      }
+    ],
+    "core_puzzles": [
+      {
+        "name": "Shortwave Wavelength-to-Frequency Conversion",
+        "type": "Electromagnetic wave equation f = c / λ",
+        "clues": [
+          "Maritime HF distress logbook specifies 3 rescue bands only by wavelength: Band A = 37.5 m, Band B = 24.0 m, Band C = 18.75 m",
+          "Bakelite faceplate formula: f (MHz) = 300 / λ (m)"
+        ],
+        "deduction_steps": "Band A: 300 / 37.5 = 8.0 MHz. Band B: 300 / 24.0 = 12.5 MHz. Band C: 300 / 18.75 = 16.0 MHz. Setting the 3 analog preset dials to 8.0, 12.5, 16.0 MHz energizes the transceiver solenoid.",
+        "exact_solution": "8.0 / 12.5 / 16.0 MHz"
+      },
+      {
+        "name": "Aurora Geomagnetic Compass Declination (TVMDC)",
+        "type": "Maritime True -> Magnetic -> Compass bearing conversion with secular drift",
+        "clues": [
+          "Admiralty Chart on wall: True Bearing to Rescue Pier = 248° T; Station Log Year = 2026; Chart Epoch 1996 Variation = 14° W increasing 0.5° W per year",
+          "Brass Pelorus Aurora Deviation Card: For Magnetic Heading 270°–290°, Deviation = 6° E (Rule: True -> Magnetic -> Compass: Add West, Subtract East)"
+        ],
+        "deduction_steps": "Elapsed years = 2026 - 1996 = 30 yrs. Secular drift = 30 * 0.5° = 15° W. Total Variation = 14° + 15° = 29° W. Magnetic Bearing = 248° + 29° = 277° M (falls in 270°–290° band -> 6° E deviation). Subtract East: Compass Bearing = 277° - 6° = 271° C.",
+        "exact_solution": "271°"
+      },
+      {
+        "name": "Seized Iron Storm-Bar Meta-Lock",
+        "type": "Dual-system mechanical wrench assembly",
+        "clues": [
+          "Tuned shortwave transceiver unlocks Threaded Tension Clevis",
+          "Pelorus compass set to 271° opens binnacle locker yielding Forged Storm-Bar Handle"
+        ],
+        "deduction_steps": "Assemble Storm-Bar Jack Wrench in toolbox from Bar Handle + Tension Clevis, hook onto storm-bar lug, and lever bar free.",
+        "exact_solution": "stormWrench -> Engage Dog -> Heave Bar Open"
+      }
+    ],
+    "walkthrough_order": [
+      "Chart Drawer -> Collect Oscillator Vacuum Tube + read 37.5/24.0/18.75 m wavelengths",
+      "Shortwave Transceiver -> 2-step seat Vacuum Tube -> tune 8.0/12.5/16.0 MHz (radio powers up in wide shot) -> collect Threaded Tension Clevis",
+      "Pelorus Compass -> Calculate 2026 variation (29°W) & deviation (6°E) -> dial 271° -> collect Forged Storm-Bar Handle",
+      "Toolbox Combine -> Inspect Bar Handle + manually select Tension Clevis -> Storm-Bar Jack Wrench",
+      "Storm Door -> 2-step engage Storm Wrench -> heave storm bar open -> Escape"
+    ],
+    "photo_count": 14,
+    "photo_manifest": [
+      "r69_room_main.jpg",
+      "r69_room_powered.jpg",
+      "r69_drawer_full.jpg",
+      "r69_drawer_empty.jpg",
+      "r69_radio_idle.jpg",
+      "r69_radio_tube_in.jpg",
+      "r69_radio_tuned.jpg",
+      "r69_radio_empty.jpg",
+      "r69_pelorus_idle.jpg",
+      "r69_pelorus_open.jpg",
+      "r69_pelorus_empty.jpg",
+      "r69_door_barred.jpg",
+      "r69_door_wrench_in.jpg",
+      "r69_door_open.jpg"
+    ]
+  },
+  {
+    "id": 70,
+    "act": 8,
+    "act_name": "Extreme Expeditions & Subterranean",
+    "difficulty_tier": "Master",
+    "difficulty_score": 85,
+    "title_en": "Submerged Coral Reef Research Pod",
+    "title_zh": "海底珊瑚礁科考舱",
+    "setting_en": "Cylindrical titanium-and-acrylic benthic coral reef laboratory 42 m underwater with glowing turquoise caustic ripples, hyperbaric dive computer, marine salinity bench, and pressure-equalized circular moonpool hatch",
+    "setting_zh": "水下42米钛合金与亚克力圆筒海底珊瑚礁科考舱，舱壁映照碧蓝水波光纹，配备高气压潜水电脑台、盐度比重分析台与均压圆形月池舱门",
+    "lighting_mood": "Caustic turquoise reef light rippling through domed acrylic viewport → steady emerald dive-safe ring lighting around equalized moonpool",
+    "wide_shot_initial": "r70_room_main.jpg (moonpool water high against red lock collar; equalization ring amber-red)",
+    "wide_shot_changed": "r70_room_equalized.jpg (moonpool ballast lowered flush with collar; bright green dive-safe ring lit)",
+    "zoom_spots": [
+      "wallRack",
+      "diveConsole",
+      "chemBench",
+      "moonpool"
+    ],
+    "items": [
+      {
+        "id": "hydrometer",
+        "name_en": "Glass Salinity Hydrometer",
+        "name_zh": "玻璃盐度比重计",
+        "found_in": "wallRack",
+        "used_on": "chemBench"
+      },
+      {
+        "id": "gaugePlug",
+        "name_en": "Titanium Pressure Bypass Plug",
+        "name_zh": "钛合金均压旁通插销",
+        "found_in": "diveConsole",
+        "used_on": "inspectCrank"
+      },
+      {
+        "id": "equalizerCrank",
+        "name_en": "Equalizer Valve Crank",
+        "name_zh": "均压阀曲柄",
+        "found_in": "chemBench",
+        "used_on": "inspectCrank"
+      },
+      {
+        "id": "moonpoolCrank",
+        "name_en": "Locked Moonpool Dog-Crank",
+        "name_zh": "闭锁月池舱门曲柄",
+        "found_in": "combine",
+        "used_on": "moonpool"
+      }
+    ],
+    "toolbox_combines": [
+      {
+        "item_a": "equalizerCrank",
+        "item_b": "gaugePlug",
+        "result": "moonpoolCrank",
+        "mechanic": "Inspect Equalizer Valve Crank in toolbox, manually select Titanium Pressure Bypass Plug, and tap drive collar to lock Moonpool Dog-Crank"
+      }
+    ],
+    "two_step_actions": [
+      {
+        "target": "seawater salinity sample cylinder",
+        "step1_state": "r70_chem_hydro_in.jpg (Glass Salinity Hydrometer floating in 25°C sample column at 1.0260 meniscus)",
+        "step2_result": "r70_chem_open.jpg (salinity ballast dialed to 35.1 PSU, equalizing moonpool and opening valve crank bay)"
+      },
+      {
+        "target": "pressure-equalized moonpool dive hatch",
+        "step1_state": "r70_hatch_crank_in.jpg (Locked Moonpool Dog-Crank seated in circular hatch hub)",
+        "step2_result": "r70_hatch_open.jpg (crank rotated 180° to unseal heavy acrylic-rimmed moonpool escape hatch)"
+      }
+    ],
+    "core_puzzles": [
+      {
+        "name": "Technical Decompression Stop-Depth & EAN50 MOD",
+        "type": "Hyperbaric partial-pressure & accelerated decompression arithmetic",
+        "clues": [
+          "Dive profile chart: Depth = 42 m, Ascent travel rate = 6 m/min; Air stops: 12 m = 9 min, 9 m = 15 min, 6 m = 24 min, 3 m = 39 min",
+          "Gas switch rule: Switch to Nitrox EAN50 (50% O2, max PPO2 = 1.6 ATA) AFTER completing 12 m stop; EAN50 cuts 9 m, 6 m, and 3 m stop times by exactly 1/3",
+          "Dive console clearance code = 2-digit EAN50 MOD (meters) + 2-digit Total Time to Surface TTS (minutes); MOD = (1.6 / FO2 - 1) × 10"
+        ],
+        "deduction_steps": "MOD = (1.6 / 0.50 - 1) * 10 = (3.2 - 1) * 10 = 22 m. Travel time = 42 / 6 = 7 min. Stops: 12 m = 9 min; 9 m = 15*(2/3) = 10 min; 6 m = 24*(2/3) = 16 min; 3 m = 39*(2/3) = 26 min. TTS = 7 + 9 + 10 + 16 + 26 = 68 min. Concatenated 4-digit clearance = 2268.",
+        "exact_solution": "2268"
+      },
+      {
+        "name": "Temperature-Compensated Salinity Hydrometer Calibration",
+        "type": "Specific-gravity thermal compensation & ocean salinity conversion",
+        "clues": [
+          "Floating Glass Hydrometer reads SG_meas = 1.0260 inside 25°C seawater cylinder",
+          "Laminated marine chemistry formula: True SG = SG_meas + 0.0002 × (T - 20°C); Salinity (PSU) = (True SG - 1.0000) × 1300"
+        ],
+        "deduction_steps": "Temperature compensation = +0.0002 * (25 - 20) = +0.0010. True SG = 1.0260 + 0.0010 = 1.0270. Salinity = (1.0270 - 1.0000) * 1300 = 0.0270 * 1300 = 35.1 PSU (thumbwheel 35.1).",
+        "exact_solution": "35.1"
+      },
+      {
+        "name": "Pressure-Equalized Moonpool Hatch Meta-Lock",
+        "type": "Dual-system dive clearance & buoyancy equalization",
+        "clues": [
+          "Dive console code 2268 unlocks Titanium Pressure Bypass Plug",
+          "Salinity compensator set to 35.1 PSU equalizes moonpool & releases Equalizer Valve Crank"
+        ],
+        "deduction_steps": "Combine Equalizer Valve Crank + Pressure Bypass Plug manually in toolbox, engage hatch hub, and rotate 180° to unseal moonpool.",
+        "exact_solution": "moonpoolCrank -> Seat Hub -> Open Hatch"
+      }
+    ],
+    "walkthrough_order": [
+      "Wall Rack -> Collect Glass Salinity Hydrometer + note thermal compensation chart",
+      "Dive Console -> Calculate EAN50 MOD (22 m) + TTS (68 min) = 2268 -> collect Titanium Pressure Bypass Plug",
+      "Chemistry Bench -> 2-step float Hydrometer (1.0260 @ 25°C) -> compute 35.1 PSU -> set ballast (wide shot equalizes) -> collect Equalizer Valve Crank",
+      "Toolbox Combine -> Inspect Equalizer Crank + manually select Bypass Plug -> Locked Moonpool Dog-Crank",
+      "Moonpool Hatch -> 2-step mount Moonpool Crank -> turn 180° to open escape hatch -> Escape"
+    ],
+    "photo_count": 14,
+    "photo_manifest": [
+      "r70_room_main.jpg",
+      "r70_room_equalized.jpg",
+      "r70_rack_full.jpg",
+      "r70_rack_empty.jpg",
+      "r70_dive_locked.jpg",
+      "r70_dive_open.jpg",
+      "r70_dive_empty.jpg",
+      "r70_chem_idle.jpg",
+      "r70_chem_hydro_in.jpg",
+      "r70_chem_open.jpg",
+      "r70_chem_empty.jpg",
+      "r70_hatch_closed.jpg",
+      "r70_hatch_crank_in.jpg",
+      "r70_hatch_open.jpg"
+    ]
+  },
+  {
+    "id": 71,
+    "act": 8,
+    "act_name": "Extreme Expeditions & Subterranean",
+    "difficulty_tier": "Master",
+    "difficulty_score": 86,
+    "title_en": "Canyon Cliffside Archaeology Camp",
+    "title_zh": "峡谷悬崖考古营地",
+    "setting_en": "Sun-drenched red-sandstone cliff-ledge excavation camp with canvas field canopy, gridded stratigraphic trench cut, AMS pottery sorting table, and counterweighted timber pulley cargo hoist",
+    "setting_zh": "红岩峡谷峭壁平台露天考古营地，搭设帆布遮阳棚，配地层剖面发掘探沟、陶片碳十四分拣台与悬崖滑轮绞盘石闸",
+    "lighting_mood": "Filtered dusty desert sunlight beneath canvas shade → brilliant golden canyon sunlight once pulley canopy lifts",
+    "wide_shot_initial": "r71_room_main.jpg (canvas shade draped low; cliffside pulley gantry unrigged above sandstone slab gate)",
+    "wide_shot_changed": "r71_room_rigged.jpg (canvas shade drawn back illuminating golden canyon; gantry safety bar dropped ready for rigging)",
+    "zoom_spots": [
+      "surveyCrate",
+      "sherdTable",
+      "trenchWall",
+      "winchGate"
+    ],
+    "items": [
+      {
+        "id": "fieldBrush",
+        "name_en": "Horsehair Trowel Brush",
+        "name_zh": "马毛考古清刷",
+        "found_in": "surveyCrate",
+        "used_on": "sherdTable"
+      },
+      {
+        "id": "pulleyWheel",
+        "name_en": "Steel Pulley Sheave Wheel",
+        "name_zh": "精钢滑轮槽轮",
+        "found_in": "sherdTable",
+        "used_on": "inspectPulley"
+      },
+      {
+        "id": "winchChain",
+        "name_en": "Counterweight Winch Chain",
+        "name_zh": "配重绞盘铁链",
+        "found_in": "trenchWall",
+        "used_on": "inspectPulley"
+      },
+      {
+        "id": "pulleyBlock",
+        "name_en": "Rigged Pulley Block",
+        "name_zh": "装配滑轮绞盘组",
+        "found_in": "combine",
+        "used_on": "winchGate"
+      }
+    ],
+    "toolbox_combines": [
+      {
+        "item_a": "pulleyWheel",
+        "item_b": "winchChain",
+        "result": "pulleyBlock",
+        "mechanic": "Inspect Steel Pulley Sheave Wheel in toolbox, manually select Counterweight Winch Chain, and tap groove to thread Rigged Pulley Block"
+      }
+    ],
+    "two_step_actions": [
+      {
+        "target": "mud-encrusted ceramic pottery sherds",
+        "step1_state": "r71_sherd_brushed.jpg (Horsehair Brush sweeping away silt to reveal Sun Spiral emblem on Sherd Beta & AMS counts)",
+        "step2_result": "r71_case_open.jpg (9510 BCE entered on Field Archive Case, swinging lid open to reveal Steel Pulley Wheel)"
+      },
+      {
+        "target": "cliffside counterweight pulley winch",
+        "step1_state": "r71_winch_rigged.jpg (Rigged Pulley Block hooked onto steel cliffside davit ring)",
+        "step2_result": "r71_winch_open.jpg (cable winch cranked taut, hoisting sandstone counterweight slab off cliff exit stair)"
+      }
+    ],
+    "core_puzzles": [
+      {
+        "name": "Pottery Sherd Radiocarbon Half-Life & BCE Conversion",
+        "type": "Background-corrected exponential decay & radiocarbon 1950 BP epoch math",
+        "clues": [
+          "Field AMS log: C-14 half-life t_1/2 = 5730 yrs; Modern net standard = 16.0 cpm; Lab background noise = 1.5 cpm; Standard Radiocarbon Present = 1950 CE (BCE = BP - 1950)",
+          "Brushing mud off 4 sherds identifies the archive's target Sun Spiral mark on Sherd Beta: Raw C-14 count = 5.5 cpm (Alpha=9.5, Gamma=3.5, Delta=2.5 cpm)"
+        ],
+        "deduction_steps": "Subtract background from Sherd Beta: Net = 5.5 - 1.5 = 4.0 cpm. Fraction remaining = 4.0 / 16.0 = 1/4 = (1/2)^2 -> exactly 2 half-lives. Age BP = 2 * 5730 = 11,460 BP. Convert to BCE: 11,460 - 1950 = 9510 BCE -> Archive Case code 9510.",
+        "exact_solution": "9510"
+      },
+      {
+        "name": "Stratigraphic Cross-Cutting Chronological Ranking",
+        "type": "Steno's Law of Superposition + Principle of Cross-Cutting Relationships",
+        "clues": [
+          "Trench profile exposes 5 labeled units: Layer T (Red Sandstone) lies below Layer K (Alluvial Silt); Layer M (Ash Lens) rests atop Layer K",
+          "Vertical Basalt Dike R slices cleanly through T, K, and M all the way to the trench floor; Layer P (Conglomerate Cap) rests unbroken across the top of Dike R"
+        ],
+        "deduction_steps": "By Superposition, T < K < M (oldest to youngest). Although Dike R extends deep visually, by Cross-Cutting Relationships an intrusion is younger than every unit it cuts -> R is younger than T, K, and M. Layer P overlies R uncut -> P is youngest. Unique oldest-to-youngest order: T -> K -> M -> R -> P.",
+        "exact_solution": "T - K - M - R - P"
+      },
+      {
+        "name": "Cliffside Pulley Winching Meta-Lock",
+        "type": "Dual-system hoist rigging",
+        "clues": [
+          "Field Archive Case (9510) yields Steel Pulley Sheave Wheel",
+          "Stratigraphic pegboard (T-K-M-R-P) releases Counterweight Winch Chain"
+        ],
+        "deduction_steps": "Thread Winch Chain through Pulley Sheave manually in toolbox, hook Rigged Pulley Block onto davit, and crank slab open.",
+        "exact_solution": "pulleyBlock -> Hook Davit -> Winch Slab Open"
+      }
+    ],
+    "walkthrough_order": [
+      "Survey Crate -> Collect Horsehair Trowel Brush + read AMS C-14 log & stratigraphy guide",
+      "Sherd Table -> 2-step brush sherds -> find Sun Spiral on Sherd Beta (5.5 cpm) -> compute 9510 BCE -> unlock case -> collect Steel Pulley Wheel",
+      "Trench Wall -> Deduce cross-cutting order T-K-M-R-P -> align brass depth pegs (canopy opens in wide shot) -> collect Counterweight Winch Chain",
+      "Toolbox Combine -> Inspect Pulley Wheel + manually select Winch Chain -> Rigged Pulley Block",
+      "Winch Gate -> 2-step hook Pulley Block -> crank winch to hoist sandstone slab -> Escape"
+    ],
+    "photo_count": 14,
+    "photo_manifest": [
+      "r71_room_main.jpg",
+      "r71_room_rigged.jpg",
+      "r71_crate_full.jpg",
+      "r71_crate_empty.jpg",
+      "r71_sherd_dusty.jpg",
+      "r71_sherd_brushed.jpg",
+      "r71_case_open.jpg",
+      "r71_case_empty.jpg",
+      "r71_trench_idle.jpg",
+      "r71_trench_open.jpg",
+      "r71_trench_empty.jpg",
+      "r71_winch_locked.jpg",
+      "r71_winch_rigged.jpg",
+      "r71_winch_open.jpg"
+    ]
+  },
+  {
+    "id": 72,
+    "act": 8,
+    "act_name": "Extreme Expeditions & Subterranean",
+    "difficulty_tier": "Master",
+    "difficulty_score": 86,
+    "title_en": "Nuclear Icebreaker Navigation Bridge",
+    "title_zh": "核动力破冰船舰桥",
+    "setting_en": "Armored polar-class nuclear icebreaker command bridge overlooking blue-twilight Arctic sea ice, with heated sloped bridge windows, triple reactor propulsion telegraphs, dual gyro-helm stands, and heavy watertight bulkhead door",
+    "setting_zh": "极地核动力破冰船装甲舰桥，倾斜防冻舷窗外是暮蓝北极浮冰，配三路反应堆推进车钟、双陀螺舵轮台与水密隔舱重门",
+    "lighting_mood": "Steely polar-twilight cobalt light & red night-vision console glow → bright ice-blue bow searchlights & emerald thruster readiness",
+    "wide_shot_initial": "r72_room_main.jpg (bow ice searchlights off, thruster indicators red, watertight bulkhead wheel missing)",
+    "wide_shot_changed": "r72_room_lit.jpg (twin bow ice-breaking floodlights blazing across pack ice; propulsion buses glowing emerald green)",
+    "zoom_spots": [
+      "chartTable",
+      "reactorPanel",
+      "helmStand",
+      "bulkhead"
+    ],
+    "items": [
+      {
+        "id": "gyroKey",
+        "name_en": "Brass Gyro-Sync Key",
+        "name_zh": "黄铜陀螺同步钥匙",
+        "found_in": "chartTable",
+        "used_on": "helmStand"
+      },
+      {
+        "id": "wheelSpoke",
+        "name_en": "Steel Dog-Wheel Spoke",
+        "name_zh": "精钢舱门轮辐杆",
+        "found_in": "reactorPanel",
+        "used_on": "inspectHub"
+      },
+      {
+        "id": "wheelHub",
+        "name_en": "Watertight Wheel Hub",
+        "name_zh": "水密手轮中心毂",
+        "found_in": "helmStand",
+        "used_on": "inspectHub"
+      },
+      {
+        "id": "bulkheadWheel",
+        "name_en": "Reinforced Bulkhead Dog-Wheel",
+        "name_zh": "加固水密舱门手轮",
+        "found_in": "combine",
+        "used_on": "bulkhead"
+      }
+    ],
+    "toolbox_combines": [
+      {
+        "item_a": "wheelHub",
+        "item_b": "wheelSpoke",
+        "result": "bulkheadWheel",
+        "mechanic": "Inspect Watertight Wheel Hub in toolbox, manually select Steel Dog-Wheel Spoke, and tap threaded socket to assemble Reinforced Bulkhead Dog-Wheel"
+      }
+    ],
+    "two_step_actions": [
+      {
+        "target": "dual-helm gyrocompass clutch",
+        "step1_state": "r72_helm_key_in.jpg (Brass Gyro-Sync Key inserted into helm sync cylinder)",
+        "step2_result": "r72_helm_open.jpg (Primary Helm locked 004° & Aft Thruster 184°, popping binnacle compartment)"
+      },
+      {
+        "target": "armored watertight bulkhead wheel",
+        "step1_state": "r72_door_wheel_in.jpg (Reinforced Bulkhead Dog-Wheel seated onto central bulkhead spindle)",
+        "step2_result": "r72_door_open.jpg (dog-wheel spun 360° retracting all six perimeter steel dogs to open bridge exit)"
+      }
+    ],
+    "core_puzzles": [
+      {
+        "name": "Ice-Thickness Thrust-Power Matrix & Bus Trim",
+        "type": "Quadratic resistance interpolation + constrained 3-bus power allocation",
+        "clues": [
+          "Reactor ice-breaking resistance table P(h) = 3h² + 7h + 6 MW: h=1 m -> 16 MW, h=2 m -> 32 MW, h=4 m -> 82 MW (h=3 m row frost-corrupted)",
+          "Bow sonar readout: Multi-Year Ice Ridge = 3.0 m",
+          "Captain's anti-yaw trim rule: Port + Center + Starboard = Total MW; Starboard = Port; Center = Port + 6 MW"
+        ],
+        "deduction_steps": "At h = 3 m, P(3) = 3(9) + 7(3) + 6 = 27 + 21 + 6 = 54 MW (also verified by constant second difference +6: 16->32(+16)->54(+22)->82(+28)). Solve Port + (Port + 6) + Port = 54 -> 3·Port = 48 -> Port = 16 MW, Center = 22 MW, Starboard = 16 MW.",
+        "exact_solution": "16 / 22 / 16 MW"
+      },
+      {
+        "name": "Dual-Helm Relative-to-True & Reciprocal Bearing Alignment",
+        "type": "Maritime modular heading vectoring & reciprocal azimuth",
+        "clues": [
+          "Bridge radar plot: Current Ship Heading = 035° T; Ice-Lead Target at Relative Bearing = 315° (45° Port)",
+          "Current drift card: Easterly cross-pack drift requires +14° starboard crab correction to hold target track",
+          "Stern ice-flush protocol: Aft Repeater must align exact reciprocal (+180°) of Primary Helm"
+        ],
+        "deduction_steps": "True Bearing of Ice-Lead = (035° + 315°) mod 360° = 350°. Apply +14° starboard crab: Primary Helm = (350° + 14°) mod 360° = 004°. Aft Reciprocal = 004° + 180° = 184°.",
+        "exact_solution": "Primary 004° / Aft 184°"
+      },
+      {
+        "name": "Watertight Bulkhead Dog-Wheel Meta-Lock",
+        "type": "Dual-system mechanical assembly",
+        "clues": [
+          "Balanced reactor propulsion telegraphs (16/22/16 MW) release Steel Dog-Wheel Spoke",
+          "Aligned dual-helm binnacle (004° / 184°) opens hatch yielding Watertight Wheel Hub"
+        ],
+        "deduction_steps": "Combine Wheel Hub + Dog-Wheel Spoke manually in toolbox, seat on bulkhead shaft, and turn 360° to release dogs.",
+        "exact_solution": "bulkheadWheel -> Seat Spindle -> Unlatch Bulkhead"
+      }
+    ],
+    "walkthrough_order": [
+      "Chart Table -> Collect Brass Gyro-Sync Key + read radar plot & trim rules",
+      "Reactor Panel -> Compute P(3m) = 54 MW -> solve trim 16/22/16 MW (bow floodlights ignite in wide shot) -> collect Steel Dog-Wheel Spoke",
+      "Helm Stand -> 2-step insert Gyro-Sync Key -> compute Primary 004° & Aft 184° -> collect Watertight Wheel Hub",
+      "Toolbox Combine -> Inspect Wheel Hub + manually select Wheel Spoke -> Reinforced Bulkhead Dog-Wheel",
+      "Watertight Bulkhead -> 2-step mount Dog-Wheel -> crank dogs open -> Escape"
+    ],
+    "photo_count": 14,
+    "photo_manifest": [
+      "r72_room_main.jpg",
+      "r72_room_lit.jpg",
+      "r72_chart_full.jpg",
+      "r72_chart_empty.jpg",
+      "r72_reactor_idle.jpg",
+      "r72_reactor_open.jpg",
+      "r72_reactor_empty.jpg",
+      "r72_helm_idle.jpg",
+      "r72_helm_key_in.jpg",
+      "r72_helm_open.jpg",
+      "r72_helm_empty.jpg",
+      "r72_door_closed.jpg",
+      "r72_door_wheel_in.jpg",
+      "r72_door_open.jpg"
+    ]
+  },
+  {
+    "id": 73,
+    "act": 8,
+    "act_name": "Extreme Expeditions & Subterranean",
+    "difficulty_tier": "Master",
+    "difficulty_score": 87,
+    "title_en": "Roman Underground Aqueduct Sluice Chamber",
+    "title_zh": "古罗马地下输水道水闸室",
+    "setting_en": "Vaulted 1st-century CE Roman travertine and brick castellum aqueduct chamber with mossy water trough, bronze measuring amphorae on a counterweight balance, Latin gradient weir wall, and heavy iron portcullis sluice gate",
+    "setting_zh": "公元1世纪古罗马凝灰岩拱顶地下输水道分水室，配苔藓石槽、配重天平上的青铜量水双耳瓶、拉丁坡度溢流墙与重型锻铁水闸门",
+    "lighting_mood": "Damp torch-amber bounce off rushing dark aqueduct water → brighter vaulted stone clarity once canal diverts dry",
+    "wide_shot_initial": "r73_room_main.jpg (rushing subterranean water flooding central channel in front of iron sluice gate)",
+    "wide_shot_changed": "r73_room_drained.jpg (water diverted cleanly into side aqueduct arch, exposing dry stone walkway and floor recess)",
+    "zoom_spots": [
+      "stoneShelf",
+      "amphoraBasin",
+      "weirWall",
+      "sluiceGate"
+    ],
+    "items": [
+      {
+        "id": "spoutPlug",
+        "name_en": "Bronze Spout Plug",
+        "name_zh": "青铜引水塞",
+        "found_in": "stoneShelf",
+        "used_on": "amphoraBasin"
+      },
+      {
+        "id": "sluiceGear",
+        "name_en": "Iron Sluice Ratchet Gear",
+        "name_zh": "锻铁水闸棘轮",
+        "found_in": "amphoraBasin",
+        "used_on": "inspectWinch"
+      },
+      {
+        "id": "winchCrank",
+        "name_en": "Forged Sluice Winch Crank",
+        "name_zh": "锻铁绞盘摇柄",
+        "found_in": "weirWall",
+        "used_on": "inspectWinch"
+      },
+      {
+        "id": "sluiceAssembly",
+        "name_en": "Geared Sluice Winch Assembly",
+        "name_zh": "齿轮水闸绞盘总成",
+        "found_in": "combine",
+        "used_on": "sluiceGate"
+      }
+    ],
+    "toolbox_combines": [
+      {
+        "item_a": "winchCrank",
+        "item_b": "sluiceGear",
+        "result": "sluiceAssembly",
+        "mechanic": "Inspect Forged Sluice Winch Crank in toolbox, manually select Iron Sluice Ratchet Gear, and tap square shaft to seat Geared Sluice Winch Assembly"
+      }
+    ],
+    "two_step_actions": [
+      {
+        "target": "bronze amphora measuring basin",
+        "step1_state": "r73_basin_plugged.jpg (Bronze Spout Plug driven into stone drain, filling 8L amphora full)",
+        "step2_result": "r73_basin_balanced.jpg (exact 4L transferred into Urna and set on IV balance pan, popping wall niche)"
+      },
+      {
+        "target": "iron portcullis sluice gate",
+        "step1_state": "r73_gate_crank_in.jpg (Geared Sluice Winch Assembly keyed onto wall gearbox pinion)",
+        "step2_result": "r73_gate_open.jpg (winch cranked upward, hoisting iron portcullis sluice gate above dry arch)"
+      }
+    ],
+    "core_puzzles": [
+      {
+        "name": "3-Jug Water Transfer Balance (8L / 5L / 3L -> 4L)",
+        "type": "State-space pouring logic without intermediate markings",
+        "clues": [
+          "Three unmarked bronze Roman vessels: Full 8L Amphora (8/8), empty 5L Urna (0/5), empty 3L Modius (0/3)",
+          "Suspended bronze balance beam requires exactly IV (4L) in the 5L Urna to unlock the travertine recess"
+        ],
+        "deduction_steps": "Optimal 6-pour transfer sequence (8L, 5L, 3L): (8,0,0) -> 8to5 (3,5,0) -> 5to3 (3,2,3) -> 3to8 (6,2,0) -> 5to3 (6,0,2) -> 8to5 (1,5,2) -> 5to3 (1,4,3). The 5L Urna holds exactly 4L; pouring/placing it onto pan IV balances the beam.",
+        "exact_solution": "(8,0,0)->(3,5,0)->(3,2,3)->(6,2,0)->(6,0,2)->(1,5,2)->(1,4,3)"
+      },
+      {
+        "name": "Vitruvian Roman Aqueduct Gradient Ratio",
+        "type": "Series hydraulic slope drop & Roman numeral elevation math",
+        "clues": [
+          "Carved Latin Frontinus tablet: Intake Elevation = C (100 pedes). Three channels flow in series:",
+          "Aqua Marcia: 2400 pedes at 1:200 slope; Aqua Claudia: 4500 pedes at 1:300 slope; Aqua Anio: 3600 pedes at 1:400 slope",
+          "Bronze sliding weir-gate blocks require the 3 individual drops plus the final outlet elevation in Roman numerals"
+        ],
+        "deduction_steps": "Marcia drop = 2400 / 200 = 12 pedes (XII). Claudia drop = 4500 / 300 = 15 pedes (XV). Anio drop = 3600 / 400 = 9 pedes (IX). Total drop = 12 + 15 + 9 = 36 pedes. Final outlet elevation = 100 - 36 = 64 pedes (LXIV). Set weir markers to XII · XV · IX · LXIV.",
+        "exact_solution": "XII · XV · IX · LXIV (12, 15, 9, 64)"
+      },
+      {
+        "name": "Iron Sluice Portcullis Gearbox Meta-Lock",
+        "type": "Dual-system hydraulic diversion & gear winch assembly",
+        "clues": [
+          "Balanced 4L bronze amphora beam opens niche yielding Iron Sluice Ratchet Gear",
+          "Diverted aqueduct weir (XII·XV·IX·LXIV) drains central trough revealing Forged Sluice Winch Crank"
+        ],
+        "deduction_steps": "Mount Ratchet Gear onto Winch Crank manually in toolbox, seat on sluice gearbox, and crank portcullis open.",
+        "exact_solution": "sluiceAssembly -> Mount Gearbox -> Hoist Sluice Gate"
+      }
+    ],
+    "walkthrough_order": [
+      "Stone Shelf -> Collect Bronze Spout Plug + note Frontinus Latin gradient rule",
+      "Amphora Basin -> 2-step plug drain -> solve 8L/5L/3L->4L in 6 pours -> trip IV beam -> collect Iron Sluice Ratchet Gear",
+      "Weir Wall -> Compute series drops XII, XV, IX & outlet LXIV -> set bronze weir blocks (channel drains in wide shot) -> collect Forged Sluice Winch Crank",
+      "Toolbox Combine -> Inspect Winch Crank + manually select Ratchet Gear -> Geared Sluice Winch Assembly",
+      "Iron Sluice Gate -> 2-step mount Sluice Assembly -> hoist portcullis open -> Escape"
+    ],
+    "photo_count": 14,
+    "photo_manifest": [
+      "r73_room_main.jpg",
+      "r73_room_drained.jpg",
+      "r73_shelf_full.jpg",
+      "r73_shelf_empty.jpg",
+      "r73_basin_dry.jpg",
+      "r73_basin_plugged.jpg",
+      "r73_basin_balanced.jpg",
+      "r73_basin_empty.jpg",
+      "r73_weir_idle.jpg",
+      "r73_weir_drained.jpg",
+      "r73_weir_empty.jpg",
+      "r73_gate_closed.jpg",
+      "r73_gate_crank_in.jpg",
+      "r73_gate_open.jpg"
+    ]
+  },
+  {
+    "id": 74,
+    "act": 8,
+    "act_name": "Extreme Expeditions & Subterranean",
+    "difficulty_tier": "Master",
+    "difficulty_score": 87,
+    "title_en": "Deep Cave Speleology Basecamp Vault",
+    "title_zh": "深洞穴探险大本营金库",
+    "setting_en": "Wet limestone karst cavern basecamp 600 m below ground with glowing expedition dome tent, dripping calcite stalactite sensor rack, topographic cave survey map table, and steel-cabled karst vault bulkhead",
+    "setting_zh": "地下600米石灰岩喀斯特溶洞探险大本营金库，配发光探险帐篷、滴水钟乳石计时架、溶洞等高线测绘台与钢缆锁扣岩洞金库门",
+    "lighting_mood": "Moody headlamp beams & warm expedition tent glow on wet stalactites → high-CRI cavern floodlights illuminating steel vault bulkhead",
+    "wide_shot_initial": "r74_room_main.jpg (cavern ceiling dim, vault bulkhead unlit with slack steel tension cable)",
+    "wide_shot_changed": "r74_room_lit.jpg (portable cavern floodlamps powered bright, highlighting tensioned carabiner anchor on steel vault)",
+    "zoom_spots": [
+      "campPack",
+      "stalactiteRack",
+      "topoTable",
+      "vaultDoor"
+    ],
+    "items": [
+      {
+        "id": "stopwatch",
+        "name_en": "Field Expedition Stopwatch",
+        "name_zh": "探险机械秒表",
+        "found_in": "campPack",
+        "used_on": "stalactiteRack"
+      },
+      {
+        "id": "carabiner",
+        "name_en": "Titanium Locking Carabiner",
+        "name_zh": "钛合金锁扣登山扣",
+        "found_in": "stalactiteRack",
+        "used_on": "inspectCable"
+      },
+      {
+        "id": "tensionCable",
+        "name_en": "Steel Tension-Pulley Cable",
+        "name_zh": "精钢张紧滑轮缆索",
+        "found_in": "topoTable",
+        "used_on": "inspectCable"
+      },
+      {
+        "id": "carabinerSling",
+        "name_en": "Rigged Carabiner Winch Sling",
+        "name_zh": "登山扣绞盘吊索",
+        "found_in": "combine",
+        "used_on": "vaultDoor"
+      }
+    ],
+    "toolbox_combines": [
+      {
+        "item_a": "tensionCable",
+        "item_b": "carabiner",
+        "result": "carabinerSling",
+        "mechanic": "Inspect Steel Tension-Pulley Cable in toolbox, manually select Titanium Locking Carabiner, and tap spliced eyelet to gate Rigged Carabiner Winch Sling"
+      }
+    ],
+    "two_step_actions": [
+      {
+        "target": "calcite stalactite drip-sensor stand",
+        "step1_state": "r74_drip_timed.jpg (Field Stopwatch clipped onto sensor bracket, clocking intervals 4s, 6s, 10s)",
+        "step2_result": "r74_drip_open.jpg (ratio dials set to 15-10-06, popping hydrology sample case open)"
+      },
+      {
+        "target": "karst vault carabiner cable lock",
+        "step1_state": "r74_door_rigged.jpg (Rigged Carabiner Winch Sling clipped across tensioned vault cable anchor)",
+        "step2_result": "r74_door_open.jpg (ratchet cranked tight, retracting spring-loaded cable bolt to swing vault open)"
+      }
+    ],
+    "core_puzzles": [
+      {
+        "name": "Stalactite Drip-Rate Inverse-Period Ratio",
+        "type": "Inverse period-to-frequency ratio reduction via LCM",
+        "clues": [
+          "Field Stopwatch clipped to acoustic drip rig clocks steady drop intervals: Stalactite A = 1 drop every 4 s; Stalactite B = 1 drop every 6 s; Stalactite C = 1 drop every 10 s",
+          "Hydrology Case brass dial requires the lowest-terms integer ratio of their drip rates A : B : C"
+        ],
+        "deduction_steps": "Rate is inversely proportional to period: 1/4 : 1/6 : 1/10. Multiply by lcm(4, 6, 10) = 60 s (drops per minute): A = 60/4 = 15, B = 60/6 = 10, C = 60/10 = 6. Since gcd(15, 10, 6) = 1, the unique lowest-terms integer ratio is 15 : 10 : 6.",
+        "exact_solution": "15 : 10 : 6"
+      },
+      {
+        "name": "Topographic Contour-Line & Hachure Sinkhole Cipher",
+        "type": "USGS contour interval inference & depression hachure elevation arithmetic",
+        "clues": [
+          "Cave topo survey map shows bold index contours at -360 m, -420 m, -480 m, -540 m with 4 equal intervals between consecutive index lines",
+          "Legend rule: Outermost hachured depression ring repeats the adjacent normal contour; each inner hachure drops 1 contour interval",
+          "Survey Beacons: α is 2 lines below -360 m; β is 1 line below -420 m; γ is on the 2nd inner hachure inside -480 m; δ is 3 lines below -540 m. Vault box code = |β−α| followed by |δ−γ|"
+        ],
+        "deduction_steps": "Contour interval = 60 / 4 = 15 m. α = -360 - 2(15) = -390 m; β = -420 - 1(15) = -435 m -> |β - α| = 45 m. Inside -480 m sinkhole: outer hachure = -480 m, 1st inner = -495 m, 2nd inner γ = -510 m. δ = -540 - 3(15) = -585 m -> |δ - γ| = 75 m. 4-digit cipher = 4575.",
+        "exact_solution": "4575"
+      },
+      {
+        "name": "Carabiner Cable Vault Meta-Lock",
+        "type": "Dual-system rigging assembly",
+        "clues": [
+          "Hydrology Case (15:10:6) yields Titanium Locking Carabiner",
+          "Topo Survey Box (4575) unlocks Steel Tension-Pulley Cable and activates cavern floodlights"
+        ],
+        "deduction_steps": "Gate Titanium Carabiner onto Steel Tension Cable manually in toolbox, clip across vault cable lugs, and ratchet bolt open.",
+        "exact_solution": "carabinerSling -> Clip Anchor -> Ratchet Vault Open"
+      }
+    ],
+    "walkthrough_order": [
+      "Camp Pack -> Collect Field Expedition Stopwatch + read USGS hachure legend",
+      "Stalactite Rack -> 2-step clip Stopwatch -> measure 4s/6s/10s -> invert via LCM(60) = 15:10:6 -> collect Titanium Locking Carabiner",
+      "Topo Table -> Compute 15 m interval -> decode α(-390), β(-435), γ(-510), δ(-585) -> enter 4575 (floodlights illuminate wide shot) -> collect Steel Tension Cable",
+      "Toolbox Combine -> Inspect Tension Cable + manually select Locking Carabiner -> Rigged Carabiner Winch Sling",
+      "Vault Door -> 2-step clip Carabiner Sling -> ratchet steel cable bolt open -> Escape"
+    ],
+    "photo_count": 14,
+    "photo_manifest": [
+      "r74_room_main.jpg",
+      "r74_room_lit.jpg",
+      "r74_pack_full.jpg",
+      "r74_pack_empty.jpg",
+      "r74_drip_idle.jpg",
+      "r74_drip_timed.jpg",
+      "r74_drip_open.jpg",
+      "r74_drip_empty.jpg",
+      "r74_topo_locked.jpg",
+      "r74_topo_open.jpg",
+      "r74_topo_empty.jpg",
+      "r74_door_locked.jpg",
+      "r74_door_rigged.jpg",
+      "r74_door_open.jpg"
+    ]
+  },
+  {
+    "id": 75,
+    "act": 9,
+    "act_name": "Precision Science & High-Security Labs",
+    "difficulty_tier": "Master",
+    "difficulty_score": 88,
+    "title_en": "Swiss Precision Optics Cleanroom",
+    "title_zh": "瑞士精密光学洁净室",
+    "setting_en": "ISO Class-4 Zurich optical metrology cleanroom with granite vibration-isolated breadboard bench, HeNe laser doublet rail, stripped-polarizer verification monitor, and brushed-steel laminar-flow glass airlock",
+    "setting_zh": "瑞士苏黎世ISO四级超净光学计量洁净室，配花岗岩隔振光学平台、氦氖激光双片透镜导轨、去偏振片液晶屏与不锈钢层流玻璃气闸门",
+    "lighting_mood": "Ultra-crisp 6500K clinical laminar-flow white ceiling panels → sharp ruby laser lockline & emerald cleanroom clearance bar",
+    "wide_shot_initial": "r75_room_main.jpg (unfocused red laser scatter on optical rail; airlock status bar amber)",
+    "wide_shot_changed": "r75_room_aligned.jpg (razor-sharp collimated ruby beam locked dead-center on photodiode; airlock status bar emerald green)",
+    "zoom_spots": [
+      "gloveCabinet",
+      "opticsBench",
+      "polarScreen",
+      "airlock"
+    ],
+    "items": [
+      {
+        "id": "polarDisc",
+        "name_en": "Linear Polarizer Filter Disc",
+        "name_zh": "线性偏振滤光圆片",
+        "found_in": "gloveCabinet",
+        "used_on": "polarScreen"
+      },
+      {
+        "id": "keycardBlank",
+        "name_en": "Magnetic Keycard Blank",
+        "name_zh": "空白磁芯洁净室卡",
+        "found_in": "opticsBench",
+        "used_on": "inspectCard"
+      },
+      {
+        "id": "rfidCore",
+        "name_en": "Encoded RFID Auth Core",
+        "name_zh": "加密射频授权芯片",
+        "found_in": "polarScreen",
+        "used_on": "inspectCard"
+      },
+      {
+        "id": "airlockCard",
+        "name_en": "Encoded Cleanroom Airlock Card",
+        "name_zh": "完整洁净室气闸门禁卡",
+        "found_in": "combine",
+        "used_on": "airlock"
+      }
+    ],
+    "toolbox_combines": [
+      {
+        "item_a": "keycardBlank",
+        "item_b": "rfidCore",
+        "result": "airlockCard",
+        "mechanic": "Inspect Magnetic Keycard Blank in toolbox, manually select Encoded RFID Auth Core, and tap recessed slot to snap Encoded Cleanroom Airlock Card"
+      }
+    ],
+    "two_step_actions": [
+      {
+        "target": "stripped-polarizer LCD verification monitor",
+        "step1_state": "r75_polar_placed.jpg (Linear Polarizer Disc held against blank white screen at 0° showing decoy grid)",
+        "step2_result": "r75_polar_revealed.jpg (polarizer rotated to 90° vertical, revealing crisp black text 64__ + Malus I/I0 = 0.25)"
+      },
+      {
+        "target": "laminar-flow glass airlock door",
+        "step1_state": "r75_door_card_in.jpg (Encoded Airlock Card tapped to brushed-steel reader turning LED green)",
+        "step2_result": "r75_door_open.jpg (pneumatic seal lever pulled, sliding laminar glass airlock open)"
+      }
+    ],
+    "core_puzzles": [
+      {
+        "name": "Thin-Lens Doublet Focal-Length Addition",
+        "type": "Optical power diopter summation with converging & diverging lenses",
+        "clues": [
+          "Granite bench rail holds a 2-slot doublet carriage focused onto a photodiode exactly 20.0 cm away (f_total = +20.0 cm = +5.0 D)",
+          "Zeiss spec plaque: 1/f_total = 1/f1 + 1/f2 (diopters P = 100/f_cm add directly)",
+          "Five mounted lenses in tray: L1 (+10.0 cm / +10 D), L2 (+12.5 cm / +8 D), L3 (+25.0 cm / +4 D), L4 (-20.0 cm / -5 D), L5 (-50.0 cm / -2 D)"
+        ],
+        "deduction_steps": "Checking all 10 pairs of optical powers {+10, +8, +4, -5, -2}: pair sums are {18, 14, 5, 8, 12, 3, 6, -1, 2, -7} — all distinct. Only L1 (+10 D) + L4 (-5 D) = +5.0 D (1/10 - 1/20 = 1/20 -> f_total = +20.0 cm). Mounting L1 + L4 focuses the laser sharply onto the sensor.",
+        "exact_solution": "L1 (+10 cm) + L4 (-20 cm)"
+      },
+      {
+        "name": "Crossed-Polarizer Reveal & Malus's Law",
+        "type": "Orthogonal polarizer display recovery & trigonometric irradiance math",
+        "clues": [
+          "Rotating Linear Polarizer Filter Disc to 90° on blank white LCD reveals: 'AUTH = 64[θ] | MALUS LAW: I/I0 = cos²(θ) = 0.25'",
+          "Programmer bay requires the 4-digit code formed by prefix 64 and acute polarizer angle θ in degrees"
+        ],
+        "deduction_steps": "Solve cos²(θ) = 0.25 -> cos(θ) = 0.5 -> θ = 60° (acute angle in 0°..90°). Concatenating prefix 64 with 60 gives exact code 6460.",
+        "exact_solution": "6460"
+      },
+      {
+        "name": "Laminar-Flow Airlock Card Meta-Lock",
+        "type": "Dual-system credential fabrication",
+        "clues": [
+          "Focused laser doublet (L1+L4) unlocks Magnetic Keycard Blank",
+          "Malus programmer code (6460) encodes and ejects RFID Auth Core"
+        ],
+        "deduction_steps": "Snap RFID Auth Core into Keycard Blank manually in toolbox, badge onto airlock reader, and pull pneumatic release.",
+        "exact_solution": "airlockCard -> Badge Reader -> Open Airlock"
+      }
+    ],
+    "walkthrough_order": [
+      "Glove Cabinet -> Collect Linear Polarizer Filter Disc + note thin-lens equation",
+      "Optics Bench -> Compute diopters for +20.0 cm (+5.0 D) -> mount unique doublet L1 (+10 cm) + L4 (-20 cm) (laser locks in wide shot) -> collect Magnetic Keycard Blank",
+      "Polarizer Screen -> 2-step place & rotate Polarizer Disc to 90° -> solve cos²θ=0.25 -> θ=60° -> enter 6460 -> collect RFID Auth Core",
+      "Toolbox Combine -> Inspect Keycard Blank + manually select RFID Auth Core -> Encoded Cleanroom Airlock Card",
+      "Laminar Airlock -> 2-step tap Airlock Card -> pull pneumatic seal bar -> Escape"
+    ],
+    "photo_count": 14,
+    "photo_manifest": [
+      "r75_room_main.jpg",
+      "r75_room_aligned.jpg",
+      "r75_cabinet_full.jpg",
+      "r75_cabinet_empty.jpg",
+      "r75_bench_idle.jpg",
+      "r75_bench_focused.jpg",
+      "r75_bench_empty.jpg",
+      "r75_polar_blank.jpg",
+      "r75_polar_placed.jpg",
+      "r75_polar_revealed.jpg",
+      "r75_polar_empty.jpg",
+      "r75_door_closed.jpg",
+      "r75_door_card_in.jpg",
+      "r75_door_open.jpg"
+    ]
+  },
+  {
+    "id": 76,
+    "act": 9,
+    "act_name": "Precision Science & High-Security Labs",
+    "difficulty_tier": "Master",
+    "difficulty_score": 88,
+    "title_en": "Quantum Cryostat Dilution Lab",
+    "title_zh": "量子稀释制冷机实验室",
+    "setting_en": "High-security superconducting quantum computing laboratory dominated by a suspended gold-plated multi-stage dilution refrigerator chandelier, niobium SQUID coil bias panel, and bolted stainless vacuum flange bulkhead",
+    "setting_zh": "高安全级别超导量子计算实验室，中央悬挂镀金多级稀释制冷机吊灯阵列，配铌超导线圈偏置面板与重型不锈钢真空法兰气密舱门",
+    "lighting_mood": "Cool laboratory slate-blue ambient light reflecting off gold thermal plates → vivid steady cyan cryogenic lock illumination",
+    "wide_shot_initial": "r76_room_main.jpg (dilution chandelier telemetry flashing amber; vacuum flange bulkhead sealed tight)",
+    "wide_shot_changed": "r76_room_cooled.jpg (gold cryostat thermal cascade locked steady cyan; vacuum relief collar illuminated green)",
+    "zoom_spots": [
+      "toolTray",
+      "cryoTower",
+      "coilPanel",
+      "vacuumDoor"
+    ],
+    "items": [
+      {
+        "id": "cryoFuse",
+        "name_en": "Niobium Cryo-Safe Fuse",
+        "name_zh": "铌合金低温保险管",
+        "found_in": "toolTray",
+        "used_on": "coilPanel"
+      },
+      {
+        "id": "clampNut",
+        "name_en": "KF-40 Clamp Wing-Nut",
+        "name_zh": "KF-40法兰蝶形螺母",
+        "found_in": "cryoTower",
+        "used_on": "inspectClamp"
+      },
+      {
+        "id": "clampJaw",
+        "name_en": "Titanium Clamp Jaw",
+        "name_zh": "钛合金法兰钳口",
+        "found_in": "coilPanel",
+        "used_on": "inspectClamp"
+      },
+      {
+        "id": "flangeClamp",
+        "name_en": "Assembled KF-40 Flange Wrench",
+        "name_zh": "装配KF-40真空法兰扳手",
+        "found_in": "combine",
+        "used_on": "vacuumDoor"
+      }
+    ],
+    "toolbox_combines": [
+      {
+        "item_a": "clampJaw",
+        "item_b": "clampNut",
+        "result": "flangeClamp",
+        "mechanic": "Inspect Titanium Clamp Jaw in toolbox, manually select KF-40 Clamp Wing-Nut, and tap hinge bolt to assemble KF-40 Flange Wrench"
+      }
+    ],
+    "two_step_actions": [
+      {
+        "target": "superconducting coil parity panel",
+        "step1_state": "r76_coil_fuse_in.jpg (Niobium Cryo-Safe Fuse seated in bias bus, illuminating Coil C4 active)",
+        "step2_result": "r76_coil_zeroed.jpg (switches S1, S2, S4 toggled to zero all 4 coils safely, opening magnet bay)"
+      },
+      {
+        "target": "pressurized stainless vacuum flange door",
+        "step1_state": "r76_door_clamp_in.jpg (KF-40 Flange Wrench seated onto vacuum relief collar)",
+        "step2_result": "r76_door_open.jpg (flange clamp loosened to equalize vacuum and swing heavy bulkhead wide)"
+      }
+    ],
+    "core_puzzles": [
+      {
+        "name": "Millikelvin Dilution Stage Cascade Ordering",
+        "type": "Mixed-unit scientific notation cryogenic conversion & thermal ratio",
+        "clues": [
+          "Five coaxial thermometer leads for descending dilution plates carry mixed scientific units: Lead X = 5.4×10⁴ mK; Lead V = 4.2×10⁰ K; Lead Z = 8.0×10⁻¹ K; Lead Y = 1.0×10² mK; Lead W = 1.5×10⁻² K",
+          "Cryo controller requires top-to-bottom descending temperature lead order plus the exact Stage-1-to-Stage-5 thermal ratio (T1 / T5)"
+        ],
+        "deduction_steps": "Convert all leads to millikelvin: X = 54,000 mK (54 K); V = 4,200 mK (4.2 K); Z = 800 mK (0.8 K); Y = 100 mK; W = 15 mK (0.015 K). Strict descending cascade = X -> V -> Z -> Y -> W. Thermal ratio T1 / T5 = 54,000 / 15 = 3600.",
+        "exact_solution": "X - V - Z - Y - W & 3600"
+      },
+      {
+        "name": "Superconducting Coil Parity Switch (GF(2) Linear System)",
+        "type": "4x4 invertible binary parity matrix over F_2",
+        "clues": [
+          "After seating Niobium Fuse, coil monitor displays state [C1=OFF, C2=OFF, C3=OFF, C4=ON] (0,0,0,1); all 4 coils must reach zero-field (0,0,0,0)",
+          "Coupled bias wiring schematic: S1 flips {C1,C2}; S2 flips {C2,C3}; S3 flips {C3,C4}; S4 flips {C1,C3,C4}"
+        ],
+        "deduction_steps": "Solve M·x = [0,0,0,1]^T (mod 2): Eq3 (x2+x3+x4=0) XOR Eq4 (x3+x4=1) gives x2=1. Eq2 (x1+x2=0) gives x1=1. Eq1 (x1+x4=0) gives x4=1. Eq4 (x3+1=1) gives x3=0. Verify {S1,S2,S4}: (0,0,0,1) -> S1 (1,1,0,1) -> S2 (1,0,1,1) -> S4 (0,0,0,0). Since det(M) = 1 (mod 2), S1 + S2 + S4 is provably unique.",
+        "exact_solution": "S1 + S2 + S4"
+      },
+      {
+        "name": "Vacuum Flange Relief Clamp Meta-Lock",
+        "type": "Dual-system mechanical wrench fabrication",
+        "clues": [
+          "Locked millikelvin cascade (X-V-Z-Y-W / 3600) opens dewar drawer holding KF-40 Clamp Wing-Nut",
+          "Zero-field superconducting coil panel (S1+S2+S4) unlocks Titanium Clamp Jaw"
+        ],
+        "deduction_steps": "Assemble KF-40 Flange Wrench manually from Clamp Jaw + Wing-Nut, fit onto vacuum relief flange, and break seal to open bulkhead.",
+        "exact_solution": "flangeClamp -> Mount Collar -> Unseal Bulkhead"
+      }
+    ],
+    "walkthrough_order": [
+      "Tool Tray -> Collect Niobium Cryo-Safe Fuse + note coupled SQUID coil wiring",
+      "Cryostat Tower -> Convert mixed K/mK units -> connect X-V-Z-Y-W + enter ratio 3600 (cryostat turns cyan in wide shot) -> collect KF-40 Clamp Wing-Nut",
+      "Coil Panel -> 2-step seat Cryo Fuse -> solve GF(2) parity matrix -> toggle S1, S2, S4 -> collect Titanium Clamp Jaw",
+      "Toolbox Combine -> Inspect Clamp Jaw + manually select Wing-Nut -> Assembled KF-40 Flange Wrench",
+      "Vacuum Flange Door -> 2-step fit Flange Wrench -> vent vacuum & swing door open -> Escape"
+    ],
+    "photo_count": 14,
+    "photo_manifest": [
+      "r76_room_main.jpg",
+      "r76_room_cooled.jpg",
+      "r76_tray_full.jpg",
+      "r76_tray_empty.jpg",
+      "r76_cryo_idle.jpg",
+      "r76_cryo_locked.jpg",
+      "r76_cryo_empty.jpg",
+      "r76_coil_dead.jpg",
+      "r76_coil_fuse_in.jpg",
+      "r76_coil_zeroed.jpg",
+      "r76_coil_empty.jpg",
+      "r76_door_sealed.jpg",
+      "r76_door_clamp_in.jpg",
+      "r76_door_open.jpg"
+    ]
+  },
+  {
+    "id": 77,
+    "act": 9,
+    "act_name": "Precision Science & High-Security Labs",
+    "difficulty_tier": "Master",
+    "difficulty_score": 89,
+    "title_en": "Minimalist Brutalist Concrete Museum Vault",
+    "title_zh": "极简粗野主义混凝土博物馆金库",
+    "setting_en": "Tadao Ando-style board-formed raw architectural concrete museum reserve vault cut by a razor-sharp diagonal skylight, featuring a 5×5 laser-mirror gallery floor, monolithic golden-ratio drafting plinth, and concealed flush acoustic concrete seam door",
+    "setting_zh": "安藤忠雄风格清水模板混凝土极简博物馆金库，斜向天窗切入锐利日光，内设5×5激光反射阵列、黄金分割建筑制图石台与隐形声学混凝土接缝暗门",
+    "lighting_mood": "Architectural silver daylight slash across smooth raw concrete → vivid crimson laser Z-beam contrasting against minimalist grey walls",
+    "wide_shot_initial": "r77_room_main.jpg (laser beam terminated at M1; minimalist concrete walls completely seamless)",
+    "wide_shot_changed": "r77_room_laser_active.jpg (continuous crimson laser path bouncing across all 4 pedestals onto gallery photodiode)",
+    "zoom_spots": [
+      "travertineBench",
+      "laserGrid",
+      "goldenPlinth",
+      "concreteSeam"
+    ],
+    "items": [
+      {
+        "id": "silverMirror",
+        "name_en": "Optical Corner Mirror",
+        "name_zh": "精密光学反射镜片",
+        "found_in": "travertineBench",
+        "used_on": "laserGrid"
+      },
+      {
+        "id": "resonatorRod",
+        "name_en": "Brass Acoustic Resonator Rod",
+        "name_zh": "黄铜声学共振棒",
+        "found_in": "laserGrid",
+        "used_on": "inspectMallet"
+      },
+      {
+        "id": "acousticMallet",
+        "name_en": "Rubber Acoustic Mallet",
+        "name_zh": "橡胶声学敲击槌",
+        "found_in": "goldenPlinth",
+        "used_on": "inspectMallet"
+      },
+      {
+        "id": "seamStriker",
+        "name_en": "Tuned Acoustic Seam-Striker",
+        "name_zh": "调谐声学接缝敲击器",
+        "found_in": "combine",
+        "used_on": "concreteSeam"
+      }
+    ],
+    "toolbox_combines": [
+      {
+        "item_a": "resonatorRod",
+        "item_b": "acousticMallet",
+        "result": "seamStriker",
+        "mechanic": "Inspect Brass Acoustic Resonator Rod in toolbox, manually select Rubber Acoustic Mallet, and tap striker collar to pair Tuned Acoustic Seam-Striker"
+      }
+    ],
+    "two_step_actions": [
+      {
+        "target": "5×5 museum laser-mirror pedestal M4",
+        "step1_state": "r77_laser_m4_in.jpg (Optical Corner Mirror clamped into empty pedestal M4 at E2)",
+        "step2_result": "r77_laser_solved.jpg (mirrors aligned /, /, \\, / guiding beam into target sensor C2 and lowering glass shield)"
+      },
+      {
+        "target": "flush acoustic concrete wall seam",
+        "step1_state": "r77_seam_struck.jpg (Tuned Acoustic Seam-Striker pressed & struck against concealed tie-hole node)",
+        "step2_result": "r77_seam_open.jpg (acoustic latch retracts internally, pivoting monolithic concrete wall slab wide open)"
+      }
+    ],
+    "core_puzzles": [
+      {
+        "name": "5×5 Laser-Grid Mirror Reflection Ray-Trace",
+        "type": "2D orthogonal optical ray tracing with obstacle pillars",
+        "clues": [
+          "5×5 floor grid (Cols A–E left-to-right, Rows 1–5 bottom-to-top): Emitter at (A,3) fires East; concrete pillars block (D,3) and (D,1)",
+          "Four rotatable 45° mirror pedestals sit at M1(B,3), M2(B,5), M3(E,5), and M4(E,2) (missing mirror); target photodiode at (C,2) faces East (must be struck traveling West)"
+        ],
+        "deduction_steps": "Beam from (A,3) East hits M1(B,3): pillar at (D,3) blocks straight travel and South dead-ends at bottom wall, so M1 MUST be '/' (East->North) to M2(B,5). M2 MUST be '/' (North->East) to M3(E,5). M3 MUST be '\\' (East->South) to M4(E,2). M4 (with mounted Silver Mirror) MUST be '/' (South->West) striking target sensor (C,2). Verified unique across all 16 mirror combinations: /, /, \\, /.",
+        "exact_solution": "M1:/ , M2:/ , M3:\\ , M4:/"
+      },
+      {
+        "name": "Architectural Golden-Section Proportion Cut",
+        "type": "Golden ratio identity 1/φ = φ - 1 = 0.618 division",
+        "clues": [
+          "Architect's monolithic drafting slab blueprint: Main Concrete Wall Height H = 500 cm partitioned at the exact Golden Cut into Major A + Minor B (A/B = φ)",
+          "Engraved bronze scale ruler states identity: 1/φ = φ - 1 = 0.618, where Major Section A = H × (φ - 1) and Minor Section B = H - A"
+        ],
+        "deduction_steps": "Major Section A = 500 × 0.618 = 309 cm (exact integer). Minor Section B = 500 - 309 = 191 cm. Setting the dual 3-digit architectural vernier sliders to Major 309 and Minor 191 unlocks the drafting plinth.",
+        "exact_solution": "309 / 191"
+      },
+      {
+        "name": "Acoustic Concrete Seam Resonance Meta-Lock",
+        "type": "Dual-system acoustic key pairing",
+        "clues": [
+          "Completed laser grid drops display shield yielding Brass Acoustic Resonator Rod",
+          "Golden-section vernier plinth (309/191) opens drawer containing Rubber Acoustic Mallet"
+        ],
+        "deduction_steps": "Pair Resonator Rod + Acoustic Mallet manually in toolbox, press against flush concrete tie-hole seam, and strike to pivot monolith open.",
+        "exact_solution": "seamStriker -> Press Tie-Hole -> Pivot Concrete Monolith"
+      }
+    ],
+    "walkthrough_order": [
+      "Travertine Bench -> Collect Optical Corner Mirror + note floor coordinates",
+      "Laser Grid -> 2-step clamp Corner Mirror at M4(E,2) -> orient mirrors /, /, \\, / (laser grid activates in wide shot) -> collect Brass Resonator Rod",
+      "Golden Plinth -> Compute 500×0.618 = 309 cm & 500-309 = 191 cm -> set vernier 309/191 -> collect Rubber Acoustic Mallet",
+      "Toolbox Combine -> Inspect Resonator Rod + manually select Acoustic Mallet -> Tuned Acoustic Seam-Striker",
+      "Concrete Seam -> 2-step strike flush tie-hole node -> pivot brutalist monolith door open -> Escape"
+    ],
+    "photo_count": 14,
+    "photo_manifest": [
+      "r77_room_main.jpg",
+      "r77_room_laser_active.jpg",
+      "r77_bench_full.jpg",
+      "r77_bench_empty.jpg",
+      "r77_laser_idle.jpg",
+      "r77_laser_m4_in.jpg",
+      "r77_laser_solved.jpg",
+      "r77_laser_empty.jpg",
+      "r77_plinth_locked.jpg",
+      "r77_plinth_open.jpg",
+      "r77_plinth_empty.jpg",
+      "r77_seam_closed.jpg",
+      "r77_seam_struck.jpg",
+      "r77_seam_open.jpg"
+    ]
+  },
+  {
+    "id": 78,
+    "act": 9,
+    "act_name": "Precision Science & High-Security Labs",
+    "difficulty_tier": "Master",
+    "difficulty_score": 89,
+    "title_en": "Acoustic Anechoic Sound Chamber",
+    "title_zh": "全消声声学实验室",
+    "setting_en": "Suspended steel wire-mesh floor floating inside a 6-sided charcoal fiberglass acoustic-wedge anechoic test chamber with glass Kundt's standing-wave resonance tube, SPL attenuation console, and concealed wedge-panel door",
+    "setting_zh": "六面铺满炭黑玻璃棉吸音尖劈的全消声声学测试室，中央悬空钢丝网格地板，配昆特驻波玻璃共振管、分贝衰减分析台与隐藏尖劈门",
+    "lighting_mood": "Crisp directional overhead studio spots casting sharp geometric shadows across dark acoustic wedges → glowing cyan oscilloscope harmonic wave",
+    "wide_shot_initial": "r78_room_main.jpg (oscilloscope trace flat, glass resonance tube dormant, charcoal wedges seamless)",
+    "wide_shot_changed": "r78_room_resonant.jpg (oscilloscope glowing with clean triple harmonic wave; subtle green seam LED lighting concealed wedge door)",
+    "zoom_spots": [
+      "micCase",
+      "resonanceTube",
+      "dbConsole",
+      "wedgeDoor"
+    ],
+    "items": [
+      {
+        "id": "laserVernier",
+        "name_en": "Laser Distance Vernier",
+        "name_zh": "激光测距游标尺",
+        "found_in": "micCase",
+        "used_on": "resonanceTube"
+      },
+      {
+        "id": "torxKey",
+        "name_en": "Hex Torx Latch Key",
+        "name_zh": "梅花内六角门锁芯杆",
+        "found_in": "resonanceTube",
+        "used_on": "inspectLatch"
+      },
+      {
+        "id": "latchGrip",
+        "name_en": "Knurled Latch T-Grip",
+        "name_zh": "滚花T形锁柄",
+        "found_in": "dbConsole",
+        "used_on": "inspectLatch"
+      },
+      {
+        "id": "wedgeDriver",
+        "name_en": "Anechoic Wedge Latch Driver",
+        "name_zh": "消声尖劈暗门扳手",
+        "found_in": "combine",
+        "used_on": "wedgeDoor"
+      }
+    ],
+    "toolbox_combines": [
+      {
+        "item_a": "latchGrip",
+        "item_b": "torxKey",
+        "result": "wedgeDriver",
+        "mechanic": "Inspect Knurled Latch T-Grip in toolbox, manually select Hex Torx Latch Key, and tap magnetic chuck to lock Anechoic Wedge Latch Driver"
+      }
+    ],
+    "two_step_actions": [
+      {
+        "target": "Kundt's closed-open glass resonance tube",
+        "step1_state": "r78_tube_vernier_in.jpg (Laser Distance Vernier clipped onto tube end-cap, measuring L = 0.85 m closed-open)",
+        "step2_result": "r78_tube_resonant.jpg (synthesizer dialed to odd harmonics 100/300/500 Hz, forming sharp standing-wave dust nodes)"
+      },
+      {
+        "target": "concealed acoustic wedge-panel latch",
+        "step1_state": "r78_wedge_driver_in.jpg (Anechoic Wedge Latch Driver inserted deep between charcoal fiberglass wedges)",
+        "step2_result": "r78_wedge_open.jpg (driver turned 90°, swinging heavy steel acoustic wedge door outward)"
+      }
+    ],
+    "core_puzzles": [
+      {
+        "name": "Closed-Open Pipe Standing-Wave Odd Harmonics",
+        "type": "Acoustic boundary-condition resonance physics f_n = n·v/(4L)",
+        "clues": [
+          "Laser Vernier measures glass Kundt's tube length L = 0.85 m with one closed brass piston end and one open horn end",
+          "Calibration plaque: Speed of sound in dry chamber air v = 340 m/s; dial the first 3 resonant frequencies (fundamental + 1st & 2nd overtones)"
+        ],
+        "deduction_steps": "A closed-open pipe enforces a displacement node at the piston and antinode at the open horn, allowing ONLY odd harmonics n = 1, 3, 5: f_n = n * v / (4L). Fundamental f1 = 340 / (4 * 0.85) = 340 / 3.4 = 100 Hz. 1st overtone f3 = 3 * 100 = 300 Hz. 2nd overtone f5 = 5 * 100 = 500 Hz (even harmonics 200/400 Hz are physically forbidden).",
+        "exact_solution": "100 / 300 / 500 Hz"
+      },
+      {
+        "name": "Free-Field Decibel Attenuation Subtraction",
+        "type": "Logarithmic incoherent source summation, inverse-square law, & baffle loss",
+        "clues": [
+          "ISO-3745 reference plate: Single reference speaker = 96 dB SPL at 1.0 m; adding a 2nd identical incoherent pink-noise speaker adds +3 dB; doubling free-field distance drops -6 dB",
+          "Wall acoustic baffles: Primary Wedge Array = -24 dB; Secondary Helmholtz Resonator = -15 dB",
+          "Security relay code = 2-digit SPL at Mic A (2.0 m, twin speakers ON, no baffles) + 2-digit SPL at Mic B (4.0 m, twin speakers ON, behind both baffles)"
+        ],
+        "deduction_steps": "Twin incoherent speakers at 1.0 m = 96 + 3 = 99 dB. Mic A (2.0 m = 1 doubling = -6 dB) = 99 - 6 = 93 dB. Mic B (4.0 m = 2 doublings = -12 dB, minus 24 dB wedges, minus 15 dB resonator) = 99 - 12 - 24 - 15 = 48 dB. Exact 4-digit attenuation code = 9348.",
+        "exact_solution": "9348"
+      },
+      {
+        "name": "Concealed Acoustic Wedge-Panel Meta-Lock",
+        "type": "Dual-system tool assembly",
+        "clues": [
+          "Resonant Kundt's tube (100/300/500 Hz) ejects Hex Torx Latch Key",
+          "dB attenuation console (9348) unlocks drawer holding Knurled Latch T-Grip"
+        ],
+        "deduction_steps": "Combine T-Grip + Torx Key manually into Anechoic Wedge Latch Driver, insert into concealed wedge seam, and twist 90°.",
+        "exact_solution": "wedgeDriver -> Insert Seam -> Pivot Wedge Door"
+      }
+    ],
+    "walkthrough_order": [
+      "Mic Flight Case -> Collect Laser Distance Vernier + note ISO-3745 dB rules",
+      "Resonance Tube -> 2-step clip Laser Vernier (0.85 m closed-open) -> set odd harmonics 100/300/500 Hz (oscilloscope lights in wide shot) -> collect Hex Torx Key",
+      "dB Console -> Compute twin speakers (99 dB), Mic A (93 dB), Mic B (48 dB) -> enter 9348 -> collect Knurled Latch T-Grip",
+      "Toolbox Combine -> Inspect Latch T-Grip + manually select Torx Key -> Anechoic Wedge Latch Driver",
+      "Wedge Door -> 2-step insert Wedge Driver between wedges -> turn 90° to swing soundproof door open -> Escape"
+    ],
+    "photo_count": 14,
+    "photo_manifest": [
+      "r78_room_main.jpg",
+      "r78_room_resonant.jpg",
+      "r78_case_full.jpg",
+      "r78_case_empty.jpg",
+      "r78_tube_idle.jpg",
+      "r78_tube_vernier_in.jpg",
+      "r78_tube_resonant.jpg",
+      "r78_tube_empty.jpg",
+      "r78_db_locked.jpg",
+      "r78_db_open.jpg",
+      "r78_db_empty.jpg",
+      "r78_wedge_closed.jpg",
+      "r78_wedge_driver_in.jpg",
+      "r78_wedge_open.jpg"
+    ]
+  },
+  {
+    "id": 79,
+    "act": 9,
+    "act_name": "Precision Science & High-Security Labs",
+    "difficulty_tier": "Master",
+    "difficulty_score": 90,
+    "title_en": "Robotic Clockwork Automaton Gallery",
+    "title_zh": "机械发条自动人偶陈列室",
+    "setting_en": "Neo-Baroque Swiss horological museum gallery fusing antique brass clockwork automata with CNC titanium micro-actuators, centered on a seated writing automaton, exposed compound gear-linkage rig, porcelain bust plinth, and mahogany-steel vault door",
+    "setting_zh": "新巴洛克风格瑞士钟表机械陈列室，融合古典黄铜自动人偶与钛合金精密传动机构，内设执笔写字人偶、外露复合齿轮臂机构、瓷质半身像基座与红木精钢金库门",
+    "lighting_mood": "Museum warm brass vitrine spotlights over dark velvet → dramatic spotlight shifting onto unlocked Porcelain Bust once automaton signs",
+    "wide_shot_initial": "r79_room_main.jpg (writing automaton frozen with blank parchment; porcelain bust collar sealed)",
+    "wide_shot_changed": "r79_room_automaton_awake.jpg (automaton quill lowered over signed Roman parchment; warm spotlight illuminating Porcelain Bust)",
+    "zoom_spots": [
+      "watchDrawer",
+      "camBox",
+      "gearRig",
+      "porcelainBust",
+      "galleryDoor"
+    ],
+    "items": [
+      {
+        "id": "arborKey",
+        "name_en": "Brass Winding Arbor Key",
+        "name_zh": "黄铜上链发条匙",
+        "found_in": "watchDrawer",
+        "used_on": "camBox"
+      },
+      {
+        "id": "keyBow",
+        "name_en": "Filigree Brass Key Bow",
+        "name_zh": "镂空黄铜钥匙握柄",
+        "found_in": "camBox",
+        "used_on": "inspectBustKey"
+      },
+      {
+        "id": "bustKeyBlade",
+        "name_en": "Porcelain Bust Secret Key Blade",
+        "name_zh": "瓷像暗藏钥匙齿杆",
+        "found_in": "porcelainBust",
+        "used_on": "inspectBustKey"
+      },
+      {
+        "id": "galleryKey",
+        "name_en": "Automaton Gallery Master Key",
+        "name_zh": "陈列室主金库钥匙",
+        "found_in": "combine",
+        "used_on": "galleryDoor"
+      }
+    ],
+    "toolbox_combines": [
+      {
+        "item_a": "bustKeyBlade",
+        "item_b": "keyBow",
+        "result": "galleryKey",
+        "mechanic": "Inspect Porcelain Bust Secret Key Blade in toolbox, manually select Filigree Brass Key Bow, and tap bayonet collar to forge Automaton Gallery Master Key"
+      }
+    ],
+    "two_step_actions": [
+      {
+        "target": "writing automaton cam-disc mainspring",
+        "step1_state": "r79_cam_key_in.jpg (Brass Winding Arbor Key seated in mainspring arbor port)",
+        "step2_result": "r79_cam_running.jpg (cams indexed to 300°/150°/135°/060°; automaton signs VI·IV·IX and pops desk drawer)"
+      },
+      {
+        "target": "mahogany-and-steel gallery vault door",
+        "step1_state": "r79_door_key_in.jpg (Automaton Gallery Master Key inserted into double-throw brass mortise)",
+        "step2_result": "r79_door_open.jpg (double-throw bolt turned 720°, swinging ornate gallery vault wide)"
+      }
+    ],
+    "core_puzzles": [
+      {
+        "name": "Automaton Eccentric Cam-Disc Angular Phase Sequence",
+        "type": "Modular circular phase synchronization under clockwise rotation",
+        "clues": [
+          "Stationary follower pin sits at 12 o'clock (0°); main shaft turns CLOCKWISE so each cam's lobe triggers when (index_angle + lobe_offset + shaft_rotation) ≡ 0° (mod 360°)",
+          "Watchmaker's folio requires 4 sequential beats at shaft rotations: Cam A = 0°, Cam B = 90°, Cam C = 180°, Cam D = 270°",
+          "Stamped lobe offsets ahead (CW) of each cam's index arrow: Cam A = +60°, Cam B = +120°, Cam C = +45°, Cam D = +30°"
+        ],
+        "deduction_steps": "Solve index = (360° - fire_angle - offset) mod 360°: Cam A = (360 - 0 - 60) = 300°; Cam B = (360 - 90 - 120) = 150°; Cam C = (360 - 180 - 45) = 135°; Cam D = (360 - 270 - 30) = 060°. Running the wound automaton writes Roman code VI · IV · IX (649) and opens its desk drawer holding the Brass Key Bow.",
+        "exact_solution": "300° / 150° / 135° / 060° -> VI·IV·IX (649)"
+      },
+      {
+        "name": "Mechanical Arm Compound Gear-Linkage Ratio",
+        "type": "Compound gear train RPM & rotational direction parity",
+        "clues": [
+          "Fixed Input Gear G1 = 36 teeth rotating 10 RPM CW; Fixed Output Gear G4 = 27 teeth must turn at exactly 20 RPM in the SAME direction (CW)",
+          "Center coaxial shaft holds empty Driven Slot G2 (meshes with G1) rigidly compounded with empty Driver Slot G3 (meshes with G4); spare tray holds 4 gears: 12T, 16T, 20T, 24T"
+        ],
+        "deduction_steps": "Two external meshes reverse direction twice (CW -> CCW -> CW). Speed equation: 10 * (36 / Z2) * (Z3 / 27) = 20 -> Z3 / Z2 = (20 * 27) / (10 * 36) = 540 / 360 = 3/2 = 1.5. Testing all distinct pairs from {12, 16, 20, 24}, ONLY Z2 = 16T and Z3 = 24T satisfies 24 / 16 = 1.5 (giving 22.5 RPM CCW on center shaft and 20.0 RPM CW on output). Releases the mechanical collar clamp on the Porcelain Bust.",
+        "exact_solution": "G2 = 16T, G3 = 24T"
+      },
+      {
+        "name": "Porcelain Bust Secret Key Meta-Lock",
+        "type": "Dual-system mechanical release + cipher collar + key assembly",
+        "clues": [
+          "Solved gear-linkage frees the Porcelain Bust's hinged neck ring; automaton's signed parchment supplies collar code VI·IV·IX (649) plus Brass Key Bow",
+          "Dialing 649 on the freed porcelain collar tilts open the crown revealing the Secret Key Blade"
+        ],
+        "deduction_steps": "Enter 649 on unlocked Porcelain Bust neck ring to obtain Secret Key Blade, combine manually with Brass Key Bow, and unlock the gallery vault door.",
+        "exact_solution": "649 -> bustKeyBlade + keyBow = galleryKey"
+      }
+    ],
+    "walkthrough_order": [
+      "Watchmaker Drawer -> Collect Brass Winding Arbor Key + read cam folio & gear target",
+      "Automaton Cam Box -> 2-step wind with Arbor Key -> index cams 300°/150°/135°/060° (automaton wakes in wide shot) -> read VI·IV·IX (649) & collect Filigree Key Bow",
+      "Gear-Linkage Rig -> Compute Z3/Z2 = 1.5 -> mount unique pair G2=16T & G3=24T -> unlock Porcelain Bust collar clamp",
+      "Porcelain Bust -> Enter 649 on freed neck ring -> open porcelain crown -> collect Secret Key Blade",
+      "Toolbox Combine -> Inspect Secret Key Blade + manually select Key Bow -> Automaton Gallery Master Key",
+      "Gallery Door -> 2-step insert Master Key -> turn mortise bolt -> Escape"
+    ],
+    "photo_count": 15,
+    "photo_manifest": [
+      "r79_room_main.jpg",
+      "r79_room_automaton_awake.jpg",
+      "r79_drawer_full.jpg",
+      "r79_drawer_empty.jpg",
+      "r79_cam_idle.jpg",
+      "r79_cam_key_in.jpg",
+      "r79_cam_running.jpg",
+      "r79_cam_empty.jpg",
+      "r79_gear_idle.jpg",
+      "r79_gear_solved.jpg",
+      "r79_bust_open.jpg",
+      "r79_bust_empty.jpg",
+      "r79_door_closed.jpg",
+      "r79_door_key_in.jpg",
+      "r79_door_open.jpg"
+    ]
+  },
+  {
+    "id": 80,
+    "act": 9,
+    "act_name": "Precision Science & High-Security Labs",
+    "difficulty_tier": "Master",
+    "difficulty_score": 90,
+    "title_en": "High-Altitude Solar Telescope Dome",
+    "title_zh": "高海拔太阳望远镜圆顶室",
+    "setting_en": "4,200 m Atacama-style brushed-aluminum solar observatory dome with giant precision heliostat mirror mount, high-dispersion Fraunhofer solar spectrograph bench, and motorized dome shutter interlock hatch",
+    "setting_zh": "海拔4200米高原拉丝铝太阳望远镜圆顶室，配备巨型定日镜跟踪架、高色散夫琅禾费太阳光谱仪工作台与电动圆顶天窗安全联锁舱门",
+    "lighting_mood": "Crisp high-altitude silver-blue skylight through narrow dome slit → dazzling golden collimated sunbeam slicing across the dome into the spectrograph",
+    "wide_shot_initial": "r80_room_main.jpg (heliostat parked off-axis; spectrograph room dim; dome shutter hatch locked)",
+    "wide_shot_changed": "r80_room_sunbeam.jpg (collimated shaft of golden sunlight firing straight down coudé axis into glowing rainbow spectrograph)",
+    "zoom_spots": [
+      "ephemerisLocker",
+      "heliostat",
+      "spectroBench",
+      "domeShutter"
+    ],
+    "items": [
+      {
+        "id": "vernierHandle",
+        "name_en": "Micrometer Vernier Handle",
+        "name_zh": "微米游标调角手柄",
+        "found_in": "ephemerisLocker",
+        "used_on": "heliostat"
+      },
+      {
+        "id": "interlockCore",
+        "name_en": "Shutter Interlock Fuse-Key",
+        "name_zh": "圆顶联锁保险芯钥匙",
+        "found_in": "heliostat",
+        "used_on": "inspectInterlock"
+      },
+      {
+        "id": "interlockSleeve",
+        "name_en": "Interlock Master Sleeve",
+        "name_zh": "联锁主套筒",
+        "found_in": "spectroBench",
+        "used_on": "inspectInterlock"
+      },
+      {
+        "id": "domeKey",
+        "name_en": "Dual-Pin Dome Interlock Key",
+        "name_zh": "双销圆顶联锁总钥匙",
+        "found_in": "combine",
+        "used_on": "domeShutter"
+      }
+    ],
+    "toolbox_combines": [
+      {
+        "item_a": "interlockSleeve",
+        "item_b": "interlockCore",
+        "result": "domeKey",
+        "mechanic": "Inspect Interlock Master Sleeve in toolbox, manually select Shutter Interlock Fuse-Key, and tap alignment detent to lock Dual-Pin Dome Interlock Key"
+      }
+    ],
+    "two_step_actions": [
+      {
+        "target": "heliostat dual-axis drive gear",
+        "step1_state": "r80_helio_handle_in.jpg (Micrometer Vernier Handle fitted onto brass heliostat drive arbor)",
+        "step2_result": "r80_helio_locked.jpg (mirror normal locked to Az 147° / El 23°, firing collimated sunbeam down South coudé axis)"
+      },
+      {
+        "target": "motorized dome shutter safety interlock",
+        "step1_state": "r80_shutter_key_in.jpg (Dual-Pin Dome Interlock Key seated in motorized shutter override panel)",
+        "step2_result": "r80_shutter_open.jpg (manual safety crank thrown, parting curved aluminum dome escape hatch onto sunlit catwalk)"
+      }
+    ],
+    "core_puzzles": [
+      {
+        "name": "Heliostat Reflection Bisector Tracking",
+        "type": "3D Law of Reflection angle-bisector solar ephemeris geometry",
+        "clues": [
+          "Observatory Ephemeris Console (10:00 Local Solar Time): Solar Azimuth A_sun = 114°, Solar Elevation E_sun = 46°",
+          "Fixed South Coudé optical tunnel axis lies horizontally due South: Azimuth = 180°, Elevation = 0°",
+          "Heliostat mirror normal must bisect incoming sun vector and fixed target axis: Normal = (Sun + Target) / 2"
+        ],
+        "deduction_steps": "Mirror Normal Azimuth = (114° + 180°) / 2 = 294° / 2 = 147° (incident & reflected angles both 33°). Mirror Normal Elevation = (46° + 0°) / 2 = 23° (reflects 46° beam exactly horizontal to 0°). Locking 147° / 23° fires sunlight into the coudé shaft.",
+        "exact_solution": "Azimuth 147° / Elevation 23°"
+      },
+      {
+        "name": "Spectral Fraunhofer Absorption Line Ordering",
+        "type": "Astrophysical optical spectroscopy wavelength sorting & spectral span",
+        "clues": [
+          "Spectrograph chart lists 5 canonical solar Fraunhofer absorption lines shuffled by atomic species: C (H-α, 656 nm), F (H-β, 486 nm), D (Na, 589 nm), K (Ca II, 393 nm), G (Fe/Ca, 431 nm)",
+          "Grating plate runs strictly shortest wavelength (Violet) to longest wavelength (Red) and requires magnetic line ordering plus total spectral span (λ_max - λ_min in nm)"
+        ],
+        "deduction_steps": "Sort strictly ascending in wavelength: K (393 nm) < G (431 nm) < F (486 nm) < D (589 nm) < C (656 nm) -> order K - G - F - D - C. Total span = 656 - 393 = 263 nm.",
+        "exact_solution": "K - G - F - D - C & 263"
+      },
+      {
+        "name": "Dome Shutter Safety Interlock Meta-Lock",
+        "type": "Dual-system key assembly",
+        "clues": [
+          "Aligned heliostat (147°/23°) releases Shutter Interlock Fuse-Key",
+          "Calibrated Fraunhofer spectrograph (K-G-F-D-C / 263) unlocks Interlock Master Sleeve"
+        ],
+        "deduction_steps": "Combine Interlock Master Sleeve + Fuse-Key manually in toolbox, insert into shutter interlock, and throw escape crank.",
+        "exact_solution": "domeKey -> Insert Interlock -> Part Dome Hatch"
+      }
+    ],
+    "walkthrough_order": [
+      "Ephemeris Locker -> Collect Micrometer Vernier Handle + note Solar Az 114° / El 46°",
+      "Heliostat Mount -> 2-step attach Vernier Handle -> calculate normal bisector 147° / 23° (sunbeam illuminates dome in wide shot) -> collect Shutter Interlock Fuse-Key",
+      "Spectrograph Bench -> Order Fraunhofer wavelengths Violet->Red (K-G-F-D-C) & span 656-393 = 263 nm -> collect Interlock Master Sleeve",
+      "Toolbox Combine -> Inspect Master Sleeve + manually select Fuse-Key -> Dual-Pin Dome Interlock Key",
+      "Dome Shutter -> 2-step insert Dome Key -> throw manual crank to open sunlit catwalk -> Escape"
+    ],
+    "photo_count": 14,
+    "photo_manifest": [
+      "r80_room_main.jpg",
+      "r80_room_sunbeam.jpg",
+      "r80_locker_full.jpg",
+      "r80_locker_empty.jpg",
+      "r80_helio_idle.jpg",
+      "r80_helio_handle_in.jpg",
+      "r80_helio_locked.jpg",
+      "r80_helio_empty.jpg",
+      "r80_spectro_idle.jpg",
+      "r80_spectro_open.jpg",
+      "r80_spectro_empty.jpg",
+      "r80_shutter_closed.jpg",
+      "r80_shutter_key_in.jpg",
+      "r80_shutter_open.jpg"
+    ]
+  },
+  {
+    "id": 81,
+    "act": 9,
+    "act_name": "Precision Science & High-Security Labs",
+    "difficulty_tier": "Master",
+    "difficulty_score": 91,
+    "title_en": "Autonomous Hydroponics Bio-Dome",
+    "title_zh": "自动水培生态穹顶",
+    "setting_en": "Geodesic glass-and-aluminum automated vertical-farming bio-dome lined with hydroponic basil and lettuce towers, glass peristaltic pH/EC dosing manifolds, RGB LED spectrum canopy, and pressurized quarantine airlock",
+    "setting_zh": "网格玻璃与铝合金结构全自动垂直水培生态穹顶，排布多层水培蔬果塔、玻璃蠕动泵酸碱电导配液架、RGB植物光谱灯阵与正压隔离气闸门",
+    "lighting_mood": "Saturated magenta (R+B) hydroponic grow-lamp glare → clean balanced white daylight illumination across lush green vertical foliage",
+    "wide_shot_initial": "r81_room_main.jpg (bio-dome bathed in dense magenta grow light; quarantine airlock seal locked red)",
+    "wide_shot_changed": "r81_room_daylight.jpg (overhead LED canopy shifted to clean full-spectrum white daylight; green purge beacon glowing on airlock)",
+    "zoom_spots": [
+      "seedlingTray",
+      "nutrientRack",
+      "spectrumPanel",
+      "airlock"
+    ],
+    "items": [
+      {
+        "id": "breakerTool",
+        "name_en": "Insulated Breaker Tool",
+        "name_zh": "绝缘断路器拨具",
+        "found_in": "seedlingTray",
+        "used_on": "spectrumPanel"
+      },
+      {
+        "id": "purgePin",
+        "name_en": "Airlock Purge Solenoid Pin",
+        "name_zh": "气闸吹扫电磁插销",
+        "found_in": "nutrientRack",
+        "used_on": "inspectPurge"
+      },
+      {
+        "id": "purgeHandle",
+        "name_en": "Pneumatic Purge Handle",
+        "name_zh": "气动吹扫拉柄",
+        "found_in": "spectrumPanel",
+        "used_on": "inspectPurge"
+      },
+      {
+        "id": "purgeLever",
+        "name_en": "Armed Airlock Purge Lever",
+        "name_zh": "武装气闸吹扫拉杆",
+        "found_in": "combine",
+        "used_on": "airlock"
+      }
+    ],
+    "toolbox_combines": [
+      {
+        "item_a": "purgeHandle",
+        "item_b": "purgePin",
+        "result": "purgeLever",
+        "mechanic": "Inspect Pneumatic Purge Handle in toolbox, manually select Airlock Purge Solenoid Pin, and tap safety yoke to arm Airlock Purge Lever"
+      }
+    ],
+    "two_step_actions": [
+      {
+        "target": "RGB canopy grow-spectrum breaker bank",
+        "step1_state": "r81_spectrum_tool_in.jpg (Insulated Breaker Tool engaging RGB channel isolator switch)",
+        "step2_result": "r81_spectrum_decoded.jpg (cycling pure Red, Green, Blue channels reveals 3528 on CMY wall chart and unlocks handle box)"
+      },
+      {
+        "target": "quarantine bio-dome airlock purge gate",
+        "step1_state": "r81_airlock_lever_in.jpg (Armed Airlock Purge Lever slotted into manual pressure-equalizer gate)",
+        "step2_result": "r81_airlock_open.jpg (purge lever pulled down, venting positive pressure and sliding glass quarantine doors open)"
+      }
+    ],
+    "core_puzzles": [
+      {
+        "name": "pH / EC Hydroponic Nutrient Balance System",
+        "type": "2×2 simultaneous linear chemical dosing equations",
+        "clues": [
+          "100 L reservoir sensor: Initial pH = 7.4, Initial EC = 0.6 mS/cm; Required cultivar balance: Target pH = 6.0, Target EC = 2.4 mS/cm",
+          "Concentrate data sheet: 1 dose of Pump A (Phosphoric Bloom) shifts pH by -0.30 and EC by +0.10 mS/cm; 1 dose of Pump B (Calcium-Nitrate Grow) shifts pH by +0.10 and EC by +0.30 mS/cm"
+        ],
+        "deduction_steps": "Set up 2×2 system for doses (A, B): (1) -0.30A + 0.10B = -1.40 -> -3A + B = -14 -> B = 3A - 14. (2) 0.10A + 0.30B = +1.80 -> A + 3B = 18. Substitute: A + 3(3A - 14) = 18 -> 10A = 60 -> A = 6 doses, B = 3(6) - 14 = 4 doses. Check: pH = 7.4 - 1.8 + 0.4 = 6.0; EC = 0.6 + 0.6 + 1.2 = 2.4. Unique (det = -10 ≠ 0).",
+        "exact_solution": "Pump A = 6 doses, Pump B = 4 doses"
+      },
+      {
+        "name": "RGB Grow-Spectrum Subtractive CMY Filter Reveal",
+        "type": "Additive RGB illumination vs. subtractive Cyan-Magenta-Yellow pigment absorption",
+        "clues": [
+          "Quarantine poster is camouflaged in dense overlapping Cyan, Magenta, and Yellow inks (Cyan absorbs Red, Magenta absorbs Green, Yellow absorbs Blue)",
+          "Isolating Pure RED light turns Cyan ink black revealing Slots 1 & 4: '3 _ _ 8'; Pure GREEN turns Magenta ink black revealing Slot 2: '_ 5 _ _'; Pure BLUE turns Yellow ink black revealing Slot 3: '_ _ 2 _'"
+        ],
+        "deduction_steps": "Combine the 4 decoded slots in positional order 1->4: Slot 1 (Cyan under R) = 3, Slot 2 (Magenta under G) = 5, Slot 3 (Yellow under B) = 2, Slot 4 (Cyan under R) = 8 -> exact keypad code 3528.",
+        "exact_solution": "3528"
+      },
+      {
+        "name": "Quarantine Bio-Dome Airlock Purge Meta-Lock",
+        "type": "Dual-system lever arming",
+        "clues": [
+          "Balanced nutrient reservoir (A=6, B=4) releases Airlock Purge Solenoid Pin",
+          "RGB keypad (3528) shifts canopy to daylight white & opens bay containing Pneumatic Purge Handle"
+        ],
+        "deduction_steps": "Pin Solenoid Pin into Pneumatic Purge Handle manually in toolbox, seat Armed Purge Lever in airlock gate, and pull to depressurize and exit.",
+        "exact_solution": "purgeLever -> Slot Gate -> Purge & Slide Open"
+      }
+    ],
+    "walkthrough_order": [
+      "Seedling Tray -> Collect Insulated Breaker Tool + note concentrate pH/EC sheet",
+      "Nutrient Rack -> Solve 2×2 system (-3A+B=-14, A+3B=18) -> dose A=6, B=4 -> collect Airlock Purge Solenoid Pin",
+      "Spectrum Panel -> 2-step engage Breaker Tool -> cycle Pure R, G, B -> read CMY slots 3528 (canopy shifts daylight in wide shot) -> collect Pneumatic Purge Handle",
+      "Toolbox Combine -> Inspect Purge Handle + manually select Solenoid Pin -> Armed Airlock Purge Lever",
+      "Quarantine Airlock -> 2-step slot Purge Lever -> pull down to purge & slide glass airlock open -> Escape"
+    ],
+    "photo_count": 14,
+    "photo_manifest": [
+      "r81_room_main.jpg",
+      "r81_room_daylight.jpg",
+      "r81_tray_full.jpg",
+      "r81_tray_empty.jpg",
+      "r81_nutrient_idle.jpg",
+      "r81_nutrient_open.jpg",
+      "r81_nutrient_empty.jpg",
+      "r81_spectrum_magenta.jpg",
+      "r81_spectrum_tool_in.jpg",
+      "r81_spectrum_decoded.jpg",
+      "r81_spectrum_empty.jpg",
+      "r81_airlock_sealed.jpg",
+      "r81_airlock_lever_in.jpg",
+      "r81_airlock_open.jpg"
+    ]
+  },
+  {
+    "id": 82,
+    "act": 9,
+    "act_name": "Precision Science & High-Security Labs",
+    "difficulty_tier": "Master",
+    "difficulty_score": 91,
+    "title_en": "Antwerp Biometric Diamond Bourse Room",
+    "title_zh": "安特卫普生物识别钻石交易所密室",
+    "setting_en": "Ultra-secure Hoveniersstraat Belgian diamond grading chamber paneled in dark mahogany with north-light grading lamp, black-velvet 4C sorting tray, digital carat micro-balance, armored GIA escrow safe, and twin-key biometric vault door",
+    "setting_zh": "比利时安特卫普霍文尼尔斯街高安防钻石分级交易密室，深色桃花心木护墙板，配北向标准分级灯、黑丝绒4C分级托盘、克拉精密微天平、GIA装甲托管保险箱与双钥匙生物识别金库门",
+    "lighting_mood": "Muted dark mahogany & warm table sconce → brilliant 5500K north-daylight diamond fire & emerald vault status halo",
+    "wide_shot_initial": "r82_room_main.jpg (north-daylight grading lamp off; armored twin-key vault door dark and sealed)",
+    "wide_shot_changed": "r82_room_lit.jpg (5500K grading lamp blazing over sparkling diamonds; green biometric halo glowing around twin vault cylinders)",
+    "zoom_spots": [
+      "gradingDesk",
+      "caratScale",
+      "velvetTray",
+      "escrowSafe",
+      "twinVault"
+    ],
+    "items": [
+      {
+        "id": "loupe20x",
+        "name_en": "20x Triplet Jeweler's Loupe",
+        "name_zh": "20倍三合宝石放大镜",
+        "found_in": "gradingDesk",
+        "used_on": "inspectParcel"
+      },
+      {
+        "id": "crownParcel",
+        "name_en": "Sealed Crown Diamond Parcel",
+        "name_zh": "封存冠级裸钻夹",
+        "found_in": "caratScale",
+        "used_on": "inspectParcel"
+      },
+      {
+        "id": "vaultKeyA",
+        "name_en": "Vault Key Alpha (Left)",
+        "name_zh": "金库左锁芯主钥匙",
+        "found_in": "velvetTray",
+        "used_on": "twinVault"
+      },
+      {
+        "id": "vaultKeyB",
+        "name_en": "Vault Key Beta (Right)",
+        "name_zh": "金库右锁芯主钥匙",
+        "found_in": "escrowSafe",
+        "used_on": "twinVault"
+      }
+    ],
+    "toolbox_combines": [
+      {
+        "item_a": "crownParcel",
+        "item_b": "loupe20x",
+        "result": "Reveal GIA-7492",
+        "mechanic": "Inspect Sealed Crown Diamond Parcel in toolbox, manually select 20x Triplet Jeweler's Loupe, and tap diamond girdle bezel to magnify laser inscription GIA-7492"
+      }
+    ],
+    "two_step_actions": [
+      {
+        "target": "biometric black-velvet 4C sorting tray",
+        "step1_state": "r82_tray_open.jpg (diamonds α,β,γ,δ seated in exact appraisal order δ-α-β-γ, triggering biometric pad release)",
+        "step2_result": "r82_tray_empty.jpg (Vault Key Alpha lifted from recessed velvet vault niche)"
+      },
+      {
+        "target": "Antwerp twin-key armored vault door",
+        "step1_state": "r82_vault_keys_in.jpg (Vault Key Alpha seated in left brass mortise cylinder and Vault Key Beta seated in right cylinder)",
+        "step2_result": "r82_vault_open.jpg (both keys turned simultaneously and heavy vault handle pulled open into Bourse atrium)"
+      }
+    ],
+    "core_puzzles": [
+      {
+        "name": "Diamond 4C Multi-Attribute Appraisal Matrix",
+        "type": "Weighted 4-attribute GIA valuation scoring defeating single-attribute carat bias",
+        "clues": [
+          "GIA Valuation Card on desk: Color (D=4, E=3, F=2); Clarity (FL=5, IF=4, VVS1=3, VS1=1); Cut (Ideal=4, Excellent=3, Very Good=2); Carat tier (≥2.25ct=4, 2.00–2.24ct=3, 1.75–1.99ct=2, <1.75ct=1)",
+          "Four loose stones on micro-balance & velvet tray: α (2.10 ct, E, VVS1, Ideal); β (1.85 ct, D, IF, Very Good); γ (2.40 ct, F, VS1, Excellent); δ (1.60 ct, D, FL, Ideal)"
+        ],
+        "deduction_steps": "Compute total 4C score per stone: α = 3+3+4+3 = 13; β = 4+4+2+2 = 12; γ = 2+1+3+4 = 10; δ = 4+5+4+1 = 14. Despite being lightest (1.60 ct), flawless ideal D-color δ outranks largest 2.40 ct γ. Strictly distinct descending order: δ (14) -> α (13) -> β (12) -> γ (10).",
+        "exact_solution": "δ - α - β - γ"
+      },
+      {
+        "name": "20x Loupe Girdle Laser-Inscription Micro-Read",
+        "type": "Manual optical magnification inspection with GIA digit checksum verification",
+        "clues": [
+          "Sealed Crown Diamond Parcel collected beside carat micro-balance appears unmarked to naked eye",
+          "GIA Certificate on escrow safe states: 'Escrow code = 4-digit girdle laser inscription; security checksum sum of digits = 22'"
+        ],
+        "deduction_steps": "Inspect Crown Diamond Parcel in toolbox and manually apply 20x Triplet Loupe to rotate across the girdle facets, reading micro-etched laser serial GIA-7492. Checksum verification: 7 + 4 + 9 + 2 = 22. Entering 7492 opens the armored GIA Escrow Safe.",
+        "exact_solution": "7492"
+      },
+      {
+        "name": "Antwerp Twin-Key Armored Vault Meta-Lock",
+        "type": "Dual-cylinder simultaneous custody unlock",
+        "clues": [
+          "Biometric 4C Velvet Tray (δ-α-β-γ) unlocks Vault Key Alpha (Left) & energizes grading lamp",
+          "GIA Escrow Safe (7492) unlocks Vault Key Beta (Right)"
+        ],
+        "deduction_steps": "Insert Vault Key Alpha into left cylinder and Vault Key Beta into right cylinder in Step 1, then rotate twin keys together to unbolt the armored Antwerp vault door in Step 2.",
+        "exact_solution": "vaultKeyA (Left) + vaultKeyB (Right) -> Simultaneous Turn"
+      }
+    ],
+    "walkthrough_order": [
+      "Grading Desk -> Collect 20x Triplet Jeweler's Loupe + read GIA 4C point ledger",
+      "Carat Scale -> Record stone carat weights (2.10/1.85/2.40/1.60 ct) & collect Sealed Crown Diamond Parcel",
+      "Velvet 4C Tray -> Score all 4 diamonds (δ=14, α=13, β=12, γ=10) -> sort δ-α-β-γ (grading lamp illuminates wide shot) -> collect Vault Key Alpha",
+      "Toolbox Combine -> Inspect Crown Diamond Parcel + manually select 20x Loupe -> read laser girdle GIA-7492 (checksum 22)",
+      "GIA Escrow Safe -> Enter 7492 -> open armored drawer -> collect Vault Key Beta",
+      "Twin-Key Vault -> 2-step insert Vault Key Alpha & Vault Key Beta -> turn twin keys simultaneously -> Escape"
+    ],
+    "photo_count": 15,
+    "photo_manifest": [
+      "r82_room_main.jpg",
+      "r82_room_lit.jpg",
+      "r82_desk_full.jpg",
+      "r82_desk_empty.jpg",
+      "r82_scale_full.jpg",
+      "r82_scale_empty.jpg",
+      "r82_tray_unsorted.jpg",
+      "r82_tray_open.jpg",
+      "r82_tray_empty.jpg",
+      "r82_escrow_locked.jpg",
+      "r82_escrow_open.jpg",
+      "r82_escrow_empty.jpg",
+      "r82_vault_closed.jpg",
+      "r82_vault_keys_in.jpg",
+      "r82_vault_open.jpg"
+    ]
+  }
+]

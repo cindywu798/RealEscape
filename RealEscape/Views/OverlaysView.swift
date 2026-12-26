@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 
 struct StageOverlaysView: View {
     @EnvironmentObject var store: RealEscapeStore
@@ -49,8 +50,16 @@ struct StageOverlaysView: View {
                         breakerPanelModal
                     case .starScope:
                         starScopeModal
+                    case .gearRatio:
+                        gearRatioModal
+                    case .mirrorClock:
+                        mirrorClockModal
                     case .easelGuide:
                         easelGuideModal
+                    case .pipeRouter:
+                        pipeRouterModal
+                    case .polybiusMatrix:
+                        polybiusMatrixModal
                     case .bullionMagnify:
                         bullionMagnifyModal
                     case .bankerScale:
@@ -324,7 +333,7 @@ struct StageOverlaysView: View {
         }
     }
 
-    // MARK: - 5. Room 06 First-Class Train Ticket + Manual Ticket Punch
+    // MARK: - 5. Room 06 First-Class Train Ticket + Manual Ticket Punch (HARDCORE Route Mask)
     private var inspectTicketModal: some View {
         let punched = store.flags.contains("r6_ticket_punched")
         let holdingPunch = store.selectedItem == "ticketPunch"
@@ -337,7 +346,7 @@ struct StageOverlaysView: View {
                         .tracking(2)
                         .foregroundColor(Color(red: 0.45, green: 0.25, blue: 0.12))
                     Spacer()
-                    Text(punched ? store.L("VALIDATED ★", "已打孔验票 ★") : store.L("UNPUNCHED", "未打孔"))
+                    Text(punched ? store.L("MASK PUNCHED ★", "已打孔显影 ★") : store.L("UNPUNCHED", "未打孔"))
                         .font(.system(size: 10, weight: .heavy))
                         .padding(.horizontal, 8).padding(.vertical, 3)
                         .background(punched ? Color.green.opacity(0.25) : Color.brown.opacity(0.18))
@@ -347,19 +356,19 @@ struct StageOverlaysView: View {
 
                 Divider().background(Color.brown.opacity(0.35))
 
-                HStack(spacing: 10) {
-                    ForEach([("VENICE", "5"), ("MILAN", "7"), ("ZURICH", "2"), ("VIENNA", "4")], id: \.0) { stop in
+                HStack(spacing: 8) {
+                    ForEach(["VENICE", "MILAN", "ZURICH", "VIENNA"], id: \.self) { stop in
                         VStack(spacing: 4) {
-                            Text(stop.0)
-                                .font(.system(size: 9.5, weight: .bold))
+                            Text(stop)
+                                .font(.system(size: 9, weight: .heavy))
                                 .foregroundColor(Color(red: 0.40, green: 0.24, blue: 0.12))
                             ZStack {
                                 Circle()
                                     .fill(punched ? Color(red: 0.14, green: 0.11, blue: 0.09) : Color.brown.opacity(0.14))
-                                    .frame(width: 42, height: 42)
+                                    .frame(width: 44, height: 44)
                                 if punched {
-                                    Text(stop.1)
-                                        .font(.system(size: 20, weight: .black, design: .monospaced))
+                                    Text("HH:M•")
+                                        .font(.system(size: 9.5, weight: .black, design: .monospaced))
                                         .foregroundColor(Color(red: 0.96, green: 0.82, blue: 0.44))
                                 } else {
                                     Text("•")
@@ -373,8 +382,8 @@ struct StageOverlaysView: View {
                 }
 
                 Text(punched
-                     ? store.L("Return Express punched code: 5 - 7 - 2 - 4", "返程特快打孔显影密码：5 - 7 - 2 - 4")
-                     : store.L("Punch this ticket with a Conductor's Ticket Punch to reveal the return route cipher!", "用列车长检票钳打孔即可显影返程特快保险盒密码！"))
+                     ? store.L("RETURN ORDER (Venice → Milan → Zurich → Vienna)\nExtract the MINUTES TENS-DIGIT of each station's arrival time!", "返程顺序（威尼斯 → 米兰 → 苏黎世 → 维也纳）\n读取每站到达时间的「分钟十位数字」作为 4 位密码！")
+                     : store.L("Punch this ticket with a Conductor's Ticket Punch to reveal the hidden cipher mask!", "用列车长检票钳打孔，显影隐藏的时刻表密码提取规则！"))
                     .font(.custom("Georgia", size: 12.5))
                     .foregroundColor(Color(red: 0.32, green: 0.20, blue: 0.10))
                     .multilineTextAlignment(.center)
@@ -394,10 +403,10 @@ struct StageOverlaysView: View {
             .onTapGesture { store.handleAction("punchTicket") }
 
             Text(
-                punched ? store.L("✓ Ticket punched! Enter 5724 on the Conductor's Bar Lockbox.", "✓ 车票已打孔！在红木吧台里的列车长密码盒输入 5724。")
+                punched ? store.L("✓ Mask punched! Cross-reference with the Alpine Window Timetable to compute the 4 digits.", "✓ 规则已显现！结合车窗时刻表算出各站到达时间，提取 4 位密码。")
                 : holdingPunch ? store.L("✋ Holding Ticket Punch — tap directly on the ticket above!", "✋ 已手持检票钳 — 直接点击上方车票打孔！")
                 : hasPunch ? store.L("Pick Ticket Punch from the right toolbox first, then tap the ticket!", "请先点右侧工具箱选中「列车检票钳」，再点击上方车票！")
-                : store.L("Find the Conductor's Ticket Punch near the window curtains first.", "先去拉开车窗绒布窗帘寻找列车长检票钳。")
+                : store.L("Find the Conductor's Ticket Punch behind the burgundy window curtains first.", "先去拉开车窗绒布窗帘寻找列车长检票钳。")
             )
             .font(.system(size: 12.5, weight: holdingPunch ? .bold : .regular))
             .foregroundColor(punched ? Color(red: 0.40, green: 0.90, blue: 0.58) : (holdingPunch ? Color(red: 0.95, green: 0.78, blue: 0.40) : .white.opacity(0.75)))
@@ -619,20 +628,124 @@ struct StageOverlaysView: View {
         }
     }
 
-    // MARK: - 11. Room 08 Unveiled Geometric Painting Close-Up Count
+    // MARK: - 11. Room 07 Interactive 3-Gear Meshing Ratio (6T → 8T → 12T)
+    private var gearRatioModal: some View {
+        let gears: [(teeth: Int, en: String, zh: String, sz: CGFloat)] = [
+            (12, "12T Large Wheel", "12 齿大主轮", 42),
+            (6, "6T Small Pinion", "6 齿小主动轮", 28),
+            (8, "8T Medium Idler", "8 齿中过渡轮", 35)
+        ]
+        return modalCard(title: "⚙️ \(store.L("Escapement Gear Train", "座钟擒纵齿轮传动组"))", maxWidth: 420) {
+            Text(store.L("Mount the 3 brass gears onto drive spindles 1 → 2 → 3 in ascending torque order (fewest teeth → most teeth).", "按扭矩传动比（齿数由少到多）将 3 枚黄铜齿轮依次装上 1 → 2 → 3 号主轴。"))
+                .font(.system(size: 12.5)).foregroundColor(.white.opacity(0.76)).multilineTextAlignment(.center)
+
+            HStack(spacing: 10) {
+                ForEach(0..<3, id: \.self) { idx in
+                    let val = idx < store.gearOrder.count ? "\(store.gearOrder[idx])T" : "—"
+                    Text("\(idx + 1): \(val)")
+                        .font(.system(size: 13, weight: .heavy, design: .monospaced))
+                        .foregroundColor(idx < store.gearOrder.count ? Color(red: 0.94, green: 0.77, blue: 0.36) : .white.opacity(0.4))
+                        .padding(.horizontal, 14).padding(.vertical, 6)
+                        .background(Color.white.opacity(0.07))
+                        .clipShape(Capsule())
+                }
+            }
+
+            HStack(spacing: 12) {
+                ForEach(gears, id: \.teeth) { g in
+                    let used = store.gearOrder.contains(g.teeth)
+                    Button { store.tapGear(g.teeth) } label: {
+                        VStack(spacing: 8) {
+                            Image(systemName: "gearshape.fill")
+                                .font(.system(size: g.sz))
+                                .foregroundColor(used ? Color.green : Color(red: 0.94, green: 0.77, blue: 0.36))
+                            Text("\(g.teeth)T")
+                                .font(.system(size: 15, weight: .black, design: .monospaced))
+                                .foregroundColor(.white)
+                            Text(store.L(g.en, g.zh))
+                                .font(.system(size: 10, weight: .medium))
+                                .foregroundColor(.white.opacity(0.68))
+                                .multilineTextAlignment(.center)
+                        }
+                        .frame(maxWidth: .infinity, minHeight: 112)
+                        .padding(8)
+                        .background(Color.white.opacity(used ? 0.04 : 0.08))
+                        .overlay(RoundedRectangle(cornerRadius: 12).stroke(used ? Color.green : Color(red: 0.90, green: 0.72, blue: 0.36).opacity(0.55), lineWidth: 1.5))
+                        .clipShape(RoundedRectangle(cornerRadius: 12))
+                    }
+                    .disabled(used)
+                }
+            }
+
+            HStack(spacing: 12) {
+                secondaryButton(store.L("Reset Gears", "重置齿轮")) { store.gearOrder = [] }
+                secondaryButton(store.L("Close", "关闭")) { store.closeOverlay() }
+            }
+        }
+    }
+
+    // MARK: - 12. Room 07 Horizontally Mirrored Clock Dial (Shows 08:25 → Un-mirrored 03:35 → -18m = 03:17)
+    private var mirrorClockModal: some View {
+        modalCard(title: "🕰️ \(store.L("Mirrored Pendulum Clock Face", "水平镜像古董座钟表盘"))", maxWidth: 400) {
+            ZStack {
+                Circle()
+                    .fill(RadialGradient(colors: [Color(red: 0.98, green: 0.95, blue: 0.87), Color(red: 0.86, green: 0.80, blue: 0.67)], center: .center, startRadius: 10, endRadius: 125))
+                    .overlay(Circle().stroke(Color(red: 0.65, green: 0.48, blue: 0.22), lineWidth: 8))
+
+                // 12 unmarked brass hour ticks (classic mirror-clock puzzle: no Arabic numerals!)
+                ForEach(0..<12, id: \.self) { h in
+                    Rectangle()
+                        .fill(Color(red: 0.20, green: 0.14, blue: 0.08))
+                        .frame(width: h % 3 == 0 ? 4 : 2, height: h % 3 == 0 ? 16 : 9)
+                        .offset(y: -96)
+                        .rotationEffect(.degrees(Double(h) * 30))
+                }
+
+                // Visually reads 08:25 (Hour hand at 8 + 25/60 = 252.5°, Minute hand at 25m = 150°)
+                // When horizontally reflected across 12-6 axis: real time = 03:35! Minus 18m fast drift = 03:17!
+                Rectangle()
+                    .fill(Color(red: 0.15, green: 0.11, blue: 0.07))
+                    .frame(width: 6, height: 56)
+                    .cornerRadius(3)
+                    .offset(y: -26)
+                    .rotationEffect(.degrees(252.5))
+
+                Rectangle()
+                    .fill(Color(red: 0.15, green: 0.11, blue: 0.07))
+                    .frame(width: 3.5, height: 82)
+                    .cornerRadius(2)
+                    .offset(y: -38)
+                    .rotationEffect(.degrees(150.0))
+
+                Circle()
+                    .fill(Color(red: 0.72, green: 0.54, blue: 0.22))
+                    .frame(width: 12, height: 12)
+            }
+            .frame(width: 224, height: 224)
+            .shadow(color: .black.opacity(0.6), radius: 14, y: 6)
+
+            Text(store.L("Viewed through the brass inspection mirror! Un-mirror the hands horizontally, then apply the Workbench Drift Log.", "这是透过黄铜检修镜看到的镜像表盘！请先做左右水平翻转还原真实读数，再结合工作台走时误差日志校准。"))
+                .font(.system(size: 12.5)).foregroundColor(.white.opacity(0.78)).multilineTextAlignment(.center)
+
+            primaryButton(store.L("Step Back", "收回检修镜")) { store.closeOverlay() }
+        }
+    }
+
+    // MARK: - 13. Room 08 Unveiled Unnumbered Geometric Canvas (3 Red, 4 Blue, 5 Yellow, 2 Black)
     private var easelGuideModal: some View {
         let cells: [Color] = [
-            .red, .yellow, .blue, .yellow,
-            .blue, .red, .yellow, .blue,
-            .yellow, .blue, .red, .yellow
-        ] // Exactly: 3 Red, 4 Blue, 5 Yellow!
+            Color(red: 0.85, green: 0.22, blue: 0.20), Color(red: 0.94, green: 0.78, blue: 0.18), Color(red: 0.18, green: 0.42, blue: 0.78), Color(red: 0.14, green: 0.14, blue: 0.16),
+            Color(red: 0.18, green: 0.42, blue: 0.78), Color(red: 0.94, green: 0.78, blue: 0.18), Color(red: 0.85, green: 0.22, blue: 0.20), Color(red: 0.94, green: 0.78, blue: 0.18),
+            Color(red: 0.94, green: 0.78, blue: 0.18), Color(red: 0.18, green: 0.42, blue: 0.78), Color(red: 0.14, green: 0.14, blue: 0.16), Color(red: 0.85, green: 0.22, blue: 0.20),
+            Color(red: 0.18, green: 0.42, blue: 0.78), Color(red: 0.94, green: 0.78, blue: 0.18), Color(red: 0.93, green: 0.90, blue: 0.84), Color(red: 0.93, green: 0.90, blue: 0.84)
+        ] // Exactly: 3 Red, 4 Blue, 5 Yellow, 2 Black (+ 2 blank cream canvas) -> Orange=8, Green=9, Purple=7, Slate=3 => 8973!
         return modalCard(title: "🎨 \(store.L("Unveiled Montmartre Canvas", "揭幕的蒙马特几何油画"))", maxWidth: 400) {
-            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 6), count: 4), spacing: 6) {
+            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 5), count: 4), spacing: 5) {
                 ForEach(0..<cells.count, id: \.self) { i in
-                    RoundedRectangle(cornerRadius: 6)
-                        .fill(cells[i].opacity(0.88))
-                        .frame(height: 54)
-                        .overlay(RoundedRectangle(cornerRadius: 6).stroke(Color.black.opacity(0.75), lineWidth: 2))
+                    RoundedRectangle(cornerRadius: 4)
+                        .fill(cells[i])
+                        .frame(height: 46)
+                        .overlay(RoundedRectangle(cornerRadius: 4).stroke(Color.black.opacity(0.85), lineWidth: 2.2))
                 }
             }
             .padding(10)
@@ -640,16 +753,107 @@ struct StageOverlaysView: View {
             .overlay(RoundedRectangle(cornerRadius: 10).stroke(Color(red: 0.45, green: 0.30, blue: 0.16), lineWidth: 6))
             .clipShape(RoundedRectangle(cornerRadius: 10))
 
-            Text(store.L("Count each primary color block carefully (Red, Blue, Yellow), then apply the Studio Color-Mixing Note!", "仔细数清红、蓝、黄三原色色块的数量，再结合画室调色公式算出橙、绿、紫、红四位密码！"))
+            Text(store.L("Count the painted Red, Blue, Yellow, and Black squares (ignore bare cream linen), then apply the Pigment Ledger!", "仔细数清红、蓝、黄、黑四色油彩方格的数量（忽略空白亚麻底布），再结合画车里的颜料调配手记计算！"))
                 .font(.system(size: 12.5)).foregroundColor(.white.opacity(0.78)).multilineTextAlignment(.center)
 
             primaryButton(store.L("Close Canvas", "收起画布")) { store.closeOverlay() }
         }
     }
 
-    // MARK: - 12. Room 10 Gold Bullion Monocle Micro-Engraving
+    // MARK: - 14. Room 09 Interactive 3x3 Rotating Copper Pipe Router
+    private var pipeRouterModal: some View {
+        let filled = store.pressurizedPipes
+        return modalCard(title: "🔧 \(store.L("Conservatory Copper Pipe Grid", "温室大理石喷泉红铜管网"))", maxWidth: 420) {
+            Text(store.L("Tap copper pipe tiles to rotate them 90° and route pressurized water from INLET (top-left) to SPOUT (bottom-right)!", "点击红铜水管旋转 90°，将左上角进水口与右下角喷泉出水口连通！"))
+                .font(.system(size: 12.5)).foregroundColor(.white.opacity(0.76)).multilineTextAlignment(.center)
+
+            HStack {
+                Text("💧 IN →").font(.system(size: 11, weight: .black)).foregroundColor(Color(red: 0.35, green: 0.82, blue: 1.0))
+                Spacer()
+                Text("→ SPOUT ⛲").font(.system(size: 11, weight: .black)).foregroundColor(Color(red: 0.35, green: 0.92, blue: 0.65))
+            }
+            .padding(.horizontal, 12)
+
+            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 6), count: 3), spacing: 6) {
+                ForEach(0..<9, id: \.self) { idx in
+                    let mask = store.pipeMask(at: idx)
+                    let isWet = filled.contains(idx)
+                    Button { store.rotatePipe(idx) } label: {
+                        ZStack {
+                            RoundedRectangle(cornerRadius: 8)
+                                .fill(Color(red: 0.14, green: 0.12, blue: 0.10))
+                                .overlay(RoundedRectangle(cornerRadius: 8).stroke(isWet ? Color(red: 0.30, green: 0.78, blue: 0.98) : Color.white.opacity(0.18), lineWidth: isWet ? 2 : 1))
+
+                            // Draw copper arms for N(1), E(2), S(4), W(8)
+                            let pipeColor = isWet ? Color(red: 0.32, green: 0.82, blue: 1.0) : Color(red: 0.82, green: 0.50, blue: 0.30)
+                            if (mask & 1) != 0 { Rectangle().fill(pipeColor).frame(width: 14, height: 38).offset(y: -19) }
+                            if (mask & 4) != 0 { Rectangle().fill(pipeColor).frame(width: 14, height: 38).offset(y: 19) }
+                            if (mask & 8) != 0 { Rectangle().fill(pipeColor).frame(width: 38, height: 14).offset(x: -19) }
+                            if (mask & 2) != 0 { Rectangle().fill(pipeColor).frame(width: 38, height: 14).offset(x: 19) }
+                            Circle().fill(pipeColor).frame(width: 18, height: 18)
+                        }
+                        .frame(height: 76)
+                    }
+                }
+            }
+            .frame(maxWidth: 264)
+
+            secondaryButton(store.L("Close", "关闭")) { store.closeOverlay() }
+        }
+    }
+
+    // MARK: - 15. Room 10 4x4 Polybius Cipher Matrix (Desk Ledger)
+    private var polybiusMatrixModal: some View {
+        let rows: [(String, [String])] = [
+            ("A", ["5", "9", "2", "1"]),
+            ("B", ["3", "8", "7", "6"]),
+            ("C", ["0", "6", "4", "9"]),
+            ("D", ["4", "2", "5", "3"])
+        ]
+        return modalCard(title: "📊 \(store.L("Bank Director's Polybius Matrix", "银行行长 4×4 密码对照矩阵"))", maxWidth: 400) {
+            VStack(spacing: 6) {
+                HStack(spacing: 6) {
+                    Text("").frame(width: 34)
+                    ForEach(["1", "2", "3", "4"], id: \.self) { col in
+                        Text(col)
+                            .font(.system(size: 13, weight: .black, design: .monospaced))
+                            .foregroundColor(Color(red: 0.94, green: 0.78, blue: 0.38))
+                            .frame(maxWidth: .infinity)
+                    }
+                }
+                ForEach(rows, id: \.0) { row in
+                    HStack(spacing: 6) {
+                        Text(row.0)
+                            .font(.system(size: 13, weight: .black, design: .monospaced))
+                            .foregroundColor(Color(red: 0.94, green: 0.78, blue: 0.38))
+                            .frame(width: 34)
+                        ForEach(row.1, id: \.self) { val in
+                            Text(val)
+                                .font(.system(size: 18, weight: .heavy, design: .monospaced))
+                                .foregroundColor(.white)
+                                .frame(maxWidth: .infinity, minHeight: 40)
+                                .background(Color.white.opacity(0.08))
+                                .overlay(RoundedRectangle(cornerRadius: 6).stroke(Color(red: 0.85, green: 0.70, blue: 0.36).opacity(0.35), lineWidth: 1))
+                                .clipShape(RoundedRectangle(cornerRadius: 6))
+                        }
+                    }
+                }
+            }
+            .padding(14)
+            .background(Color(red: 0.08, green: 0.14, blue: 0.11))
+            .overlay(RoundedRectangle(cornerRadius: 10).stroke(Color(red: 0.85, green: 0.70, blue: 0.36).opacity(0.55), lineWidth: 1.5))
+            .clipShape(RoundedRectangle(cornerRadius: 10))
+
+            Text(store.L("Cross-reference Row (A–D) and Column (1–4) coordinates engraved on the gold bullion bar.", "用金框放大镜读取金条上的行列坐标（A–D 行，1–4 列），在本矩阵中查出前三位终端密码。"))
+                .font(.system(size: 12.5)).foregroundColor(.white.opacity(0.75)).multilineTextAlignment(.center)
+
+            primaryButton(store.L("Put Down Matrix", "收起矩阵")) { store.closeOverlay() }
+        }
+    }
+
+    // MARK: - 16. Room 10 Gold Bullion Monocle Micro-Coordinates (B3 · D1 · A4)
     private var bullionMagnifyModal: some View {
-        modalCard(title: "🧐 \(store.L("10× Loupe · Bullion Micro-Serial", "10 倍放大镜 · 金条微雕编码"))", maxWidth: 390) {
+        modalCard(title: "🧐 \(store.L("10× Loupe · Bullion Coordinates", "10 倍放大镜 · 金条微雕坐标"))", maxWidth: 390) {
             ZStack {
                 Circle()
                     .fill(
@@ -660,53 +864,54 @@ struct StageOverlaysView: View {
                     )
                 VStack(spacing: 6) {
                     Text("FINE GOLD 999.9").font(.system(size: 10, weight: .heavy)).tracking(2).foregroundColor(Color(red: 0.30, green: 0.20, blue: 0.05).opacity(0.8))
-                    Text("7 — 4 — 1")
-                        .font(.system(size: 38, weight: .black, design: .serif))
+                    Text("B3 · D1 · A4")
+                        .font(.system(size: 32, weight: .black, design: .monospaced))
                         .foregroundColor(Color(red: 0.22, green: 0.14, blue: 0.03))
-                    Text("DIRECTOR SERIAL (DIGITS 1–3)").font(.system(size: 9.5, weight: .bold)).tracking(1.4).foregroundColor(Color(red: 0.30, green: 0.20, blue: 0.05).opacity(0.75))
+                    Text("MATRIX COORDS (DIGITS 1–3)").font(.system(size: 9.5, weight: .bold)).tracking(1.4).foregroundColor(Color(red: 0.30, green: 0.20, blue: 0.05).opacity(0.75))
                 }
             }
             .frame(width: 240, height: 240)
             .overlay(Circle().stroke(Color(red: 0.88, green: 0.72, blue: 0.32), lineWidth: 8))
             .shadow(color: Color.yellow.opacity(0.28), radius: 18)
 
-            Text(store.L("First 3 digits of the Security Terminal code: 7 - 4 - 1. Balance the Banker's Scale to find Digit 4!", "安全终端前三位密码为 7 - 4 - 1，去平衡银行家黄铜天平获取第 4 位密码！"))
+            Text(store.L("Micro-engraved coordinates: B3 · D1 · A4. Look them up in the Desk Polybius Matrix, then solve the Two-Pan Scale for Digit 4!", "金条微雕坐标：B3 · D1 · A4！对照行长办公桌的 4×4 矩阵查出前三位密码，再平衡黄铜天平获取第 4 位！"))
                 .font(.system(size: 12.5)).foregroundColor(.white.opacity(0.78)).multilineTextAlignment(.center)
 
             primaryButton(store.L("Put Down Loupe", "移开放大镜")) { store.closeOverlay() }
         }
     }
 
-    // MARK: - 13. Room 10 Interactive Two-Pan Brass Banker's Balance Scale
+    // MARK: - 17. Room 10 Mensa Two-Pan Subtraction Balance Scale (53+7+15 = 47+28 = 75g)
     private var bankerScaleModal: some View {
-        let weights = [10, 25, 40, 55]
-        let rightSum = zip(weights, store.scaleWeights).reduce(0) { $0 + ($1.1 ? $1.0 : 0) }
-        let target = 65
-        let tiltAngle: Double = rightSum == target ? 0 : (rightSum < target ? -11 : 11)
+        let weights = [7, 15, 28, 47]
+        let leftSum = 53 + zip(weights, store.scalePanState).reduce(0) { $0 + ($1.1 == -1 ? $1.0 : 0) }
+        let rightSum = zip(weights, store.scalePanState).reduce(0) { $0 + ($1.1 == 1 ? $1.0 : 0) }
+        let tiltAngle: Double = leftSum == rightSum ? 0 : (rightSum < leftSum ? -11 : 11)
 
-        return modalCard(title: "⚖️ \(store.L("Banker's Precision Balance Scale", "银行家精密黄铜天平"))", maxWidth: 440) {
-            Text(store.L("Place brass calibration weights onto the right pan so both pans balance at exactly 65g!", "点击下方黄铜砝码放上右盘，使左右两盘精确平衡在 65g 即可弹出底座暗格！"))
+        return modalCard(title: "⚖️ \(store.L("Mensa Two-Pan Banker's Scale", "银行家双盘减法黄铜天平"))", maxWidth: 450) {
+            Text(store.L("Left pan holds a fixed 53g bullion ingot. Tap each weight to cycle: OFF → RIGHT PAN → LEFT PAN. Balance BOTH pans equally!", "左盘固定放着一块 53g 金锭。点击下方砝码在「空置 → 右盘 → 左盘」之间切换，利用双盘对冲使左右精确平衡！"))
                 .font(.system(size: 12.5)).foregroundColor(.white.opacity(0.76)).multilineTextAlignment(.center)
 
             VStack(spacing: 8) {
                 HStack(spacing: 40) {
                     VStack(spacing: 4) {
-                        Text(store.L("LEFT PAN", "左盘")).font(.system(size: 10, weight: .bold)).foregroundColor(.white.opacity(0.55))
-                        Text("65g").font(.system(size: 22, weight: .black, design: .monospaced)).foregroundColor(Color(red: 0.96, green: 0.80, blue: 0.38))
+                        Text(store.L("LEFT PAN (53g+)", "左盘 (53g+)")).font(.system(size: 9.5, weight: .bold)).foregroundColor(.white.opacity(0.6))
+                        Text("\(leftSum)g").font(.system(size: 22, weight: .black, design: .monospaced))
+                            .foregroundColor(leftSum == rightSum ? Color(red: 0.36, green: 0.92, blue: 0.60) : Color(red: 0.96, green: 0.80, blue: 0.38))
                     }
-                    .frame(width: 96, height: 64)
+                    .frame(width: 112, height: 64)
                     .background(Color.white.opacity(0.06))
-                    .overlay(RoundedRectangle(cornerRadius: 10).stroke(Color(red: 0.88, green: 0.72, blue: 0.36).opacity(0.5), lineWidth: 1.5))
+                    .overlay(RoundedRectangle(cornerRadius: 10).stroke(leftSum == rightSum ? Color.green : Color(red: 0.88, green: 0.72, blue: 0.36).opacity(0.55), lineWidth: 1.6))
                     .clipShape(RoundedRectangle(cornerRadius: 10))
 
                     VStack(spacing: 4) {
-                        Text(store.L("RIGHT PAN", "右盘")).font(.system(size: 10, weight: .bold)).foregroundColor(.white.opacity(0.55))
+                        Text(store.L("RIGHT PAN", "右盘")).font(.system(size: 9.5, weight: .bold)).foregroundColor(.white.opacity(0.6))
                         Text("\(rightSum)g").font(.system(size: 22, weight: .black, design: .monospaced))
-                            .foregroundColor(rightSum == target ? Color(red: 0.36, green: 0.92, blue: 0.60) : (rightSum > target ? .red : .white))
+                            .foregroundColor(leftSum == rightSum ? Color(red: 0.36, green: 0.92, blue: 0.60) : .white)
                     }
-                    .frame(width: 96, height: 64)
+                    .frame(width: 112, height: 64)
                     .background(Color.white.opacity(0.06))
-                    .overlay(RoundedRectangle(cornerRadius: 10).stroke(rightSum == target ? Color.green : Color.white.opacity(0.22), lineWidth: 1.8))
+                    .overlay(RoundedRectangle(cornerRadius: 10).stroke(leftSum == rightSum ? Color.green : Color.white.opacity(0.22), lineWidth: 1.6))
                     .clipShape(RoundedRectangle(cornerRadius: 10))
                 }
                 .rotationEffect(.degrees(tiltAngle))
@@ -714,29 +919,31 @@ struct StageOverlaysView: View {
 
                 Rectangle()
                     .fill(Color(red: 0.86, green: 0.70, blue: 0.34))
-                    .frame(width: 210, height: 5)
+                    .frame(width: 230, height: 5)
                     .rotationEffect(.degrees(tiltAngle))
                     .animation(.spring(response: 0.35, dampingFraction: 0.65), value: tiltAngle)
             }
-            .padding(.vertical, 10)
+            .padding(.vertical, 8)
 
             HStack(spacing: 10) {
                 ForEach(0..<weights.count, id: \.self) { i in
-                    let onPan = store.scaleWeights[i]
+                    let st = store.scalePanState[i]
+                    let badge = st == 1 ? store.L("RIGHT →", "右盘 →") : (st == -1 ? store.L("← LEFT", "← 左盘") : store.L("OFF", "未放"))
+                    let bg = st == 1 ? Color(red: 0.94, green: 0.78, blue: 0.40) : (st == -1 ? Color(red: 0.40, green: 0.68, blue: 0.95) : Color.white.opacity(0.07))
                     Button {
-                        store.toggleScaleWeight(i)
+                        store.cycleScaleWeight(i)
                     } label: {
                         VStack(spacing: 4) {
                             Text("\(weights[i])g")
                                 .font(.system(size: 16, weight: .heavy, design: .monospaced))
-                                .foregroundColor(onPan ? .black : Color(red: 0.95, green: 0.80, blue: 0.42))
-                            Text(onPan ? store.L("ON PAN", "已放上") : store.L("ADD", "放上"))
-                                .font(.system(size: 9.5, weight: .bold))
-                                .foregroundColor(onPan ? .black.opacity(0.75) : .white.opacity(0.55))
+                                .foregroundColor(st == 0 ? Color(red: 0.95, green: 0.80, blue: 0.42) : .black)
+                            Text(badge)
+                                .font(.system(size: 9.5, weight: .black))
+                                .foregroundColor(st == 0 ? .white.opacity(0.55) : .black.opacity(0.8))
                         }
                         .frame(maxWidth: .infinity)
                         .padding(.vertical, 12)
-                        .background(onPan ? Color(red: 0.94, green: 0.78, blue: 0.40) : Color.white.opacity(0.07))
+                        .background(bg)
                         .overlay(RoundedRectangle(cornerRadius: 10).stroke(Color(red: 0.90, green: 0.72, blue: 0.36).opacity(0.6), lineWidth: 1.4))
                         .clipShape(RoundedRectangle(cornerRadius: 10))
                     }
@@ -747,13 +954,17 @@ struct StageOverlaysView: View {
         }
     }
 
-    // MARK: - 14. Generic Item Inspect
+    // MARK: - 18. Generic Item Inspect
     private func inspectItemModal(itemID: String) -> some View {
         let item = ItemCatalog.all[itemID]
         return modalCard(title: "🔍 \(item?.name(store.lang) ?? itemID)", maxWidth: 360) {
             ZStack {
-                RoundedRectangle(cornerRadius: 16).fill(Color.white.opacity(0.06)).frame(width: 96, height: 96)
-                Image(systemName: item?.sfSymbol ?? "cube.fill").font(.system(size: 42)).foregroundColor(item?.tint ?? .white)
+                RoundedRectangle(cornerRadius: 16).fill(Color.white.opacity(0.06)).frame(width: 106, height: 106)
+                if let propAsset = item?.propAsset, UIImage(named: propAsset) != nil {
+                    Image(propAsset).resizable().aspectRatio(contentMode: .fit).frame(width: 82, height: 82)
+                } else {
+                    Image(systemName: item?.sfSymbol ?? "cube.fill").font(.system(size: 42)).foregroundColor(item?.tint ?? .white)
+                }
             }
             .padding(.top, 6)
 
@@ -764,7 +975,7 @@ struct StageOverlaysView: View {
         }
     }
 
-    // MARK: - 15. Hint Modal
+    // MARK: - 19. Hint Modal
     private var hintModal: some View {
         let h = store.nextHint()
         return modalCard(title: "💡 \(store.L("Field Hint", "线索提示"))") {
@@ -780,9 +991,9 @@ struct StageOverlaysView: View {
         }
     }
 
-    // MARK: - 16. Scrollable Room Selector Menu
+    // MARK: - 20. Scrollable Room Selector Menu
     private var roomMenuModal: some View {
-        modalCard(title: "🚪 \(store.L("Escalating Realistic Rooms", "递增难度写实密室")) (\(store.completedRooms.count)/4)", maxWidth: 580) {
+        modalCard(title: "🚪 \(store.L("Escalating Realistic Rooms", "递增难度写实密室")) (\(store.completedRooms.count)/\(RoomID.allCases.count))", maxWidth: 580) {
             ScrollView {
                 LazyVGrid(columns: [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)], spacing: 12) {
                     ForEach(RoomID.allCases) { rm in
@@ -840,7 +1051,7 @@ struct StageOverlaysView: View {
         }
     }
 
-    // MARK: - 17. Room Escaped Victory Modal
+    // MARK: - 21. Room Escaped Victory Modal
     private var victoryModal: some View {
         let rm = store.currentRoom
         let hasNext = rm.next != nil
@@ -853,7 +1064,7 @@ struct StageOverlaysView: View {
                 .font(.system(size: 12, weight: .bold)).foregroundColor(Color(red: 0.90, green: 0.72, blue: 0.41))
             Text(hasNext
                  ? store.L("Brilliant deduction! Step into the next photorealistic room with brand-new puzzles and higher difficulty.", "精彩解谜！准备进入下一间难度升级、全新机关的写实密室吗？")
-                 : store.L("Master Escapist! You conquered all 4 photorealistic rooms from Suite 408 to the Midnight Observatory!", "密室大师！你已成功通关全部 4 间递增难度写实密室！"))
+                 : store.L("Grandmaster Escapist! You conquered all \(RoomID.allCases.count) photorealistic rooms!", "密室宗师！你已成功通关全部 \(RoomID.allCases.count) 间递增难度写实密室！"))
                 .font(.system(size: 13.5)).foregroundColor(.white.opacity(0.75)).multilineTextAlignment(.center).lineSpacing(4)
 
             HStack(spacing: 10) {

@@ -1,0 +1,2176 @@
+[
+  {
+    "id": 29,
+    "act": 4,
+    "act_name": "Industrial & Maritime Marvels",
+    "difficulty_tier": "Very Hard",
+    "difficulty_score": 61,
+    "title_en": "The Iron Horse Cab",
+    "title_zh": "蒸汽机车驾驶室",
+    "setting_en": "1924 Pacific-class 4-6-2 riveted steel & brass steam locomotive footplate cab halted inside a mist-filled mountain tunnel siding",
+    "setting_zh": "1924年太平洋型4-6-2铆接钢与黄铜蒸汽机车驾驶室，停靠于薄雾弥漫的山地隧道避让线",
+    "lighting_mood": "Dim oil gauge lantern & muffled ember slit → blazing orange firebox glare illuminating brass gauges and sunlit tunnel exit",
+    "wide_shot_initial": "r29_room_main.jpg (firebox damper shut, steam dome gauge at 40 PSI, cab steel bulkhead door bolted)",
+    "wide_shot_changed": "r29_room_pressurized.jpg (firebox glowing bright orange, steam gauge at 215 PSI, pneumatic lock lamp glowing amber)",
+    "zoom_spots": [
+      "coalbunker",
+      "desk",
+      "firebox",
+      "manifold",
+      "throttle",
+      "door"
+    ],
+    "items": [
+      {
+        "id": "brassTongs",
+        "name_en": "Forged Coal Tongs",
+        "name_zh": "锻铁火钳",
+        "found_in": "coalbunker",
+        "used_on": "combine"
+      },
+      {
+        "id": "tinPlate",
+        "name_en": "Cobalt-Glazed Tin Plate",
+        "name_zh": "钴釉铁片",
+        "found_in": "coalbunker",
+        "used_on": "combine"
+      },
+      {
+        "id": "tongsWithPlate",
+        "name_en": "Tongs Gripping Tin Plate",
+        "name_zh": "火钳夹持的铁片",
+        "found_in": "combine",
+        "used_on": "firebox"
+      },
+      {
+        "id": "detentKey",
+        "name_en": "Brass Quadrant Detent Key",
+        "name_zh": "黄铜节气阀棘齿键",
+        "found_in": "manifold",
+        "used_on": "throttle"
+      }
+    ],
+    "toolbox_combines": [
+      {
+        "item_a": "brassTongs",
+        "item_b": "tinPlate",
+        "result": "tongsWithPlate",
+        "mechanic": "Inspect the Cobalt-Glazed Tin Plate, manually select Forged Coal Tongs, and tap the plate to grip it safely for firebox heating"
+      }
+    ],
+    "two_step_actions": [
+      {
+        "target": "cast-iron firebox hearth",
+        "step1_state": "r29_firebox_heating.jpg (Tongs Gripping Tin Plate held inside blazing anthracite coals)",
+        "step2_result": "r29_firebox_revealed.jpg (heated plate resting on hearth rim glowing with Valve C=+65, Valve D=+45, and stroke sequence 1/4 → 3/4 → 1/2 → Full)"
+      },
+      {
+        "target": "brass 8-notch throttle quadrant",
+        "step1_state": "r29_throttle_key_in.jpg (Brass Quadrant Detent Key seated in empty throttle pawl slot)",
+        "step2_result": "r29_door_open.jpg (pulling lever through notches 2 → 7 → 4 → 6 trips pneumatic bulkhead release and swings cab door open)"
+      }
+    ],
+    "core_puzzles": [
+      {
+        "name": "Firebox Cobalt-Glaze Heat Reveal",
+        "type": "Thermo-chemical inspection & tool handling",
+        "clues": [
+          "Embossed Baldwin workshop stamp on Tin Plate edge: 'COBALT-GLAZE TALLY — LEGIBLE AT 400°F'",
+          "Manifold brass tags for Valves C and D are blackened blank while A (+95), B (+70), and E (-30) remain legible"
+        ],
+        "deduction_steps": "Combine Forged Coal Tongs with Cobalt-Glazed Tin Plate, open the firebox damper, and hold the gripped plate in the coals. Heat turns the pale glaze translucent amber, revealing the missing valve ratings (C = +65 PSI, D = +45 PSI) and a four-stroke exhaust curve: 1/4 → 3/4 → 1/2 → Full.",
+        "exact_solution": "C=+65 PSI, D=+45 PSI; Stroke sequence 1/4 → 3/4 → 1/2 → Full"
+      },
+      {
+        "name": "Boiler PSI Valve Arithmetic",
+        "type": "Unique signed subset-sum engineering balance",
+        "clues": [
+          "Steam dome gauge currently reads 40 PSI pilot pressure; redline marked at 240 PSI",
+          "Riveted tunnel-siding plaque on desk: 'TUNNEL SIDING HOLD: MAINTAIN 25 PSI BELOW REDLINE' (240 - 25 = 215 PSI)",
+          "Five valves: Supply A (+95), B (+70), C (+65), D (+45) and Relief Bleed E (-30)"
+        ],
+        "deduction_steps": "Required net increase = 215 - 40 = +175 PSI. Checking all 32 open/closed combinations: without Relief Valve E (-30), no subset of {95, 70, 65, 45} sums to 175 (closest are 165 and 180). With Relief Valve E open (-30), the required supply sum is 205 PSI, achieved uniquely by A (+95) + C (+65) + D (+45) = 205. Thus 40 + 95 + 65 + 45 - 30 = 215 PSI.",
+        "exact_solution": "Open Valves A, C, D, E (keep B closed) → 215 PSI"
+      },
+      {
+        "name": "Brass Throttle Notch Indicator Curve",
+        "type": "Pressure-stroke chart cross-reference",
+        "clues": [
+          "Baldwin Indicator Card graph on desk plotting cylinder pressure vs. piston stroke for Throttle Notches 1–8",
+          "Heated Tin Plate stroke sequence: 1/4 → 3/4 → 1/2 → Full at 215 PSI dome pressure"
+        ],
+        "deduction_steps": "Follow the 215 PSI horizontal pressure line across the desk's Indicator Card curves: Stroke 1/4 intersects Notch 2, Stroke 3/4 intersects Notch 7, Stroke 1/2 intersects Notch 4, and Full Stroke intersects Notch 6. Seat the Detent Key and ratchet the brass throttle lever through 2 → 7 → 4 → 6.",
+        "exact_solution": "Throttle Notches 2 → 7 → 4 → 6"
+      }
+    ],
+    "walkthrough_order": [
+      "Coal Bunker → collect Forged Coal Tongs and Cobalt-Glazed Tin Plate (empty bunker state)",
+      "Desk → inspect Baldwin Indicator Card graph and 240 PSI redline / -25 PSI tunnel rule (target 215 PSI)",
+      "Toolbox → manually combine Forged Coal Tongs + Cobalt-Glazed Tin Plate → Tongs Gripping Tin Plate",
+      "Firebox → 2-step hold plate in coals → pull out glowing reveal (C=+65, D=+45; strokes 1/4, 3/4, 1/2, Full)",
+      "Manifold → open Valves A (+95), C (+65), D (+45), and Bleed E (-30) to hit exactly 215 PSI → steam locker pops open → collect Brass Quadrant Detent Key",
+      "Throttle → 2-step insert Detent Key → cross-reference 215 PSI Indicator Card → pull notches 2 → 7 → 4 → 6 → pneumatic cab bulkhead unbolts → Escape"
+    ],
+    "photo_count": 14,
+    "photo_manifest": [
+      "r29_room_main.jpg",
+      "r29_room_pressurized.jpg",
+      "r29_coalbunker_full.jpg",
+      "r29_coalbunker_empty.jpg",
+      "r29_desk_chart.jpg",
+      "r29_firebox_closed.jpg",
+      "r29_firebox_heating.jpg",
+      "r29_firebox_revealed.jpg",
+      "r29_manifold_closed.jpg",
+      "r29_manifold_open.jpg",
+      "r29_manifold_empty.jpg",
+      "r29_throttle_locked.jpg",
+      "r29_throttle_key_in.jpg",
+      "r29_door_open.jpg"
+    ]
+  },
+  {
+    "id": 30,
+    "act": 4,
+    "act_name": "Industrial & Maritime Marvels",
+    "difficulty_tier": "Very Hard",
+    "difficulty_score": 62,
+    "title_en": "The Airship Control Car",
+    "title_zh": "齐柏林飞艇吊舱控制室",
+    "setting_en": "1936 riveted duralumin Zeppelin forward control gondola with canted panoramic glass above twilight Atlantic cloud decks",
+    "setting_zh": "1936年硬铝铆接齐柏林飞艇前吊舱控制室，倾斜全景舷窗外云海暮色苍茫",
+    "lighting_mood": "Cool silver moonlight & amber instrument dials on a nose-down cant → level emerald trim lamp & brightly lit keel catwalk",
+    "wide_shot_initial": "r30_room_main.jpg (cloud horizon slanted steeply nose-down outside windows, amber imbalance lamp lit)",
+    "wide_shot_changed": "r30_room_leveled.jpg (cloud horizon dead horizontal outside glass, emerald trim lamp glowing, barometer catch released)",
+    "zoom_spots": [
+      "charttable",
+      "ballast",
+      "barometer",
+      "rudder",
+      "hatch"
+    ],
+    "items": [
+      {
+        "id": "valveHandle",
+        "name_en": "Duralumin Ballast Lever",
+        "name_zh": "硬铝压载水阀柄",
+        "found_in": "charttable",
+        "used_on": "ballast"
+      },
+      {
+        "id": "spokePin",
+        "name_en": "Brass Rudder Spoke Pin",
+        "name_zh": "黄铜舵轮插销",
+        "found_in": "barometer",
+        "used_on": "combine"
+      },
+      {
+        "id": "gearCollar",
+        "name_en": "Rudder Clutch Gear Collar",
+        "name_zh": "方向舵离合齿圈",
+        "found_in": "rudder",
+        "used_on": "combine"
+      },
+      {
+        "id": "rudderLockKey",
+        "name_en": "Assembled Rudder Clutch Key",
+        "name_zh": "组装方向舵离合钥匙",
+        "found_in": "combine",
+        "used_on": "rudder"
+      }
+    ],
+    "toolbox_combines": [
+      {
+        "item_a": "spokePin",
+        "item_b": "gearCollar",
+        "result": "rudderLockKey",
+        "mechanic": "Inspect the Rudder Clutch Gear Collar, manually select Brass Rudder Spoke Pin, and thread it through the transverse bore to form the Rudder Clutch Key"
+      }
+    ],
+    "two_step_actions": [
+      {
+        "target": "keel ballast valve station B3",
+        "step1_state": "r30_ballast_handle_in.jpg (Duralumin Ballast Lever fitted onto missing Station B3 spindle)",
+        "step2_result": "r30_ballast_trimmed.jpg (dumping stations B2, B3, and B5 neutralizes +175 kg·m nose torque and levels clinometer to 0.0°)"
+      },
+      {
+        "target": "mahogany rudder wheel clutch hub",
+        "step1_state": "r30_rudder_key_in.jpg (Assembled Rudder Clutch Key seated in central brass rudder hub)",
+        "step2_result": "r30_hatch_open.jpg (spinning rudder wheel hard starboard retracts aft keel-corridor hatch dogs)"
+      }
+    ],
+    "core_puzzles": [
+      {
+        "name": "Ballast Weight Trim Torque Equilibrium",
+        "type": "Static moment physics subset-sum",
+        "clues": [
+          "Clinometer on ballast frame reads '+175 kg·m NOSE-DOWN IMBALANCE'",
+          "Five stamped water-ballast stations: B1 (+7 m fwd, 20 kg → -140), B2 (+5 m fwd, 25 kg → -125), B3 (+3 m fwd, 30 kg → -90), B4 (-4 m aft, 15 kg → +60), B5 (-2 m aft, 20 kg → +40)"
+        ],
+        "deduction_steps": "Dumping forward ballast creates negative (nose-up) torque; dumping aft ballast creates positive (nose-down) torque. Target change = -175 kg·m. Because -175 ends in 5 and only B2 (-125) ends in 5, B2 is mandatory. Remaining needed delta = -175 - (-125) = -50 kg·m from {-140, -90, +60, +40}. Checking all 16 subsets yields only -90 + 40 = -50 (B3 and B5). Total: -125 - 90 + 40 = -175 kg·m.",
+        "exact_solution": "Dump Stations B2, B3, B5 (keep B1 and B4 closed)"
+      },
+      {
+        "name": "Piecewise Barometric Altitude-to-Pressure Table",
+        "type": "Atmospheric lapse-rate arithmetic",
+        "clues": [
+          "Brass ISA Aneroid Plaque on chart table: 'SEA-LEVEL QNH = 1016 hPa | 0–1000 m: -12 hPa per 100 m | ABOVE 1000 m: -10 hPa per 100 m'",
+          "Barograph ink drum exposed inside leveled barometer housing marks three flight legs: 600 m, 1200 m, and 1700 m"
+        ],
+        "deduction_steps": "Leg I (600 m): 1016 - (6 × 12) = 944 hPa. At 1000 m pressure is 1016 - (10 × 12) = 896 hPa. Leg II (1200 m): 896 - (2 × 10) = 876 hPa. Leg III (1700 m): 896 - (7 × 10) = 826 hPa. Dial the three rudder pressure-lock drums to 944 · 876 · 826.",
+        "exact_solution": "944 · 876 · 826 hPa"
+      }
+    ],
+    "walkthrough_order": [
+      "Chart Table → inspect ISA Barometric Plaque (QNH 1016, -12/-10 lapse rates) and collect Duralumin Ballast Lever",
+      "Ballast Rack → 2-step fit Ballast Lever onto Station B3 → dump B2 (-125), B3 (-90), and B5 (+40) for -175 kg·m → gondola levels to 0.0°",
+      "Barometer → gravity-catch now open → read Barograph drum altitudes (600 m, 1200 m, 1700 m) and collect Brass Rudder Spoke Pin",
+      "Rudder Lock Box → compute pressures 944 · 876 · 826 hPa → unlock box → collect Rudder Clutch Gear Collar",
+      "Toolbox → combine Brass Rudder Spoke Pin + Rudder Clutch Gear Collar → Assembled Rudder Clutch Key",
+      "Rudder Wheel → 2-step insert Rudder Clutch Key into hub → turn wheel hard starboard → aft duralumin catwalk hatch opens → Escape"
+    ],
+    "photo_count": 15,
+    "photo_manifest": [
+      "r30_room_main.jpg",
+      "r30_room_leveled.jpg",
+      "r30_charttable_closed.jpg",
+      "r30_charttable_empty.jpg",
+      "r30_ballast_locked.jpg",
+      "r30_ballast_handle_in.jpg",
+      "r30_ballast_trimmed.jpg",
+      "r30_barometer_closed.jpg",
+      "r30_barometer_open.jpg",
+      "r30_barometer_empty.jpg",
+      "r30_rudder_locked.jpg",
+      "r30_rudder_box_open.jpg",
+      "r30_rudder_box_empty.jpg",
+      "r30_rudder_key_in.jpg",
+      "r30_hatch_open.jpg"
+    ]
+  },
+  {
+    "id": 31,
+    "act": 4,
+    "act_name": "Industrial & Maritime Marvels",
+    "difficulty_tier": "Very Hard",
+    "difficulty_score": 62,
+    "title_en": "The Grand Liner Bridge",
+    "title_zh": "远洋邮轮舰桥驾驶台",
+    "setting_en": "1928 teak-paneled and brass-trimmed transatlantic ocean liner enclosed wheelhouse overlooking fog-shrouded North Atlantic swells",
+    "setting_zh": "1928年柚木护墙与黄铜仪表的跨大西洋远洋邮轮封闭式舰桥，窗外北大西洋浓雾翻涌",
+    "lighting_mood": "Moody steel-blue North Atlantic storm dusk & dim binnacle oil glow → bright emerald telegraph acknowledgment lamp and warm deck floodlight",
+    "wide_shot_initial": "r31_room_main.jpg (telegraph dark at STOP, starboard Kelvin sphere missing from brass binnacle, wing door dogged)",
+    "wide_shot_changed": "r31_room_acknowledged.jpg (telegraph face glowing emerald BRIDGE ACK, starboard iron sphere mounted on binnacle)",
+    "zoom_spots": [
+      "flags",
+      "chartdesk",
+      "telegraph",
+      "binnacle",
+      "wingdoor"
+    ],
+    "items": [
+      {
+        "id": "brassWingnut",
+        "name_en": "Brass Binnacle Wingnut",
+        "name_zh": "黄铜罗经箱蝶形螺母",
+        "found_in": "flags",
+        "used_on": "combine"
+      },
+      {
+        "id": "softIronBall",
+        "name_en": "Kelvin Soft-Iron Sphere",
+        "name_zh": "开尔文软铁校正球",
+        "found_in": "telegraph",
+        "used_on": "combine"
+      },
+      {
+        "id": "assembledKelvinBall",
+        "name_en": "Mounted Kelvin Compensator",
+        "name_zh": "装配完毕的磁差校正球",
+        "found_in": "combine",
+        "used_on": "binnacle"
+      },
+      {
+        "id": "wingDoorKey",
+        "name_en": "Bridge Wing Brass Key",
+        "name_zh": "翼桥水密门黄铜钥匙",
+        "found_in": "binnacle",
+        "used_on": "wingdoor"
+      }
+    ],
+    "toolbox_combines": [
+      {
+        "item_a": "softIronBall",
+        "item_b": "brassWingnut",
+        "result": "assembledKelvinBall",
+        "mechanic": "Inspect the Kelvin Soft-Iron Sphere, manually pick Brass Binnacle Wingnut, and thread it onto the mounting stud"
+      }
+    ],
+    "two_step_actions": [
+      {
+        "target": "brass compass binnacle housing",
+        "step1_state": "r31_binnacle_sphere_in.jpg (Mounted Kelvin Compensator bolted onto empty starboard bracket)",
+        "step2_result": "r31_binnacle_open.jpg (brass hood unlatches revealing Deviation Card and 360° pelorus ring; dialing 255° pops out Bridge Wing Brass Key)"
+      },
+      {
+        "target": "teak watertight bridge wing door",
+        "step1_state": "r31_door_key_in.jpg (Bridge Wing Brass Key inserted into mortise lock cylinder)",
+        "step2_result": "r31_door_open.jpg (turning key frees dogging lever and swings watertight door onto misty bridge wing)"
+      }
+    ],
+    "core_puzzles": [
+      {
+        "name": "Naval Signal-Flag Cipher to Engine-Order Telegraph",
+        "type": "Vexillological lookup & dual-parameter sequence",
+        "clues": [
+          "Four hoisted ICS flags on the flag-locker rail paired with colored direction pennants: (1) White/Red vertical halves + Green pennant; (2) White with Red diamond + Red pennant; (3) Yellow-Blue-Yellow horizontal stripes + Green pennant; (4) White with Blue square + Red pennant",
+          "1926 Admiralty Signal Book on chart desk indexing ICS flags (H=Hotel, F=Foxtrot, D=Delta, S=Sierra) and shipboard Green=Ahead / Red=Astern engine-order initials"
+        ],
+        "deduction_steps": "Decode each ICS flag letter and pair its initial with the direction pennant: H + Green = Half Ahead; F + Red = Full Astern; D + Green = Dead Slow Ahead; S + Red = Slow Astern. Ringing these four sequential orders on the Chadburn brass telegraph unlocks its pedestal compartment.",
+        "exact_solution": "HALF AHEAD → FULL ASTERN → DEAD SLOW AHEAD → SLOW ASTERN"
+      },
+      {
+        "name": "Binnacle Compass Deviation Math (TVMDC)",
+        "type": "Maritime magnetic navigation calculation",
+        "clues": [
+          "Parallel ruler on North Atlantic chart plotted along True Course = 247°; compass rose stamped 'VAR 14° W (1928)'",
+          "Riveted Binnacle Deviation Card exposed under brass hood: Magnetic Heading 250°–259° = 4° E; 260°–270° = 6° E; 271°–280° = 8° E",
+          "Engraved brass bezel motto: 'TRUE → VAR → MAG → DEV → COMPASS (WEST ADD, EAST SUBTRACT)'"
+        ],
+        "deduction_steps": "Step 1 (True to Magnetic): Variation is 14° W (add West) → Magnetic Heading = 247° + 14° = 261°. Step 2 (Look up Deviation at Magnetic 261°): falls in 260°–270° row → Deviation = 6° E. Step 3 (Magnetic to Compass): Deviation is 6° E (subtract East) → Compass Heading = 261° - 6° = 255°. Rotate pelorus azimuth ring to 255°.",
+        "exact_solution": "255°"
+      }
+    ],
+    "walkthrough_order": [
+      "Flag Locker → observe 4 hoisted ICS flag-and-pennant pairs (H+Green, F+Red, D+Green, S+Red) and collect Brass Binnacle Wingnut",
+      "Chart Desk → study 1926 Admiralty Signal Book and North Atlantic chart (True Course 247°, VAR 14° W)",
+      "Telegraph → ring sequence HALF AHEAD → FULL ASTERN → DEAD SLOW AHEAD → SLOW ASTERN → pedestal opens → collect Kelvin Soft-Iron Sphere",
+      "Toolbox → combine Kelvin Soft-Iron Sphere + Brass Binnacle Wingnut → Mounted Kelvin Compensator",
+      "Binnacle → 2-step bolt Compensator onto starboard arm → hood opens showing Deviation Card (260°–270°: 6° E) → compute 247+14-6 = 255° → dial pelorus ring to 255° → collect Bridge Wing Brass Key",
+      "Bridge Wing Door → 2-step insert Brass Key → throw dog lever and swing watertight door open → Escape"
+    ],
+    "photo_count": 15,
+    "photo_manifest": [
+      "r31_room_main.jpg",
+      "r31_room_acknowledged.jpg",
+      "r31_flags_closed.jpg",
+      "r31_flags_empty.jpg",
+      "r31_chartdesk_detail.jpg",
+      "r31_telegraph_idle.jpg",
+      "r31_telegraph_open.jpg",
+      "r31_telegraph_empty.jpg",
+      "r31_binnacle_missing.jpg",
+      "r31_binnacle_sphere_in.jpg",
+      "r31_binnacle_open.jpg",
+      "r31_binnacle_empty.jpg",
+      "r31_door_closed.jpg",
+      "r31_door_key_in.jpg",
+      "r31_door_open.jpg"
+    ]
+  },
+  {
+    "id": 32,
+    "act": 4,
+    "act_name": "Industrial & Maritime Marvels",
+    "difficulty_tier": "Very Hard",
+    "difficulty_score": 63,
+    "title_en": "The Art-Deco Broadcast Booth",
+    "title_zh": "装饰艺术无线电广播室",
+    "setting_en": "1938 mahogany-baffled acoustic tile Art-Deco radio control room looking through angled studio glass at a chrome ribbon microphone",
+    "setting_zh": "1938年桃花心木吸音板装饰艺术风格电台播控室，斜角双层玻璃外可见铝带麦克风与播音厅",
+    "lighting_mood": "Warm vacuum-tube orange filaments & glowing crimson ON-AIR lock lamp → bright emerald STUDIO CLEAR lamp illuminating acoustic exit",
+    "wide_shot_initial": "r32_room_main.jpg (red ON-AIR sign illuminated over angled glass, tape hanging snapped on reel deck)",
+    "wide_shot_changed": "r32_room_offair.jpg (ON-AIR sign extinguished, emerald STUDIO CLEAR lamp lit, console relay drawer unlatched)",
+    "zoom_spots": [
+      "splicingdesk",
+      "reeldeck",
+      "tuberack",
+      "console",
+      "boothdoor"
+    ],
+    "items": [
+      {
+        "id": "splicingFoil",
+        "name_en": "Aluminum Splicing Foil",
+        "name_zh": "铝箔磁带接驳条",
+        "found_in": "splicingdesk",
+        "used_on": "combine"
+      },
+      {
+        "id": "tornTape",
+        "name_en": "Tail-Out Acetate Tape Strip",
+        "name_zh": "倒卷断裂醋酸磁带",
+        "found_in": "reeldeck",
+        "used_on": "combine"
+      },
+      {
+        "id": "splicedTape",
+        "name_en": "Reversed & Spliced Master Tape",
+        "name_zh": "翻转接驳后的母带",
+        "found_in": "combine",
+        "used_on": "reeldeck"
+      },
+      {
+        "id": "interlockPlug",
+        "name_en": "Bakelite ON-AIR Interlock Plug",
+        "name_zh": "胶木联锁安全插头",
+        "found_in": "console",
+        "used_on": "boothdoor"
+      }
+    ],
+    "toolbox_combines": [
+      {
+        "item_a": "tornTape",
+        "item_b": "splicingFoil",
+        "result": "splicedTape",
+        "mechanic": "Inspect the Tail-Out Acetate Tape Strip, flip its reversed end-for-end leader to head-in orientation, manually select Aluminum Splicing Foil, and bond the 45° diagonal cut"
+      }
+    ],
+    "two_step_actions": [
+      {
+        "target": "chrome dual-reel tape recorder",
+        "step1_state": "r32_reeldeck_threaded.jpg (Reversed & Spliced Master Tape threaded across magnetic heads and pinch roller)",
+        "step2_result": "r32_reeldeck_playing.jpg (engaging PLAY drives oscilloscope trace displaying true station carrier f_RF = 985 kHz)"
+      },
+      {
+        "target": "soundproof acoustic booth door solenoid",
+        "step1_state": "r32_door_plug_in.jpg (Bakelite ON-AIR Interlock Plug seated in recessed brass door jack)",
+        "step2_result": "r32_door_open.jpg (twisting plug 90° clockwise releases electromagnetic seal and swings heavy acoustic door open)"
+      }
+    ],
+    "core_puzzles": [
+      {
+        "name": "Magnetic Tape Splice Reversal",
+        "type": "Physical orientation & reversal decoding",
+        "clues": [
+          "Snapped oxide tape leader stamped with red '◄ TAIL-OUT REEL' arrow and backward numeric cue pulses '5 · 8 · 9'",
+          "45° brass guillotine splicing guide on desk illustrating head-in tape travel direction across playback head"
+        ],
+        "deduction_steps": "Because the torn reel was stored tail-out, reading its cue bursts backwards yields '589'. Flipping the tape strip end-for-end into head-in orientation before splicing with Aluminum Foil reverses the sequence to the authentic AM broadcast band carrier frequency f_RF = 985 kHz (confirmed live on the reel-deck oscilloscope upon playback).",
+        "exact_solution": "f_RF = 985 kHz"
+      },
+      {
+        "name": "AM Superheterodyne Frequency Tuning",
+        "type": "Radio-frequency mixing arithmetic",
+        "clues": [
+          "Quartz oscillator crystal mounted in glowing vacuum-tube rack engraved 'IF = 455 kHz'",
+          "Brass FCC receiver schematic riveted inside tube rack: 'HIGH-SIDE INJECTION: f_LO = f_RF + f_IF | IMAGE REJECTION: f_IMG = f_LO + f_IF'",
+          "Restored master tape playback oscilloscope reading: f_RF = 985 kHz"
+        ],
+        "deduction_steps": "Compute Local Oscillator frequency: f_LO = 985 + 455 = 1440 kHz. Compute Image Rejection notch frequency: f_IMG = 1440 + 455 = 1895 kHz (equivalently f_RF + 2·f_IF = 985 + 910 = 1895 kHz). Dial the three bakelite tuning capacitors on the control console to RF 985, LO 1440, and IMG 1895 to zero-beat the transmitter and extinguish ON-AIR.",
+        "exact_solution": "RF = 985 kHz, LO = 1440 kHz, IMG = 1895 kHz"
+      }
+    ],
+    "walkthrough_order": [
+      "Splicing Desk → examine head-in/tail-out splicing guide and collect Aluminum Splicing Foil",
+      "Reel Deck → collect snapped Tail-Out Acetate Tape Strip ('5 · 8 · 9' tail-out)",
+      "Toolbox → flip tape head-in and combine with Aluminum Splicing Foil → Reversed & Spliced Master Tape",
+      "Reel Deck → 2-step thread Spliced Tape across heads → press PLAY → oscilloscope confirms carrier f_RF = 985 kHz",
+      "Tube Rack → read IF crystal (455 kHz) and superheterodyne equations (f_LO = f_RF + f_IF; f_IMG = f_LO + f_IF)",
+      "Broadcast Console → tune dials to 985 / 1440 / 1895 → ON-AIR extinguishes & relay drawer opens → collect Bakelite ON-AIR Interlock Plug",
+      "Booth Door → 2-step insert Interlock Plug → twist 90° clockwise to release solenoid and open acoustic door → Escape"
+    ],
+    "photo_count": 14,
+    "photo_manifest": [
+      "r32_room_main.jpg",
+      "r32_room_offair.jpg",
+      "r32_splicingdesk_full.jpg",
+      "r32_splicingdesk_empty.jpg",
+      "r32_reeldeck_broken.jpg",
+      "r32_reeldeck_empty.jpg",
+      "r32_reeldeck_threaded.jpg",
+      "r32_reeldeck_playing.jpg",
+      "r32_tuberack_detail.jpg",
+      "r32_console_locked.jpg",
+      "r32_console_open.jpg",
+      "r32_console_empty.jpg",
+      "r32_door_plug_in.jpg",
+      "r32_door_open.jpg"
+    ]
+  },
+  {
+    "id": 33,
+    "act": 4,
+    "act_name": "Industrial & Maritime Marvels",
+    "difficulty_tier": "Very Hard",
+    "difficulty_score": 64,
+    "title_en": "The Subterranean Signal Box",
+    "title_zh": "地下地铁信号控制塔",
+    "setting_en": "1950s glazed-tile underground subway interlocking tower overlooking twin dark tunnel portals with a mechanical Armstrong lever frame and illuminated wall mimic diagram",
+    "setting_zh": "1950年代釉面砖地下地铁联锁信号塔，落地窗正对双轨隧道口，室内陈列铸铁扳道拉杆与灯光轨道模拟屏",
+    "lighting_mood": "Cool buzzing fluorescent tubes & red track-occupancy bulbs → continuous emerald route lights across mimic board and glowing tiled stairwell",
+    "wide_shot_initial": "r33_room_main.jpg (red occupancy bulbs glowing on wall track mimic board, steel stair door locked)",
+    "wide_shot_changed": "r33_room_cleared.jpg (continuous emerald route lit across entire mimic board, green exit tower lamp illuminated)",
+    "zoom_spots": [
+      "timetable",
+      "relaycabinet",
+      "mimicboard",
+      "leverframe",
+      "stairdoor"
+    ],
+    "items": [
+      {
+        "id": "deadmanGrip",
+        "name_en": "Bakelite Deadman T-Grip",
+        "name_zh": "胶木司机制动T形握柄",
+        "found_in": "timetable",
+        "used_on": "combine"
+      },
+      {
+        "id": "deadmanShank",
+        "name_en": "Steel Deadman Key Shank",
+        "name_zh": "精钢制动钥匙杆",
+        "found_in": "leverframe",
+        "used_on": "combine"
+      },
+      {
+        "id": "deadmanBrakeKey",
+        "name_en": "Deadman Brake Master Key",
+        "name_zh": "司机制动总钥匙",
+        "found_in": "combine",
+        "used_on": "stairdoor"
+      }
+    ],
+    "toolbox_combines": [
+      {
+        "item_a": "deadmanShank",
+        "item_b": "deadmanGrip",
+        "result": "deadmanBrakeKey",
+        "mechanic": "Inspect the Steel Deadman Key Shank, manually select Bakelite Deadman T-Grip, and twist-lock the spring collar to assemble the Deadman Brake Master Key"
+      }
+    ],
+    "two_step_actions": [
+      {
+        "target": "cast-iron Armstrong lever interlocking frame",
+        "step1_state": "r33_leverframe_set.jpg (five track switch levers L1–L5 pulled to R · N · R · N · R)",
+        "step2_result": "r33_leverframe_open.jpg (pulling master release bar locks cleared route on mimic board and pops open key trap holding Steel Deadman Key Shank)"
+      },
+      {
+        "target": "riveted steel signal-tower exit door",
+        "step1_state": "r33_door_key_in.jpg (Deadman Brake Master Key inserted into spring-loaded door cylinder)",
+        "step2_result": "r33_door_open.jpg (depressing deadman plunger while turning clockwise unbolts steel door to tiled platform)"
+      }
+    ],
+    "core_puzzles": [
+      {
+        "name": "Departure Interval LCM Synchronization",
+        "type": "Least common multiple & headway offset arithmetic",
+        "clues": [
+          "Enamel dispatch timetable: all three subway lines depart Central Junction together at 06:00 — Red Line every 14 min, Blue Line every 21 min, Amber Line every 18 min",
+          "Stamped brass rule above relay flip-clock: 'MAINTENANCE LOCKOUT PERMITTED 15 MIN AFTER FIRST TRIPLE-LINE CONVERGENCE'"
+        ],
+        "deduction_steps": "Factor headways: 14 = 2×7, 21 = 3×7, 18 = 2×3². LCM(14, 21, 18) = 2 × 9 × 7 = 126 minutes = 2 hours 6 minutes. First simultaneous convergence after 06:00 occurs at 08:06. Adding the mandatory 15-minute clearance buffer gives 08:06 + 0:15 = 08:21 (code 0821).",
+        "exact_solution": "0821"
+      },
+      {
+        "name": "Rail Track Switchboard Routing Graph",
+        "type": "Constrained directed graph pathfinding",
+        "clues": [
+          "Illuminated wall mimic board showing switches L1–L5 (N = Straight/Normal, R = Diverging/Reverse) and live red occupancy lamps on North Track N2, Flooded Sump S4, and East Tunnel Bumper",
+          "600V Third-Rail Fault Diagram uncovered inside Relay Cabinet marking energized short-circuits on Crossover C1 and Rail N4"
+        ],
+        "deduction_steps": "Trace Portal IN to Emergency Exit Siding OUT avoiding both red occupied tracks and 600V faulted segments: L1 = R (diverts South around occupied N2); L2 = N (stays South past 600V fault on Crossover C1); L3 = R (crosses South→Center avoiding flooded Sump S4); L4 = N (stays Center straight past 600V fault on Rail N4); L5 = R (diverts from Tunnel Bumper into Exit Siding OUT). Unique path: R · N · R · N · R.",
+        "exact_solution": "L1=R, L2=N, L3=R, L4=N, L5=R"
+      }
+    ],
+    "walkthrough_order": [
+      "Timetable Board → note 06:00 joint start, 14/21/18 min headways, +15 min buffer, and collect Bakelite Deadman T-Grip from inspection tray",
+      "Relay Cabinet → calculate LCM(14,21,18)=126 min → 08:06 + 15 min = 08:21 → enter 0821 → inspect 600V Fault Diagram (C1 & N4 shorted)",
+      "Mimic Board → cross-reference red occupancy lamps (N2, S4, East Bumper) with C1/N4 faults to deduce unique switch state R-N-R-N-R",
+      "Lever Frame → 2-step pull levers L1–L5 to R · N · R · N · R → throw master release bar → collect Steel Deadman Key Shank",
+      "Toolbox → combine Steel Deadman Key Shank + Bakelite Deadman T-Grip → Deadman Brake Master Key",
+      "Stair Door → 2-step insert Deadman Brake Master Key → depress plunger and turn clockwise → exit onto subway platform → Escape"
+    ],
+    "photo_count": 14,
+    "photo_manifest": [
+      "r33_room_main.jpg",
+      "r33_room_cleared.jpg",
+      "r33_timetable_closed.jpg",
+      "r33_timetable_empty.jpg",
+      "r33_relaycabinet_locked.jpg",
+      "r33_relaycabinet_open.jpg",
+      "r33_mimicboard_detail.jpg",
+      "r33_leverframe_locked.jpg",
+      "r33_leverframe_set.jpg",
+      "r33_leverframe_open.jpg",
+      "r33_leverframe_empty.jpg",
+      "r33_door_closed.jpg",
+      "r33_door_key_in.jpg",
+      "r33_door_open.jpg"
+    ]
+  },
+  {
+    "id": 34,
+    "act": 4,
+    "act_name": "Industrial & Maritime Marvels",
+    "difficulty_tier": "Very Hard",
+    "difficulty_score": 64,
+    "title_en": "The Hydro Turbine Hall",
+    "title_zh": "水电站水轮机大厅",
+    "setting_en": "1941 monumental poured-concrete Art-Moderne hydroelectric dam generator gallery with painted steel Francis turbine housings and curved slate switchgear wall",
+    "setting_zh": "1941年现代装饰主义浇筑混凝土水电站水轮机长廊，配钢制混流式水轮机壳体与弧形石板高压配电墙",
+    "lighting_mood": "Cool concrete clerestory daylight & pulsing amber fault beacon → blazing white generator bus lights and sunlit spillway portal",
+    "wide_shot_initial": "r34_room_main.jpg (Francis turbine idle, switchgear bus lamps dark, amber warning beacon glowing)",
+    "wide_shot_changed": "r34_room_synced.jpg (overhead generator bus lights blazing white, turbine speed lamp green, synchroscope energized)",
+    "zoom_spots": [
+      "flowchart",
+      "penstocks",
+      "synchroscope",
+      "breakerpanel",
+      "gallerydoor"
+    ],
+    "items": [
+      {
+        "id": "busFuse",
+        "name_en": "Heavy Copper Bus Fuse",
+        "name_zh": "重型紫铜母线熔断器",
+        "found_in": "penstocks",
+        "used_on": "combine"
+      },
+      {
+        "id": "breakerHandle",
+        "name_en": "Insulated Breaker Lever",
+        "name_zh": "绝缘断路器操作柄",
+        "found_in": "synchroscope",
+        "used_on": "combine"
+      },
+      {
+        "id": "fusedBreakerArm",
+        "name_en": "Fused High-Voltage Breaker Arm",
+        "name_zh": "装入熔丝的高压断路器拉杆",
+        "found_in": "combine",
+        "used_on": "breakerpanel"
+      }
+    ],
+    "toolbox_combines": [
+      {
+        "item_a": "busFuse",
+        "item_b": "breakerHandle",
+        "result": "fusedBreakerArm",
+        "mechanic": "Inspect the Insulated Breaker Lever, manually select Heavy Copper Bus Fuse, and snap the cartridge firmly into the brass spring jaws"
+      }
+    ],
+    "two_step_actions": [
+      {
+        "target": "brass 360° phase-angle synchroscope",
+        "step1_state": "r34_synchroscope_set.jpg (Advance-Trip bezel rotated cleanly to 342°)",
+        "step2_result": "r34_synchroscope_open.jpg (synch solenoid unlatches lower brass recess exposing Insulated Breaker Lever)"
+      },
+      {
+        "target": "slate high-voltage oil-breaker knife switch",
+        "step1_state": "r34_breaker_seated.jpg (Fused High-Voltage Breaker Arm seated downward in open switch jaws)",
+        "step2_result": "r34_breaker_closed.jpg (throwing lever UP into SYNCH-CLOSED closes grid tie and releases magnetic lock on steel gallery door)"
+      }
+    ],
+    "core_puzzles": [
+      {
+        "name": "Three-Penstock Water Flow Conservation",
+        "type": "3×3 linear equation system",
+        "clues": [
+          "Engraved bronze hydraulic balancing plaque on turbine pedestal: (1) Total Tailrace Capacity: P1 + P2 + P3 = 110 m³/s; (2) Cavitation Balance: P1 - P2 = 15 m³/s; (3) Surge Bypass Limit: P2 + 2·P3 = 100 m³/s",
+          "Three steel intake handwheels P1, P2, P3 stepped in 5 m³/s increments"
+        ],
+        "deduction_steps": "From (2), P1 = P2 + 15. Substitute into (1): (P2 + 15) + P2 + P3 = 110 → 2·P2 + P3 = 95 → P3 = 95 - 2·P2. Substitute into (3): P2 + 2(95 - 2·P2) = 100 → 190 - 3·P2 = 100 → 3·P2 = 90 → P2 = 30 m³/s. Then P1 = 30 + 15 = 45 m³/s, and P3 = 95 - 60 = 35 m³/s. Determinant = -3 ≠ 0, guaranteeing a unique solution.",
+        "exact_solution": "P1 = 45 m³/s, P2 = 30 m³/s, P3 = 35 m³/s"
+      },
+      {
+        "name": "Phase-Angle Synchroscope Advance Firing",
+        "type": "AC electrical slip-frequency kinematics",
+        "clues": [
+          "Analog frequency meters beside synchroscope: Grid Bus f_grid = 60.00 Hz, Generator #3 f_gen = 60.25 Hz (running fast clockwise)",
+          "Westinghouse slate placard: 'OIL BREAKER CLOSING LAG = 0.20 s | SET ADVANCE-TRIP RING TO 360° − ADVANCE ANGLE SO CONTACTS CLOSE AT 0°'"
+        ],
+        "deduction_steps": "Compute slip frequency: Δf = 60.25 - 60.00 = +0.25 Hz (0.25 revolutions per second). Convert to angular slip velocity: 0.25 × 360°/s = 90°/s clockwise. During the 0.20 s mechanical closing lag, the phase needle sweeps 90°/s × 0.20 s = 18°. To kiss at 0° (360°), fire 18° early: 360° - 18° = 342°.",
+        "exact_solution": "342°"
+      }
+    ],
+    "walkthrough_order": [
+      "Hydraulic Flowchart → read the three bronze penstock flow conservation equations",
+      "Penstock Gates → solve P1=45, P2=30, P3=35 m³/s → dial all three handwheels → turbine spins up, powering switchgear & opening oil cabinet → collect Heavy Copper Bus Fuse",
+      "Synchroscope → read f_grid 60.00 Hz, f_gen 60.25 Hz, closing lag 0.20 s → compute 360° - (0.25×360×0.20) = 342° → 2-step set advance ring to 342° → collect Insulated Breaker Lever",
+      "Toolbox → combine Heavy Copper Bus Fuse + Insulated Breaker Lever → Fused High-Voltage Breaker Arm",
+      "Breaker Panel → 2-step seat Fused Breaker Arm in knife-switch jaws → throw lever UP to SYNCH-CLOSED → steel dam gallery door unlocks → Escape"
+    ],
+    "photo_count": 14,
+    "photo_manifest": [
+      "r34_room_main.jpg",
+      "r34_room_synced.jpg",
+      "r34_flowchart_detail.jpg",
+      "r34_penstocks_idle.jpg",
+      "r34_penstocks_open.jpg",
+      "r34_penstocks_empty.jpg",
+      "r34_synchroscope_idle.jpg",
+      "r34_synchroscope_set.jpg",
+      "r34_synchroscope_open.jpg",
+      "r34_synchroscope_empty.jpg",
+      "r34_breaker_open_slot.jpg",
+      "r34_breaker_seated.jpg",
+      "r34_breaker_closed.jpg",
+      "r34_door_open.jpg"
+    ]
+  },
+  {
+    "id": 35,
+    "act": 4,
+    "act_name": "Industrial & Maritime Marvels",
+    "difficulty_tier": "Very Hard",
+    "difficulty_score": 65,
+    "title_en": "The Fresnel Lantern Crown",
+    "title_zh": "古灯塔菲涅尔透镜室",
+    "setting_en": "1889 circular glass-and-cast-iron top lantern gallery of a coastal granite lighthouse housing a first-order brass-and-crystal Fresnel lens rotating on a mercury bath",
+    "setting_zh": "1889年花岗岩海岸灯塔顶层圆形铸铁玻璃灯笼室，中央矗立着水银槽旋转一等菲涅尔水晶透镜",
+    "lighting_mood": "Midnight ocean storm moonlight & dim inspection wick → dazzling collimated golden Fresnel beam sweeping glass mullions",
+    "wide_shot_initial": "r35_room_main.jpg (Fresnel crystal cage unlit in stormy midnight gloom, floor storm hatch dogged tight)",
+    "wide_shot_changed": "r35_room_beam_lit.jpg (blazing collimated golden Fresnel beam cutting across glass gallery and illuminating compass mullions)",
+    "zoom_spots": [
+      "oilbench",
+      "almanac",
+      "fresnel",
+      "clockwork",
+      "stormhatch"
+    ],
+    "items": [
+      {
+        "id": "wickCartridge",
+        "name_en": "Kerosene Cotton Wick Cartridge",
+        "name_zh": "煤油棉芯灯筒",
+        "found_in": "oilbench",
+        "used_on": "combine"
+      },
+      {
+        "id": "brassChimney",
+        "name_en": "Fluted Brass Lamp Chimney",
+        "name_zh": "棱纹黄铜灯罩筒",
+        "found_in": "almanac",
+        "used_on": "combine"
+      },
+      {
+        "id": "argandBurner",
+        "name_en": "Assembled Argand Burner",
+        "name_zh": "组装阿甘德灯头",
+        "found_in": "combine",
+        "used_on": "fresnel"
+      },
+      {
+        "id": "doggingSpoke",
+        "name_en": "Cast-Iron Storm-Hatch Spoke",
+        "name_zh": "铸铁风暴舱盖扳手杆",
+        "found_in": "clockwork",
+        "used_on": "stormhatch"
+      }
+    ],
+    "toolbox_combines": [
+      {
+        "item_a": "wickCartridge",
+        "item_b": "brassChimney",
+        "result": "argandBurner",
+        "mechanic": "Inspect the Fluted Brass Lamp Chimney, manually select Kerosene Cotton Wick Cartridge, and lock the bayonet collar to form the Argand Burner"
+      }
+    ],
+    "two_step_actions": [
+      {
+        "target": "first-order Fresnel lens focal carriage",
+        "step1_state": "r35_fresnel_burner_in.jpg (Assembled Argand Burner seated and ignited in central brass cradle)",
+        "step2_result": "r35_fresnel_collimated.jpg (setting focusing rail to v=30 cm and catadioptric rings to 42° collimates golden beam rotating through compass sectors)"
+      },
+      {
+        "target": "bronze floor storm-hatch dogging wheel",
+        "step1_state": "r35_hatch_spoke_in.jpg (Cast-Iron Storm-Hatch Spoke inserted into rusted central wheel boss)",
+        "step2_result": "r35_hatch_open.jpg (spinning wheel counterclockwise retracts 6 perimeter dogs and lifts hatch to spiral stone stairs)"
+      }
+    ],
+    "core_puzzles": [
+      {
+        "name": "Oil-Wick Parabolic & Catadioptric Alignment",
+        "type": "Thin-lens equation & Snell critical angle optics",
+        "clues": [
+          "Brass Fresnel Focal Gauge on oil bench: primary bullseye focal length f = 12 cm, fixed burner distance u = 20 cm, engraved thin-lens law 1/u + 1/v = 1/f",
+          "1889 Admiralty Optics Table in almanac: Crown Flint Glass refractive index n = 1.50; Total Internal Reflection critical angle θ_c = arcsin(1/n) rounded to nearest degree"
+        ],
+        "deduction_steps": "Solve thin-lens focal distance: 1/v = 1/12 - 1/20 = (5 - 3)/60 = 2/60 = 1/30 → v = 30 cm. Compute prism total-internal-reflection angle: arcsin(1 / 1.50) = arcsin(0.6667) = 41.81° → 42°. Set focusing mirror Vernier rail to 30 cm and both upper/lower catadioptric prism tilt rings to 42°.",
+        "exact_solution": "Rail v = 30 cm; Catadioptric Prisms = ±42°"
+      },
+      {
+        "name": "Clockwork Lens Flash-Period Cipher",
+        "type": "Maritime Admiralty light-characteristic decoding",
+        "clues": [
+          "Rotating Fresnel beam sweeps clockwise across 4 compass mullions (N → E → S → W) timed against the 1-second clockwork pendulum: N = 3s light / 2s dark; E = 1s light / 4s dark; S = 2s light / 1s dark; W = 4s light / 3s dark",
+          "1889 Trinity House Light List on almanac defining Fl (light < dark), Oc (light > dark), Iso (light = dark) and mapping 8 beacons: Iso 6s→1, Oc 7s→2, Iso 4s→3, Fl 5s→4, Fl 7s→6, Oc 5s→7, Fl 3s→8, Oc 3s→9"
+        ],
+        "deduction_steps": "Classify each compass sector by total period and light-vs-dark dominance: N (3s on, 2s off) = Oc 5s → 7; E (1s on, 4s off) = Fl 5s → 4; S (2s on, 1s off) = Oc 3s → 9; W (4s on, 3s off) = Oc 7s → 2. Reading N → E → S → W gives 7492.",
+        "exact_solution": "7492"
+      }
+    ],
+    "walkthrough_order": [
+      "Oil Bench → read focal gauge (f=12 cm, u=20 cm) and collect Kerosene Cotton Wick Cartridge",
+      "Almanac Desk → read Admiralty Optics Table (n=1.50) and Trinity House Light List; open drawer for Fluted Brass Lamp Chimney",
+      "Toolbox → combine Wick Cartridge + Brass Chimney → Assembled Argand Burner",
+      "Fresnel Core → 2-step seat Argand Burner → set mirror rail to v=30 cm and catadioptric rings to 42° → golden beam illuminates 4 compass flash patterns",
+      "Clockwork Weight-Box → decode N/E/S/W flashes (Oc 5s, Fl 5s, Oc 3s, Oc 7s) → dial 7492 → collect Cast-Iron Storm-Hatch Spoke",
+      "Storm Hatch → 2-step insert Dogging Spoke → spin wheel counterclockwise and lift bronze floor hatch → Escape"
+    ],
+    "photo_count": 14,
+    "photo_manifest": [
+      "r35_room_main.jpg",
+      "r35_room_beam_lit.jpg",
+      "r35_oilbench_full.jpg",
+      "r35_oilbench_empty.jpg",
+      "r35_almanac_full.jpg",
+      "r35_almanac_empty.jpg",
+      "r35_fresnel_dark.jpg",
+      "r35_fresnel_burner_in.jpg",
+      "r35_fresnel_collimated.jpg",
+      "r35_clockwork_locked.jpg",
+      "r35_clockwork_open.jpg",
+      "r35_clockwork_empty.jpg",
+      "r35_hatch_spoke_in.jpg",
+      "r35_hatch_open.jpg"
+    ]
+  },
+  {
+    "id": 36,
+    "act": 4,
+    "act_name": "Industrial & Maritime Marvels",
+    "difficulty_tier": "Very Hard",
+    "difficulty_score": 65,
+    "title_en": "The Warbird Hangar Cockpit",
+    "title_zh": "复古机库驾驶舱",
+    "setting_en": "1944 corrugated-steel aviation hangar framing the riveted aluminum cockpit of a twin-engine photo-reconnaissance aircraft with locked sliding canopy",
+    "setting_zh": "1944年波纹钢机库内停放的双发高空侦察机铝制铆接驾驶舱，滑动座舱盖处于气动锁止状态",
+    "lighting_mood": "Dusty golden skylight shafts & crimson wing-imbalance warning → glowing emerald phosphor avionics and bright hangar daylight",
+    "wide_shot_initial": "r36_room_main.jpg (cockpit instruments unlit except red WING IMBALANCE lamp, greenhouse canopy locked closed)",
+    "wide_shot_changed": "r36_room_powered.jpg (green phosphor avionics illuminated across instrument panel, fuel gauges balanced at 120 gal)",
+    "zoom_spots": [
+      "toolboxcart",
+      "fuelpanel",
+      "kneeboard",
+      "instrumentdash",
+      "canopyhatch"
+    ],
+    "items": [
+      {
+        "id": "magnetoBlade",
+        "name_en": "Brass Magneto Key Blade",
+        "name_zh": "黄铜磁电机钥匙齿杆",
+        "found_in": "toolboxcart",
+        "used_on": "combine"
+      },
+      {
+        "id": "magnetoBow",
+        "name_en": "Stamped Steel Ignition Bow",
+        "name_zh": "冲压钢点火钥匙柄",
+        "found_in": "fuelpanel",
+        "used_on": "combine"
+      },
+      {
+        "id": "magnetoKey",
+        "name_en": "Aircraft Magneto Ignition Key",
+        "name_zh": "航空磁电机点火钥匙",
+        "found_in": "combine",
+        "used_on": "instrumentdash"
+      }
+    ],
+    "toolbox_combines": [
+      {
+        "item_a": "magnetoBlade",
+        "item_b": "magnetoBow",
+        "result": "magnetoKey",
+        "mechanic": "Inspect the Brass Magneto Key Blade, manually select Stamped Steel Ignition Bow, and press-pin the brass rivet to assemble the Aircraft Magneto Ignition Key"
+      }
+    ],
+    "two_step_actions": [
+      {
+        "target": "twin-engine magneto ignition switch",
+        "step1_state": "r36_dash_key_in.jpg (Aircraft Magneto Ignition Key seated at OFF after setting Directional Gyro to 048°)",
+        "step2_result": "r36_dash_started.jpg (turning key through BOTH → L → R → BOTH → START pressurizes pneumatic canopy accumulator)"
+      },
+      {
+        "target": "sliding aluminum greenhouse canopy",
+        "step1_state": "r36_canopy_unlatched.jpg (red emergency pneumatic canopy release handle pulled down)",
+        "step2_result": "r36_canopy_open.jpg (sliding canopy rails rolled fully aft opening onto sunlit hangar floor)"
+      }
+    ],
+    "core_puzzles": [
+      {
+        "name": "Four-Tank Fuel Crossfeed Balance",
+        "type": "Flow-network mass conservation",
+        "clues": [
+          "Four wing tank gauges: Outer Left L2 = 180 gal, Inner Left L1 = 90 gal, Inner Right R1 = 150 gal, Outer Right R2 = 60 gal",
+          "Three metered unidirectional transfer conduits stepped in 30 gal increments: Valve A (L2 → L1), Valve B (L1 → R1), Valve C (R1 → R2); boost pump fires all three simultaneously to equalize all four tanks"
+        ],
+        "deduction_steps": "Total fuel = 180 + 90 + 150 + 60 = 480 gal → equalized target = 480 / 4 = 120 gal per tank. Solve sequentially from left wingtip: L2 needs 180 - a = 120 → a = 60 gal. L1 then holds 90 + 60 - b = 120 → b = 30 gal. R1 holds 150 + 30 - c = 120 → c = 60 gal. Check R2: 60 + 60 = 120 gal. Unique metered flow: 60 / 30 / 60.",
+        "exact_solution": "Valve A = 60 gal, Valve B = 30 gal, Valve C = 60 gal"
+      },
+      {
+        "name": "Magnetic-Heading Wind-Triangle & Magneto Run-Up",
+        "type": "Vector navigation trigonometry & procedural sequence",
+        "clues": [
+          "Aluminum kneeboard recon dispatch at 20,000 ft: Desired True Course TC = 090° (Due East), True Airspeed TAS = 120 kt, Wind from 360° (North) at 60 kt, Sectional Chart Variation = 12° E",
+          "Riveted cockpit pre-start placard: 'MAGNETO DROP CHECK: PRIME BOTH → CHECK LEFT → CHECK RIGHT → RESTORE BOTH → ENGAGE START'"
+        ],
+        "deduction_steps": "Wind from 360° blows Due South at 60 kt perpendicular to Eastbound TC 090°. To cancel southward drift, crab North (left of 090°) by Wind Correction Angle WCA = arcsin(60 / 120) = arcsin(0.5) = 30° → True Heading = 090° - 30° = 060°. Apply 12° E Magnetic Variation (East is Least, subtract East) → Magnetic Heading = 060° - 12° = 048°. Set Directional Gyro bug to 048° to flip open magneto shield, then rotate key through BOTH → L → R → BOTH → START.",
+        "exact_solution": "Gyro Heading 048°; Magneto BOTH → L → R → BOTH → START"
+      }
+    ],
+    "walkthrough_order": [
+      "Mechanic's Toolbox Cart → collect Brass Magneto Key Blade",
+      "Fuel Manifold → compute 480/4 = 120 gal/tank → set crossfeed meters A=60, B=30, C=60 → pull boost switch → avionics power up & map flap opens → collect Stamped Steel Ignition Bow",
+      "Pilot's Kneeboard → read recon vector dispatch (TC 090°, TAS 120 kt, Wind 360°@60 kt, VAR 12° E) and radial magneto run-up checklist",
+      "Toolbox → combine Brass Magneto Key Blade + Stamped Steel Ignition Bow → Aircraft Magneto Ignition Key",
+      "Instrument Dash → solve WCA=30° (TH 060°) minus 12° E = 048° → dial Directional Gyro to 048° → 2-step insert Magneto Key and cycle BOTH → L → R → BOTH → START",
+      "Canopy Hatch → 2-step pull pneumatic release handle → roll canopy aft into hangar → Escape"
+    ],
+    "photo_count": 14,
+    "photo_manifest": [
+      "r36_room_main.jpg",
+      "r36_room_powered.jpg",
+      "r36_toolbox_full.jpg",
+      "r36_toolbox_empty.jpg",
+      "r36_fuelpanel_imbalanced.jpg",
+      "r36_fuelpanel_balanced.jpg",
+      "r36_fuelpanel_empty.jpg",
+      "r36_kneeboard_detail.jpg",
+      "r36_dash_locked.jpg",
+      "r36_dash_gyro_set.jpg",
+      "r36_dash_key_in.jpg",
+      "r36_dash_started.jpg",
+      "r36_canopy_unlatched.jpg",
+      "r36_canopy_open.jpg"
+    ]
+  },
+  {
+    "id": 37,
+    "act": 4,
+    "act_name": "Industrial & Maritime Marvels",
+    "difficulty_tier": "Very Hard",
+    "difficulty_score": 66,
+    "title_en": "The Victorian Iron Foundry",
+    "title_zh": "维多利亚铸铁工坊",
+    "setting_en": "1892 brick-vaulted Victorian ironworks pattern room with green-sand casting flasks, overhead iron chain hoist, cupola crucible hearth, and riveted blast door",
+    "setting_zh": "1892年维多利亚时代红砖拱顶铸铁工坊模型室，陈列型砂铸箱、铁链葫芦、坩埚熔炉与铆接防爆铁门",
+    "lighting_mood": "Sooty amber gas-mantle sconces & muffled dark furnace → roaring white-orange blast glare flooding the foundry floor",
+    "wide_shot_initial": "r37_room_main.jpg (blast-furnace damper closed at 500°C, foundry shadows heavy, riveted blast door locked)",
+    "wide_shot_changed": "r37_room_blast_lit.jpg (damper chain raised, roaring 1150°C orange-white cupola glare reflecting off brick arches)",
+    "zoom_spots": [
+      "ingotrack",
+      "damper",
+      "crucible",
+      "sandmold",
+      "foundrydoor"
+    ],
+    "items": [
+      {
+        "id": "copperIngot",
+        "name_en": "Ingot C (Unmarked Copper Bar)",
+        "name_zh": "C号金属锭（红铜）",
+        "found_in": "ingotrack",
+        "used_on": "combine"
+      },
+      {
+        "id": "emptyCrucible",
+        "name_en": "Graphite Crucible in Tongs",
+        "name_zh": "火钳夹持的石墨坩埚",
+        "found_in": "ingotrack",
+        "used_on": "combine"
+      },
+      {
+        "id": "loadedCrucible",
+        "name_en": "Crucible Loaded with Ingot C",
+        "name_zh": "装入C号锭的坩埚",
+        "found_in": "combine",
+        "used_on": "crucible"
+      },
+      {
+        "id": "moltenCrucible",
+        "name_en": "Molten Copper Crucible",
+        "name_zh": "满盛熔融铜液的坩埚",
+        "found_in": "crucible",
+        "used_on": "sandmold"
+      },
+      {
+        "id": "castCopperKey",
+        "name_en": "Freshly Cast Copper Foundry Key",
+        "name_zh": "新铸紫铜工坊钥匙",
+        "found_in": "sandmold",
+        "used_on": "foundrydoor"
+      }
+    ],
+    "toolbox_combines": [
+      {
+        "item_a": "copperIngot",
+        "item_b": "emptyCrucible",
+        "result": "loadedCrucible",
+        "mechanic": "Inspect the Graphite Crucible in Tongs, manually select Ingot C (Copper), and seat the metal bar inside the crucible bowl"
+      }
+    ],
+    "two_step_actions": [
+      {
+        "target": "cupola blast-furnace hearth",
+        "step1_state": "r37_crucible_heating.jpg (Crucible Loaded with Ingot C lowered into 1150°C white-hot hearth)",
+        "step2_result": "r37_crucible_idle.jpg (lifting glowing Molten Copper Crucible out into toolbox leaves open blast hearth empty)"
+      },
+      {
+        "target": "two-part green-sand key casting flask",
+        "step1_state": "r37_sandmold_poured.jpg (molten orange copper poured from crucible into wooden flask sprue gate)",
+        "step2_result": "r37_sandmold_open.jpg (quenching and splitting cope-and-drag sand flask exposes Freshly Cast Copper Foundry Key)"
+      },
+      {
+        "target": "riveted ironworks blast door",
+        "step1_state": "r37_door_key_in.jpg (Freshly Cast Copper Foundry Key inserted into heavy warded iron lockbox)",
+        "step2_result": "r37_door_open.jpg (turning key withdraws heavy bolt and swings iron blast door open onto cobbled yard)"
+      }
+    ],
+    "core_puzzles": [
+      {
+        "name": "Archimedes Specific-Gravity Density Ranking",
+        "type": "Mass-to-volume ratio & metallurgical identification",
+        "clues": [
+          "Four unmarked metal bars with dry mass tags and water-displacement volumes: Ingot A (584 g, 80 cm³), Ingot B (474 g, 60 cm³), Ingot C (445 g, 50 cm³), Ingot D (452 g, 40 cm³)",
+          "1892 Victorian Smelting Chart: Tin = 7.30 g/cm³ (melts 232°C), Iron = 7.90 g/cm³ (melts 1538°C), Copper = 8.90 g/cm³ (melts 1085°C), Lead = 11.30 g/cm³ (melts 327°C)",
+          "Blast-furnace counterweight damper governor stamped ascending: '7.3 → 7.9 → 8.9 → 11.3'"
+        ],
+        "deduction_steps": "Sorting by raw dry mass gives the trap order C (445) < D (452) < B (474) < A (584). Computing true density ρ = m/V yields: A = 584/80 = 7.30 (Tin), B = 474/60 = 7.90 (Iron), C = 445/50 = 8.90 (Copper), D = 452/40 = 11.30 (Lead). Seat test weights in density order A → B → C → D to release the blast-furnace damper chain and raise furnace heat to 1150°C.",
+        "exact_solution": "Density Order A (Tin) → B (Iron) → C (Copper) → D (Lead)"
+      },
+      {
+        "name": "Blast-Furnace Alloy Melting Threshold",
+        "type": "Thermal window constraint deduction",
+        "clues": [
+          "Open cupola blast gauge tops out at exactly 1150°C",
+          "Brass pattern-maker placard nailed to green-sand key flask: 'WARDED BOLT TORQUE REQUIRES HARD METAL (MELT > 900°C)'"
+        ],
+        "deduction_steps": "Evaluate all four identified metals against the thermal/hardness window 900°C < T_melt < 1150°C: Tin (232°C) and Lead (327°C) are too soft (< 900°C); Iron (1538°C) will not melt at 1150°C. Only Ingot C (Copper, 1085°C) both melts in the cupola and casts hard enough to turn the iron blast lock.",
+        "exact_solution": "Melt & Cast Ingot C (Copper, 1085°C)"
+      }
+    ],
+    "walkthrough_order": [
+      "Ingot Rack → measure dry weights & water displacements of A–D, study 1892 Smelting Chart, and collect Graphite Crucible in Tongs",
+      "Blast Damper → calculate densities ρ = 7.3 / 7.9 / 8.9 / 11.3 → arrange A → B → C → D on damper counterweight rack → pull chain → furnace surges to 1150°C",
+      "Sand Mold → read hardness requirement (>900°C) → cross-reference 1150°C ceiling to select Ingot C (Copper, 1085°C) from rack",
+      "Toolbox → combine Ingot C + Graphite Crucible in Tongs → Crucible Loaded with Ingot C",
+      "Crucible Hearth → 2-step lower loaded crucible into 1150°C coals → lift out Molten Copper Crucible",
+      "Sand Mold → 2-step pour molten copper into key flask sprue → quench & crack flask open → collect Freshly Cast Copper Foundry Key",
+      "Foundry Blast Door → 2-step insert Cast Copper Key → turn bolt and swing heavy iron door open → Escape"
+    ],
+    "photo_count": 15,
+    "photo_manifest": [
+      "r37_room_main.jpg",
+      "r37_room_blast_lit.jpg",
+      "r37_ingots_full.jpg",
+      "r37_ingots_empty.jpg",
+      "r37_damper_locked.jpg",
+      "r37_damper_open.jpg",
+      "r37_crucible_idle.jpg",
+      "r37_crucible_heating.jpg",
+      "r37_sandmold_closed.jpg",
+      "r37_sandmold_poured.jpg",
+      "r37_sandmold_open.jpg",
+      "r37_sandmold_empty.jpg",
+      "r37_door_closed.jpg",
+      "r37_door_key_in.jpg",
+      "r37_door_open.jpg"
+    ]
+  },
+  {
+    "id": 38,
+    "act": 4,
+    "act_name": "Industrial & Maritime Marvels",
+    "difficulty_tier": "Expert",
+    "difficulty_score": 67,
+    "title_en": "The Alpine Rack Switchhouse",
+    "title_zh": "瑞士山地齿轮铁路扳道房",
+    "setting_en": "1912 timber-and-granite Swiss Jungfrau-style cog-railway switchhouse perched on a snowy granite ridge overlooking steep Abt-rack tracks and iron semaphore blades",
+    "setting_zh": "1912年瑞士少女峰风格木石结构齿轨铁路扳道房，矗立雪峰花岗岩峭壁之上，窗外可见阿布特齿轨与机械臂板信号机",
+    "lighting_mood": "Crisp blue-white Alpine snow glare & cast-iron stove warmth → bright sunlit track clearance through bay windows with raised semaphore arm",
+    "wide_shot_initial": "r38_room_main.jpg (red-white semaphore blade horizontal STOP outside snowy window, cast-iron gearbox empty, chalet door bolted)",
+    "wide_shot_changed": "r38_room_cleared.jpg (semaphore blade raised 45° CLEAR against sunlit peaks, emerald track-lock lamp glowing)",
+    "zoom_spots": [
+      "snowwindow",
+      "logbook",
+      "gearbox",
+      "semaphore",
+      "chaletdoor"
+    ],
+    "items": [
+      {
+        "id": "pinion16",
+        "name_en": "16-Tooth Brass Spur Pinion",
+        "name_zh": "16齿黄铜正齿轮",
+        "found_in": "snowwindow",
+        "used_on": "combine"
+      },
+      {
+        "id": "cotterPin",
+        "name_en": "Bronze Shaft Cotter Pin",
+        "name_zh": "青铜轴键开口销",
+        "found_in": "snowwindow",
+        "used_on": "combine"
+      },
+      {
+        "id": "keyedPinion16",
+        "name_en": "Keyed 16-Tooth Brass Pinion",
+        "name_zh": "装配键销的16齿齿轮",
+        "found_in": "combine",
+        "used_on": "gearbox"
+      }
+    ],
+    "toolbox_combines": [
+      {
+        "item_a": "pinion16",
+        "item_b": "cotterPin",
+        "result": "keyedPinion16",
+        "mechanic": "Inspect the 16-Tooth Brass Spur Pinion, manually pick Bronze Shaft Cotter Pin, and seat it through the hub keyway so it transmits torque on Shaft 3"
+      }
+    ],
+    "two_step_actions": [
+      {
+        "target": "two-stage compound cast-iron gearbox",
+        "step1_state": "r38_gearbox_meshed.jpg (gears Z1=15T, Z2=25T, Keyed Z3=16T, Z4=36T seated cleanly on center-spaced shafts)",
+        "step2_result": "r38_gearbox_engaged.jpg (pulling clutch cover down meshes the 15:4 reduction drive to the semaphore wall quadrant)"
+      },
+      {
+        "target": "manual painted-iron Alpine semaphore lever",
+        "step1_state": "r38_semaphore_catch.jpg (brass spring quadrant grip squeezed free of vertical STOP notch)",
+        "step2_result": "r38_semaphore_pulled.jpg (lever pulled full back to 45° CLEAR notch, mechanically retracting linked iron rod bolt on chalet door)"
+      }
+    ],
+    "core_puzzles": [
+      {
+        "name": "Alpine Snow-Gauge Survey Subtraction",
+        "type": "Geodetic datum elevation arithmetic",
+        "clues": [
+          "Red-and-white vertical snow depth pole outside bay window: top cap stamped '2450.00 m ASL', calibrated upper markings show '1.85 m' exposed above snowpack",
+          "Granite sill survey benchmark plaque: 'RAIL CROWN = 2446.50 m ASL | POLE BASE = RAIL CROWN - 0.50 m'",
+          "Swiss Federal Railway winter gear-ratio table in logbook: <100 cm → 2:1; 100–149 cm → 3:1; 150–199 cm → 15:4 (3.75:1); ≥200 cm → Track Closed"
+        ],
+        "deduction_steps": "Snow surface elevation = Pole Top - Exposed Length = 2450.00 - 1.85 = 2448.15 m ASL. Snowpack depth strictly above the Rail Crown = 2448.15 - 2446.50 = 1.65 m = 165 cm (note: Pole Base at 2446.00 m is a survey distractor since depth is measured over the rail crown). Entering 165 cm on the snow-report dial box unlocks the missing 16T Pinion & Cotter Pin, and the logbook maps 165 cm (150–199 cm band) to required reduction ratio 15:4.",
+        "exact_solution": "165 cm snow over rail → Gear Ratio 15:4"
+      },
+      {
+        "name": "Compound Rack-and-Pinion Gear Tooth Ratio",
+        "type": "Constrained mechanical kinematics & center-distance matching",
+        "clues": [
+          "Cast-iron two-stage housing stamped with fixed shaft center spacings: Stage 1 'Z1 + Z2 = 40 TEETH' and Stage 2 'Z3 + Z4 = 52 TEETH'",
+          "Required torque reduction ratio from winter table: (Z2 / Z1) × (Z4 / Z3) = 15 / 4",
+          "Six distinct brass spur gears available (each used at most once): 15T, 16T (unlocked), 24T, 25T, 28T, 36T"
+        ],
+        "deduction_steps": "Pairs summing to 40: {15, 25} or {16, 24}. Pairs summing to 52: {16, 36} or {24, 28}. Because each gear is unique, picking {16, 24} for Stage 1 leaves neither valid pair for Stage 2 (both share 16 or 24). Thus Stage 1 MUST be {15, 25}. Between {16, 36} and {24, 28} for Stage 2, {24, 28} introduces an uncancellable prime factor of 7. Thus Stage 2 MUST be {16, 36}. Orienting driver/driven for reduction 15/4: (25/15) × (36/16) = (5/3) × (9/4) = 45/12 = 15/4. Unique assignment: Z1=15T, Z2=25T, Z3=16T, Z4=36T.",
+        "exact_solution": "Z1=15T, Z2=25T, Z3=16T, Z4=36T"
+      }
+    ],
+    "walkthrough_order": [
+      "Snow Window → read pole top 2450.00 m, exposed 1.85 m, rail crown 2446.50 m → compute 2448.15 - 2446.50 = 165 cm → dial 165 on snow-report box → collect 16T Pinion + Bronze Cotter Pin",
+      "Logbook → look up 165 cm in winter torque table → required compound reduction ratio = 15:4",
+      "Toolbox → combine 16T Pinion + Bronze Cotter Pin → Keyed 16-Tooth Brass Pinion",
+      "Gearbox → solve Z1+Z2=40, Z3+Z4=52, (Z2/Z1)×(Z4/Z3)=15/4 → 2-step mount 15T-25T and 16T-36T → engage clutch cover",
+      "Semaphore Lever → 2-step squeeze brass quadrant catch → pull lever to 45° CLEAR → arm rises outside & linked door bolt retracts",
+      "Chalet Door → push heavy timber door open onto sunlit Alpine cog-railway platform → Escape"
+    ],
+    "photo_count": 14,
+    "photo_manifest": [
+      "r38_room_main.jpg",
+      "r38_room_cleared.jpg",
+      "r38_snowwindow_view.jpg",
+      "r38_snowwindow_open.jpg",
+      "r38_snowwindow_empty.jpg",
+      "r38_logbook_table.jpg",
+      "r38_gearbox_empty.jpg",
+      "r38_gearbox_meshed.jpg",
+      "r38_gearbox_engaged.jpg",
+      "r38_semaphore_locked.jpg",
+      "r38_semaphore_catch.jpg",
+      "r38_semaphore_pulled.jpg",
+      "r38_door_closed.jpg",
+      "r38_door_open.jpg"
+    ]
+  },
+  {
+    "id": 39,
+    "act": 5,
+    "act_name": "Global Heritage & Sacred Architectural Spaces",
+    "difficulty_tier": "Expert",
+    "difficulty_score": 67,
+    "title_en": "The Zellige Courtyard Hammam",
+    "title_zh": "摩洛哥马赛克庭院浴室",
+    "setting_en": "16th-century Fez riad vaulted steam hammam tiled in turquoise, saffron, and cobalt hand-cut zellige star mosaics with an octagonal marble plunge basin and carved cedar mashrabiya door",
+    "setting_zh": "16世纪非斯庭院拱顶蒸汽浴室，墙面铺满绿松石、藏红花与钴蓝手工泽利吉星形马赛克，配八角大理石水池与雕花雪松木格栅门",
+    "lighting_mood": "Crisp dry shafts of Moroccan sunlight through octagonal star roof vents → swirling golden steam haze illuminating fogged mirror glyphs",
+    "wide_shot_initial": "r39_room_main.jpg (dry sunlit hammam, four blank recesses in wall zellige star, wall mirror clear and blank)",
+    "wide_shot_changed": "r39_room_steamed.jpg (dense shimmering vapor filling star sunbeams, completed zellige rosette, silver mirror fogged with glyphs)",
+    "zoom_spots": [
+      "basin",
+      "brazier",
+      "zelligewall",
+      "mirror",
+      "cedardoor"
+    ],
+    "items": [
+      {
+        "id": "basinTiles",
+        "name_en": "Three Glazed Zellige Tiles",
+        "name_zh": "三枚釉面泽利吉马赛克砖",
+        "found_in": "basin",
+        "used_on": "zelligewall"
+      },
+      {
+        "id": "bronzeDipper",
+        "name_en": "Hot-Water Bronze Dipper",
+        "name_zh": "盛满热泉水的青铜水瓢",
+        "found_in": "basin",
+        "used_on": "combine"
+      },
+      {
+        "id": "missingTile",
+        "name_en": "Cobalt-Saffron Kite Tile",
+        "name_zh": "钴蓝藏红花风筝砖",
+        "found_in": "brazier",
+        "used_on": "zelligewall"
+      },
+      {
+        "id": "copperEwer",
+        "name_en": "Hammered Copper Ewer",
+        "name_zh": "锤纹紫铜细口水壶",
+        "found_in": "zelligewall",
+        "used_on": "combine"
+      },
+      {
+        "id": "steamingEwer",
+        "name_en": "Steaming Thermal Copper Ewer",
+        "name_zh": "盛满滚烫泉水的紫铜壶",
+        "found_in": "combine",
+        "used_on": "brazier"
+      }
+    ],
+    "toolbox_combines": [
+      {
+        "item_a": "copperEwer",
+        "item_b": "bronzeDipper",
+        "result": "steamingEwer",
+        "mechanic": "Inspect the Hammered Copper Ewer, manually select Hot-Water Bronze Dipper, and decant boiling thermal spring water into the narrow-spouted ewer"
+      }
+    ],
+    "two_step_actions": [
+      {
+        "target": "brass charcoal-and-basalt steam brazier",
+        "step1_state": "r39_brazier_steaming.jpg (Steaming Thermal Copper Ewer tilted over glowing basalt hearth stones)",
+        "step2_result": "r39_mirror_fogged.jpg (dense steam billows across vault condensing around wax-resist star rings on silvered mirror)"
+      },
+      {
+        "target": "carved Fez cedar mashrabiya door",
+        "step1_state": "r39_door_unpinned.jpg (four star-polygon dials set to 5 · 8 · 6 · 12 releasing iron ring pin)",
+        "step2_result": "r39_door_open.jpg (sliding heavy cedar lattice bar aside swings portal open into orange-tree riad courtyard)"
+      }
+    ],
+    "core_puzzles": [
+      {
+        "name": "Eight-Fold Dihedral Zellige Symmetry Completion",
+        "type": "Rotational & mirror symmetry group D8 reconstruction",
+        "clues": [
+          "Monumental Fez Khatam rosette divided into 8 radial sectors S0–S7 at 45° intervals: intact even sectors S0 (0°) and S2 (90°) hold outward-pointing Cobalt-Saffron Kites; intact odd sectors S5 (225°) and S7 (315°) hold inward-pointing Turquoise Lozenges",
+          "Four empty mortar recesses at S1 (45°), S3 (135°), S4 (180°), and S6 (270°); three tiles sit on the marble basin rim and the fourth Kite tile rests beside the brazier"
+        ],
+        "deduction_steps": "Apply alternating radial symmetry across every 45° axis: odd recesses S1 (45°) and S3 (135°) uniquely require inward Turquoise Lozenges rotated to 45° and 135°; even recesses S4 (180°) and S6 (270°) uniquely require outward Cobalt-Saffron Kites rotated to 180° and 270°. Completing the D8 star drops a plaster counterweight opening the niche holding the Hammered Copper Ewer.",
+        "exact_solution": "S1=Turquoise 45°, S3=Turquoise 135°, S4=Cobalt Kite 180°, S6=Cobalt Kite 270°"
+      },
+      {
+        "name": "Steam Condensation Mirror Chirality Cipher",
+        "type": "Lateral mirror-inversion & polygon vertex decoding",
+        "clues": [
+          "Polished silvered arch mirror hangs directly opposite the cedar lattice door, reflecting its four horizontal rosette lock dials left-to-right inverted",
+          "Wax-resist circles revealed by hammam steam highlight four reflected star polygons reading left-to-right across the mirror glass: 12-pointed star, 6-pointed star, 8-pointed star, 5-pointed star"
+        ],
+        "deduction_steps": "Because the mirror faces the cedar door directly, the leftmost reflected position corresponds to the door's rightmost dial (D4) and vice versa. Reversing left-to-right mirror chirality maps (12 · 6 · 8 · 5) in the mirror to physical door dials D1 → D2 → D3 → D4 = 5-star · 8-star · 6-star · 12-star.",
+        "exact_solution": "Door Dials Left-to-Right: 5 · 8 · 6 · 12"
+      }
+    ],
+    "walkthrough_order": [
+      "Marble Plunge Basin → collect Three Glazed Zellige Tiles and Hot-Water Bronze Dipper",
+      "Brass Brazier → collect fourth Cobalt-Saffron Kite Tile from rim",
+      "Zellige Wall → complete 8-fold Khatam symmetry (S1=45° Turquoise, S3=135° Turquoise, S4=180° Kite, S6=270° Kite) → hidden niche opens → collect Hammered Copper Ewer",
+      "Toolbox → combine Hammered Copper Ewer + Hot-Water Bronze Dipper → Steaming Thermal Copper Ewer",
+      "Brazier → 2-step pour Steaming Ewer over glowing basalt stones → thick vapor fills vault and fogs opposite mirror",
+      "Wall Mirror → inspect fogged wax-resist star polygons (12 · 6 · 8 · 5 L-to-R) and invert lateral reflection → 5 · 8 · 6 · 12",
+      "Cedar Door → set 4 polygon dials to 5 · 8 · 6 · 12 → 2-step pull iron ring pin and slide carved cedar bar → exit into riad courtyard → Escape"
+    ],
+    "photo_count": 15,
+    "photo_manifest": [
+      "r39_room_main.jpg",
+      "r39_room_steamed.jpg",
+      "r39_basin_full.jpg",
+      "r39_basin_empty.jpg",
+      "r39_brazier_dry.jpg",
+      "r39_brazier_empty.jpg",
+      "r39_brazier_steaming.jpg",
+      "r39_zellige_broken.jpg",
+      "r39_zellige_complete.jpg",
+      "r39_zellige_empty.jpg",
+      "r39_mirror_clear.jpg",
+      "r39_mirror_fogged.jpg",
+      "r39_door_locked.jpg",
+      "r39_door_unpinned.jpg",
+      "r39_door_open.jpg"
+    ]
+  },
+  {
+    "id": 40,
+    "act": 5,
+    "act_name": "Global Heritage & Sacred Architectural Spaces",
+    "difficulty_tier": "Expert",
+    "difficulty_score": 68,
+    "title_en": "The Ottoman Spice Vault",
+    "title_zh": "伊斯坦布尔大巴扎香料密窖",
+    "setting_en": "17th-century vaulted limestone merchant spice treasury beneath Istanbul's Grand Bazaar lined with hammered copper urns, stained-glass lanterns, brass steelyard scale, and chained cedar vault doors",
+    "setting_zh": "17世纪伊斯坦布尔大巴扎地下的拱顶石灰岩香料密窖，满架紫铜香料瓮、彩绘玻璃吊灯、奥斯曼天平与铜链铁锁雪松门",
+    "lighting_mood": "Jewel-toned amber, ruby, and cobalt perforated bazaar lamp pools → balanced golden lamp lowering across unlocked vault doors",
+    "wide_shot_initial": "r40_room_main.jpg (Ottoman brass balance tilted high left, cedar double door bound in heavy brass padlock chain)",
+    "wide_shot_changed": "r40_room_balanced.jpg (brass balance beam locked dead horizontal, central mosaic lantern lowered on counterweight chain, plinth drawer open)",
+    "zoom_spots": [
+      "ledgerdesk",
+      "spiceshelves",
+      "incenseburner",
+      "scale",
+      "chaindoor"
+    ],
+    "items": [
+      {
+        "id": "keyBit",
+        "name_en": "Threaded Brass Key Bit",
+        "name_zh": "螺纹黄铜钥匙齿端",
+        "found_in": "spiceshelves",
+        "used_on": "combine"
+      },
+      {
+        "id": "weight145",
+        "name_en": "145-Dirhem Brass Bell Weight",
+        "name_zh": "145迪拉姆黄铜砝码",
+        "found_in": "incenseburner",
+        "used_on": "scale"
+      },
+      {
+        "id": "royalBlendBowl",
+        "name_en": "Sealed 1.15-Oka Royal Spice Bowl",
+        "name_zh": "封缄1.15奥卡御用香料碗",
+        "found_in": "incenseburner",
+        "used_on": "scale"
+      },
+      {
+        "id": "screwKeyBarrel",
+        "name_en": "Hollow Ottoman Screw-Key Barrel",
+        "name_zh": "奥斯曼螺旋锁空心钥管",
+        "found_in": "scale",
+        "used_on": "combine"
+      },
+      {
+        "id": "ottomanPadlockKey",
+        "name_en": "Ottoman Cylindrical Screw-Key",
+        "name_zh": "奥斯曼圆柱螺旋锁钥匙",
+        "found_in": "combine",
+        "used_on": "chaindoor"
+      }
+    ],
+    "toolbox_combines": [
+      {
+        "item_a": "screwKeyBarrel",
+        "item_b": "keyBit",
+        "result": "ottomanPadlockKey",
+        "mechanic": "Inspect the Hollow Ottoman Screw-Key Barrel, manually select Threaded Brass Key Bit, and twist it into the internal reverse-thread sleeve"
+      }
+    ],
+    "two_step_actions": [
+      {
+        "target": "Ottoman two-pan brass balance scale",
+        "step1_state": "r40_scale_balanced.jpg (Sealed Royal Spice Bowl on left pan balanced by 115 + 145 + 200 dirhem weights on right pan)",
+        "step2_result": "r40_scale_empty.jpg (horizontal beam releases plinth catch revealing Hollow Ottoman Screw-Key Barrel)"
+      },
+      {
+        "target": "chained bazaar vault door & cylindrical brass screw-padlock",
+        "step1_state": "r40_door_key_in.jpg (Ottoman Cylindrical Screw-Key threaded into cylindrical padlock bore)",
+        "step2_result": "r40_door_unchained.jpg (screwing key counterclockwise pops shackle free so heavy brass chain can be unwound before swinging door open)"
+      }
+    ],
+    "core_puzzles": [
+      {
+        "name": "Four-Spice Aroma-Color Matrix Deduction",
+        "type": "Sensory attribute cross-referencing",
+        "clues": [
+          "Four unlabeled copper urns on shelf: Urn I (golden-yellow powder, earthy-peppery), Urn II (crimson threads, honey-floral), Urn III (sage-green pods, camphor-citrus), Urn IV (dark ruby-purple crushed berries, sharp lemon-tart)",
+          "Illuminated Ottoman guild tablet on ledger desk matching spice identities and glazed censer tile order: TART-RUBY → FLORAL-CRIMSON → CITRUS-GREEN → EARTHY-GOLD"
+        ],
+        "deduction_steps": "Match each urn's physical powder hue and aroma note to the 4 spices: Urn I = Turmeric (earthy gold), Urn II = Saffron (floral crimson), Urn III = Cardamom (citrus green), Urn IV = Sumac (tart ruby). Loading the 4-cup brass spice censer in tiled order yields Urn IV (Sumac) → Urn II (Saffron) → Urn III (Cardamom) → Urn I (Turmeric), unlocking the hidden censer drawer with the Royal Blend Bowl and missing 145-Dirhem Weight.",
+        "exact_solution": "Urn IV (Sumac) → Urn II (Saffron) → Urn III (Cardamom) → Urn I (Turmeric)"
+      },
+      {
+        "name": "Ottoman Oka-to-Dirhem Non-Greedy Weight Balance",
+        "type": "Historical unit conversion & unique subset-sum",
+        "clues": [
+          "Imperial brass metrology plaque: '1 OKA = 400 DIRHEMS'",
+          "Palace tribute invoice for the Royal Blend: Sumac 0.25 Oka + Saffron 0.10 Oka + Cardamom 0.35 Oka + Turmeric 0.45 Oka",
+          "Six brass bell weights available (including unlocked 145-dirhem weight): 115, 145, 200, 265, 310, and 400 (1 Oka) dirhems"
+        ],
+        "deduction_steps": "Sum fractions: 0.25 + 0.10 + 0.35 + 0.45 = 1.15 Oka. Convert to dirhems: 1.15 × 400 = 460 dirhems (100 + 40 + 140 + 180). Trap: using the 400-dirhem (1 Oka) weight leaves 60 dirhems, unreachable with any remaining weights (smallest is 115). Checking all 64 subsets of {115, 145, 200, 265, 310, 400} summing to 460 yields one unique combination: 115 + 145 + 200 = 460 dirhems.",
+        "exact_solution": "115 + 145 + 200 = 460 dirhems (1.15 Oka)"
+      }
+    ],
+    "walkthrough_order": [
+      "Ledger Desk → study Ottoman metrology (1 Oka = 400 Dirhems), 1.15 Oka tribute recipe, and spice aroma-color guild table",
+      "Spice Shelves → inspect Urns I–IV colors/aromas and collect Threaded Brass Key Bit tucked behind copper urn",
+      "Incense Burner → spoon spices in matrix order IV → II → III → I → base drawer pops open → collect 145-Dirhem Weight and Sealed Royal Spice Bowl",
+      "Ottoman Scale → convert 1.15 Oka = 460 dirhems → avoid 400-dirhem decoy → balance Royal Blend Bowl with 115 + 145 + 200 dirhems → collect Hollow Screw-Key Barrel",
+      "Toolbox → combine Hollow Screw-Key Barrel + Threaded Brass Key Bit → Ottoman Cylindrical Screw-Key",
+      "Chained Vault Door → 2-step thread Screw-Key into padlock → unscrew shackle, unwrap brass chain, and swing door open into Grand Bazaar → Escape"
+    ],
+    "photo_count": 15,
+    "photo_manifest": [
+      "r40_room_main.jpg",
+      "r40_room_balanced.jpg",
+      "r40_ledger_detail.jpg",
+      "r40_spiceshelves_full.jpg",
+      "r40_spiceshelves_empty.jpg",
+      "r40_burner_closed.jpg",
+      "r40_burner_open.jpg",
+      "r40_burner_empty.jpg",
+      "r40_scale_tilted.jpg",
+      "r40_scale_balanced.jpg",
+      "r40_scale_empty.jpg",
+      "r40_door_chained.jpg",
+      "r40_door_key_in.jpg",
+      "r40_door_unchained.jpg",
+      "r40_door_open.jpg"
+    ]
+  },
+  {
+    "id": 41,
+    "act": 5,
+    "act_name": "Global Heritage & Sacred Architectural Spaces",
+    "difficulty_tier": "Expert",
+    "difficulty_score": 68,
+    "title_en": "The Kyoto Urushi Studio",
+    "title_zh": "京都漆艺金莳绘工坊",
+    "setting_en": "Quiet Edo-period Kyoto cedar-and-tatami urushi lacquerware master's workshop with a dark hinoki wood muro curing cabinet, gold-dust maki-e bench, and crane-and-pine fusuma sliding doors",
+    "setting_zh": "江户时代京都杉木榻榻米漆艺大师工坊，内设桧木荫室干燥柜、金莳绘案台与松鹤彩绘隔扇推拉门",
+    "lighting_mood": "Soft misty morning light diffused through shoji screens → warm golden sunbeams gleaming off freshly gilded lacquer and open maple garden",
+    "wide_shot_initial": "r41_room_main.jpg (quiet dim Kyoto workshop, dark hinoki muro cabinet sealed, crane-painted fusuma locked shut)",
+    "wide_shot_changed": "r41_room_cured.jpg (golden maki-e gleam across worktable, warm curing mist rising from opened muro cabinet)",
+    "zoom_spots": [
+      "toolchest",
+      "scrollalcove",
+      "makietable",
+      "murobox",
+      "fusumadoor"
+    ],
+    "items": [
+      {
+        "id": "bambooTube",
+        "name_en": "Silk-Capped Bamboo Tube",
+        "name_zh": "丝网竹制粉筒",
+        "found_in": "toolchest",
+        "used_on": "combine"
+      },
+      {
+        "id": "goldPowder",
+        "name_en": "Packet of Fine Gold Kinpun",
+        "name_zh": "极细金粉包（金粉）",
+        "found_in": "toolchest",
+        "used_on": "combine"
+      },
+      {
+        "id": "filledFunzutsu",
+        "name_en": "Loaded Gold-Dusting Funzutsu",
+        "name_zh": "装填金粉的莳绘粉筒",
+        "found_in": "combine",
+        "used_on": "makietable"
+      },
+      {
+        "id": "lacquerPeg",
+        "name_en": "Cured Black-and-Gold Fusuma Peg",
+        "name_zh": "阴干黑金漆隔扇暗栓",
+        "found_in": "murobox",
+        "used_on": "fusumadoor"
+      }
+    ],
+    "toolbox_combines": [
+      {
+        "item_a": "bambooTube",
+        "item_b": "goldPowder",
+        "result": "filledFunzutsu",
+        "mechanic": "Inspect the Silk-Capped Bamboo Tube, manually select Packet of Fine Gold Kinpun, and pour the fine gold dust inside to craft a traditional Maki-e Funzutsu"
+      }
+    ],
+    "two_step_actions": [
+      {
+        "target": "three-layer mulberry paper maki-e stencil rig",
+        "step1_state": "r41_makie_dusted.jpg (stencils rotated to Pine 180°, Waves 270°, Cranes 90° and lightly tapped with Loaded Funzutsu)",
+        "step2_result": "r41_makie_revealed.jpg (lifting the three mulberry sheets exposes razor-sharp gold urushi prescription '74% RH · 24°C')"
+      },
+      {
+        "target": "painted crane-and-pine fusuma sliding door",
+        "step1_state": "r41_fusuma_peg_in.jpg (Cured Black-and-Gold Fusuma Peg seated inside recessed brass hikite mortise well)",
+        "step2_result": "r41_fusuma_open.jpg (lifting concealed shime-kugi pin glides painted fusuma open onto Kyoto moss garden)"
+      }
+    ],
+    "core_puzzles": [
+      {
+        "name": "Multi-Layer Gold Maki-e Stencil Registration",
+        "type": "3-layer rotational alignment & optical registration",
+        "clues": [
+          "Three hinged semi-transparent mulberry-paper katazome stencils (Layer 1: Pine Needles, Layer 2: Waves, Layer 3: Cranes) rotatable in 90° steps around a central brass registration pin",
+          "Tokonoma hanging scroll depicting classical Kyoto cardinal composition: Pine rooted South (180°), Waves cresting West (270°), Cranes ascending East (90°), matching half-moon edge notches"
+        ],
+        "deduction_steps": "Rotate Layer 1 (Pine) to 180°, Layer 2 (Waves) to 270°, and Layer 3 (Cranes) to 90° so the three half-moon registration seals overlap cleanly without occluding the cutout kanji apertures. Dusting through the aligned windows with the Filled Funzutsu transfers gleaming gold urushi numerals reading '74% RH · 24°C'.",
+        "exact_solution": "Pine 180°, Waves 270°, Cranes 90° → Reveal 74% RH · 24°C"
+      },
+      {
+        "name": "Hinoki Muro Coupled Humidity-Temperature Latch",
+        "type": "Coupled 2-variable thermodynamic system",
+        "clues": [
+          "Studio wall hygrometer-thermometer reads ambient conditions: 45% RH and 16°C",
+          "Target enzymatic polymerization conditions revealed by gold maki-e: 74% RH and 24°C",
+          "Carved hinoki plaque inside muro curing box: 'EACH BINCHOTAN CHARCOAL STICK: +2°C, -1% RH | EACH DAMPENED CYPRESS TRAY: +11% RH, 0°C'"
+        ],
+        "deduction_steps": "Because damp trays do not alter temperature, solve temperature first: 16 + 2·C = 24 → C = 4 Binchotan Charcoal Sticks. Those 4 sticks simultaneously dry the cabinet by -4% RH, lowering base humidity from 45% to 41% RH (notice naive 74 - 45 = 29 is not divisible by 11!). Now solve humidity: 41 + 11·W = 74 → 11·W = 33 → W = 3 Dampened Cypress Trays. Unique integer solution: 4 Charcoal, 3 Water Trays.",
+        "exact_solution": "4 Binchotan Charcoal Sticks & 3 Dampened Cypress Trays"
+      }
+    ],
+    "walkthrough_order": [
+      "Tool Chest → collect Silk-Capped Bamboo Tube and Packet of Fine Gold Kinpun",
+      "Scroll Alcove → study tokonoma directional composition (Pine S/180°, Waves W/270°, Cranes E/90°), ambient reading (45% RH, 16°C), and muro curing rules",
+      "Toolbox → combine Bamboo Tube + Fine Gold Kinpun → Loaded Gold-Dusting Funzutsu",
+      "Maki-e Table → align stencils 180° / 270° / 90° → 2-step dust with Funzutsu and lift sheets → read gold curing target 74% RH · 24°C",
+      "Muro Curing Box → solve coupled system (16+2C=24 → C=4; 45-4+11W=74 → W=3) → place 4 Charcoal Sticks & 3 Water Trays → latch pops open → collect Cured Lacquered Fusuma Peg",
+      "Fusuma Door → 2-step insert Lacquered Peg into hikite mortise → lift concealed pin and glide fusuma open onto Kyoto maple garden → Escape"
+    ],
+    "photo_count": 14,
+    "photo_manifest": [
+      "r41_room_main.jpg",
+      "r41_room_cured.jpg",
+      "r41_toolchest_full.jpg",
+      "r41_toolchest_empty.jpg",
+      "r41_scroll_detail.jpg",
+      "r41_makie_misaligned.jpg",
+      "r41_makie_dusted.jpg",
+      "r41_makie_revealed.jpg",
+      "r41_muro_closed.jpg",
+      "r41_muro_open.jpg",
+      "r41_muro_empty.jpg",
+      "r41_fusuma_locked.jpg",
+      "r41_fusuma_peg_in.jpg",
+      "r41_fusuma_open.jpg"
+    ]
+  },
+  {
+    "id": 42,
+    "act": 5,
+    "act_name": "Global Heritage & Sacred Architectural Spaces",
+    "difficulty_tier": "Expert",
+    "difficulty_score": 69,
+    "title_en": "The Himalayan Mantra Archive",
+    "title_zh": "喜马拉雅转经筒藏经阁",
+    "setting_en": "15th-century high-altitude Tibetan stone-and-crimson-lacquer monastery sutra library lined with carved scripture pigeonholes, five gilded prayer wheels on an endless brass chain, butter lamps, and hammered bronze singing bowls",
+    "setting_zh": "15世纪高海拔藏式石墙朱漆寺院藏经阁，满壁雕花经架、五座闭环铜链联动的鎏金转经筒、酥油供灯与锻打铜颂钵",
+    "lighting_mood": "Warm flickering yak-butter lamp pools in deep indigo shadows → radiant gilded lotus reflections illuminating crimson temple doors",
+    "wide_shot_initial": "r42_room_main.jpg (prayer wheels showing mixed open/closed lotuses, altar reed-box shut, monastery double doors barred)",
+    "wide_shot_changed": "r42_room_aligned.jpg (all five gilded Open Lotus medallions gleaming forward in unison, butter-lamp glow brightening open altar niche)",
+    "zoom_spots": [
+      "scrollrack",
+      "altartable",
+      "prayerwheels",
+      "singingbowls",
+      "portal"
+    ],
+    "items": [
+      {
+        "id": "yakScroll",
+        "name_en": "Yak-Leather Harmonic Scroll",
+        "name_zh": "牦牛皮泛音密卷",
+        "found_in": "scrollrack",
+        "used_on": "altartable"
+      },
+      {
+        "id": "suedeHead",
+        "name_en": "Suede-Wrapped Mallet Head",
+        "name_zh": "鹿皮包头颂钵锤头",
+        "found_in": "altartable",
+        "used_on": "combine"
+      },
+      {
+        "id": "strikerShaft",
+        "name_en": "Carved Peachwood Striker Shaft",
+        "name_zh": "雕花桃木颂钵敲棒柄",
+        "found_in": "prayerwheels",
+        "used_on": "combine"
+      },
+      {
+        "id": "singingMallet",
+        "name_en": "Assembled Singing-Bowl Mallet",
+        "name_zh": "组装颂钵敲击木槌",
+        "found_in": "combine",
+        "used_on": "singingbowls"
+      },
+      {
+        "id": "dorjeKey",
+        "name_en": "Iron Dorje Latch Key",
+        "name_zh": "精铁金刚杵门栓钥匙",
+        "found_in": "singingbowls",
+        "used_on": "portal"
+      }
+    ],
+    "toolbox_combines": [
+      {
+        "item_a": "strikerShaft",
+        "item_b": "suedeHead",
+        "result": "singingMallet",
+        "mechanic": "Inspect the Carved Peachwood Striker Shaft, manually select Suede-Wrapped Mallet Head, and peg the tapered mortise to assemble the Singing-Bowl Mallet"
+      }
+    ],
+    "two_step_actions": [
+      {
+        "target": "five hammered bronze Tibetan singing bowls",
+        "step1_state": "r42_bowls_mallet_ready.jpg (Assembled Singing-Bowl Mallet poised at bronze singing-bowl rim)",
+        "step2_result": "r42_bowls_open.jpg (striking bowls in harmonic ratio order 360 → 300 → 480 → 320 Hz vibrates tuned-reed latch open revealing Iron Dorje Key)"
+      },
+      {
+        "target": "crimson lacquer monastery double portal",
+        "step1_state": "r42_portal_key_in.jpg (Iron Dorje Latch Key seated in bronze lotus escutcheon)",
+        "step2_result": "r42_portal_open.jpg (turning key horizontal draws heavy cedar temple bar and opens onto sunlit Himalayan ridge)"
+      }
+    ],
+    "core_puzzles": [
+      {
+        "name": "Mantra Wheel Circular GF(2) Rotation Parity",
+        "type": "Invertible cyclic binary linear algebra",
+        "clues": [
+          "Five gilded copper prayer wheels W1–W5 linked beneath the railing by an exposed endless brass drive-chain wrapping W5 back to W1: spinning any wheel clockwise flips that wheel and its two cyclic neighbors (modulo 5)",
+          "Initial medallion faces (1 = Open Lotus, 0 = Closed Bud): W1=0, W2=1, W3=0, W4=0, W5=1; target carved on lintel: all five Open Lotuses [1, 1, 1, 1, 1]"
+        ],
+        "deduction_steps": "Needed parity delta vector = [1,1,1,1,1] ⊕ [0,1,0,0,1] = [1, 0, 1, 1, 0]. Because the 5-cycle circulant matrix (each press flips i-1, i, i+1 mod 5) has determinant 1 over GF(2), the solution is strictly unique. Verify pressing W1, W2, W5 once each: W1=[1,1,0,0,1], W2=[1,1,1,0,0], W5=[1,0,0,1,1]; XOR sum = [1, 0, 1, 1, 0]. Initial [0,1,0,0,1] ⊕ [1,0,1,1,0] = [1,1,1,1,1].",
+        "exact_solution": "Spin Wheels W1, W2, and W5 once clockwise each"
+      },
+      {
+        "name": "Yak-Leather Scroll Harmonic Frequency Ratios",
+        "type": "Just-intonation acoustic interval arithmetic",
+        "clues": [
+          "Unrolled Yak-Leather Scroll laid beside butter lamps displays four sacred string-division ratios anchored to the central Fundamental Bowl (F0 = 240 Hz): Fifth (3:2) → Major Third (5:4) → Octave (2:1) → Fourth (4:3)",
+          "Five bronze singing bowls on crimson cushions stamped on their inner rims with tuned frequencies: 240 Hz, 300 Hz, 320 Hz, 360 Hz, and 480 Hz"
+        ],
+        "deduction_steps": "Multiply fundamental F0 = 240 Hz by each pure acoustic ratio: 240 × 3/2 = 360 Hz; 240 × 5/4 = 300 Hz; 240 × 2/1 = 480 Hz; 240 × 4/3 = 320 Hz. Strike the bowls cleanly in sequence 360 → 300 → 480 → 320 Hz.",
+        "exact_solution": "360 Hz → 300 Hz → 480 Hz → 320 Hz"
+      }
+    ],
+    "walkthrough_order": [
+      "Scroll Rack → collect Yak-Leather Harmonic Scroll",
+      "Altar Table → unroll Yak-Leather Scroll to read harmonic ratios (3:2 → 5:4 → 2:1 → 4:3 from F0=240 Hz) and collect Suede-Wrapped Mallet Head",
+      "Prayer Wheels → analyze 5-cycle brass chain coupling from [0,1,0,0,1] → spin W1, W2, W5 once each → all 5 lotuses open → collect Carved Peachwood Striker Shaft",
+      "Toolbox → combine Peachwood Striker Shaft + Suede Mallet Head → Assembled Singing-Bowl Mallet",
+      "Singing Bowls → calculate 360, 300, 480, 320 Hz → 2-step poise mallet & strike 360 → 300 → 480 → 320 Hz → reed latch opens → collect Iron Dorje Latch Key",
+      "Monastery Portal → 2-step insert Dorje Key → turn horizontal and open crimson temple doors onto Himalayan peaks → Escape"
+    ],
+    "photo_count": 15,
+    "photo_manifest": [
+      "r42_room_main.jpg",
+      "r42_room_aligned.jpg",
+      "r42_scrollrack_full.jpg",
+      "r42_scrollrack_empty.jpg",
+      "r42_altar_full.jpg",
+      "r42_altar_empty.jpg",
+      "r42_wheels_initial.jpg",
+      "r42_wheels_open.jpg",
+      "r42_wheels_empty.jpg",
+      "r42_bowls_idle.jpg",
+      "r42_bowls_mallet_ready.jpg",
+      "r42_bowls_open.jpg",
+      "r42_bowls_empty.jpg",
+      "r42_portal_key_in.jpg",
+      "r42_portal_open.jpg"
+    ]
+  },
+  {
+    "id": 43,
+    "act": 5,
+    "act_name": "Global Heritage & Sacred Architectural Spaces",
+    "difficulty_tier": "Expert",
+    "difficulty_score": 70,
+    "title_en": "The Cairo Papyrus Chamber",
+    "title_zh": "开罗莎草纸修复密室",
+    "setting_en": "1922 arched sandstone Cairo Antiquities Museum restoration room with glass papyrus light-table, carved limestone Nilometer column relief, four banded alabaster canopic jars, and wrought-iron vault grille",
+    "setting_zh": "1922年开罗古物博物馆砂岩拱顶莎草纸修复室，配备透光玻璃台、石灰岩尼罗河水位尺浮雕、四尊雪花石膏卡诺匹斯罐与锻铁拱门",
+    "lighting_mood": "Warm desert shafts through high mashrabiya arches & green banker's lamp → glowing amber backlit papyrus illuminating restored royal hieroglyphs",
+    "wide_shot_initial": "r43_room_main.jpg (glass light-table switched off with torn papyrus shards, iron vault grille locked)",
+    "wide_shot_changed": "r43_room_backlit.jpg (restored papyrus cartouche glowing golden amber on backlit glass table, limestone nilometer recess unsealed)",
+    "zoom_spots": [
+      "restoredesk",
+      "lighttable",
+      "nilometer",
+      "jarshelf",
+      "vaultgrille"
+    ],
+    "items": [
+      {
+        "id": "papyrusShard4",
+        "name_en": "Torn Papyrus Cartouche Shard 4",
+        "name_zh": "残缺王名圈莎草纸碎片4",
+        "found_in": "restoredesk",
+        "used_on": "combine"
+      },
+      {
+        "id": "sizingBrush",
+        "name_en": "Gum-Arabic Archival Brush",
+        "name_zh": "阿拉伯树胶修复毛刷",
+        "found_in": "restoredesk",
+        "used_on": "combine"
+      },
+      {
+        "id": "mendedShard4",
+        "name_en": "Gum-Sized Papyrus Shard 4",
+        "name_zh": "涂胶待贴的莎草纸碎片4",
+        "found_in": "combine",
+        "used_on": "lighttable"
+      },
+      {
+        "id": "scarabStamp",
+        "name_en": "Carved Scarab Seal Stamp",
+        "name_zh": "雕花圣甲虫印章",
+        "found_in": "nilometer",
+        "used_on": "jarshelf"
+      },
+      {
+        "id": "museumKey",
+        "name_en": "Brass Museum Vault Key",
+        "name_zh": "博物馆密室黄铜钥匙",
+        "found_in": "jarshelf",
+        "used_on": "vaultgrille"
+      }
+    ],
+    "toolbox_combines": [
+      {
+        "item_a": "papyrusShard4",
+        "item_b": "sizingBrush",
+        "result": "mendedShard4",
+        "mechanic": "Inspect Torn Papyrus Cartouche Shard 4, manually select Gum-Arabic Archival Brush, and coat the frayed recto/verso fibers for archival bonding"
+      }
+    ],
+    "two_step_actions": [
+      {
+        "target": "Falcon-headed Qebehsenuef alabaster canopic jar",
+        "step1_state": "r43_jar_stamp_in.jpg (Carved Scarab Seal Stamp seated cleanly inside recessed stone bayonet collar)",
+        "step2_result": "r43_jar_open.jpg (twisting stamp 90° clockwise unlocks heavy alabaster lid revealing Brass Museum Vault Key)"
+      },
+      {
+        "target": "wrought-iron Cairo museum archway grille",
+        "step1_state": "r43_grille_key_in.jpg (Brass Museum Vault Key inserted into heavy iron archway mortise)",
+        "step2_result": "r43_grille_open.jpg (turning bolt swings iron grille open into sunlit sandstone gallery)"
+      }
+    ],
+    "core_puzzles": [
+      {
+        "name": "Torn Cartouche Recto-Verso Jigsaw Registration",
+        "type": "Fiber-grain & hieroglyphic border reconstruction",
+        "clues": [
+          "Three torn Middle Kingdom papyrus fragments on the glass table plus Gum-Sized Shard 4; authentic papyrus has horizontal recto fibers and perpendicular vertical verso fibers",
+          "Backlighting the bonded four-part cartouche reveals translucent verso numerals: Royal Plenty Flood = '16 Cubits, 3 Palms, 2 Fingers'; Low-Water Datum = '9 Cubits, 5 Palms, 3 Fingers'; plus guardian dedication 'SEALED IN THE WEST UNDER FALCON WINGS'"
+        ],
+        "deduction_steps": "Match both horizontal fiber-grain continuity and oval cartouche knot framing across all 4 fragments to assemble the intact scroll, then toggle the under-glass lamp to illuminate the hidden verso flood decree and Falcon-West dedication.",
+        "exact_solution": "Restored Cartouche → Flood 16c 3p 2f, Datum 9c 5p 3f, Guardian = Falcon (West)"
+      },
+      {
+        "name": "Nile Flood Royal Cubit Mixed-Radix Subtraction",
+        "type": "Ancient Egyptian base-7 / base-4 metrology arithmetic",
+        "clues": [
+          "Carved limestone Nilometer scale plaque: '1 ROYAL CUBIT = 7 PALMS | 1 PALM = 4 FINGERS'",
+          "Backlit decree requires setting the three bronze Nilometer depth bars to the exact Inundation Rise = Royal Plenty (16c 3p 2f) − Low-Water Datum (9c 5p 3f)"
+        ],
+        "deduction_steps": "Perform mixed-radix borrowing (NOT base-10!): Fingers: 2 < 3, borrow 1 Palm (+4 Fingers) → (2 + 4) - 3 = 3 Fingers (Palms drop from 3 to 2). Palms: 2 < 5, borrow 1 Cubit (+7 Palms) → (2 + 7) - 5 = 4 Palms (Cubits drop from 16 to 15). Cubits: 15 - 9 = 6 Cubits. Verify in total fingers (1 Cubit = 28 Fingers): (16×28 + 3×4 + 2) - (9×28 + 5×4 + 3) = 462 - 275 = 187 = 6×28 + 4×4 + 3 → 6 Cubits, 4 Palms, 3 Fingers.",
+        "exact_solution": "6 Cubits · 4 Palms · 3 Fingers"
+      }
+    ],
+    "walkthrough_order": [
+      "Restoration Desk → collect Torn Papyrus Cartouche Shard 4 and Gum-Arabic Archival Brush",
+      "Toolbox → combine Papyrus Shard 4 + Gum-Arabic Brush → Gum-Sized Papyrus Shard 4",
+      "Light Table → align fiber grain & cartouche border of all 4 shards → switch on backlight → read 16c 3p 2f minus 9c 5p 3f and 'Falcon / West' dedication",
+      "Nilometer Column → read 1 Cubit=7 Palms, 1 Palm=4 Fingers → compute mixed-radix rise 6c 4p 3f → slide bronze bars to 6 · 4 · 3 → collect Carved Scarab Seal Stamp",
+      "Alabaster Jar Shelf → identify Falcon-headed Qebehsenuef (Guardian of the West) → 2-step press Scarab Stamp into Falcon jar seal and twist 90° → collect Brass Museum Vault Key",
+      "Vault Grille → 2-step insert Museum Vault Key → turn iron bolt and swing grille open into Cairo gallery → Escape"
+    ],
+    "photo_count": 15,
+    "photo_manifest": [
+      "r43_room_main.jpg",
+      "r43_room_backlit.jpg",
+      "r43_desk_full.jpg",
+      "r43_desk_empty.jpg",
+      "r43_lighttable_torn.jpg",
+      "r43_lighttable_restored.jpg",
+      "r43_nilometer_locked.jpg",
+      "r43_nilometer_open.jpg",
+      "r43_nilometer_empty.jpg",
+      "r43_jars_sealed.jpg",
+      "r43_jar_stamp_in.jpg",
+      "r43_jar_open.jpg",
+      "r43_jar_empty.jpg",
+      "r43_grille_key_in.jpg",
+      "r43_grille_open.jpg"
+    ]
+  },
+  {
+    "id": 44,
+    "act": 5,
+    "act_name": "Global Heritage & Sacred Architectural Spaces",
+    "difficulty_tier": "Expert",
+    "difficulty_score": 70,
+    "title_en": "The Nabataean Sandstone Niche",
+    "title_zh": "佩特拉纳巴泰砂岩密龛",
+    "setting_en": "Rose-red hand-carved Nabataean rock-cut sanctuary behind Petra's Al-Khazneh facade, featuring terracotta aqueduct channels chiselled into banded sandstone, a narrow ceiling sun-slit, and a monolithic stone slide-bolt portal",
+    "setting_zh": "约旦佩特拉卡兹尼神殿后方玫瑰红砂岩人工开凿圣龛，岩壁刻有纳巴泰陶管引水槽、穹顶狭长采光缝与巨石横栓密门",
+    "lighting_mood": "Single razor-sharp rose-gold sunbeam piercing canyon slit in cool shadow → refracted sunlit beam dancing across flowing sandstone water troughs",
+    "wide_shot_initial": "r44_room_main.jpg (dry carved sandstone channels, unaligned sundial altar, heavy stone portal bolted)",
+    "wide_shot_changed": "r44_room_flowing.jpg (aligned bronze gnomon rings catching golden sunbeam, clear spring water shimmering through wall cisterns)",
+    "zoom_spots": [
+      "amphorae",
+      "frieze",
+      "sundial",
+      "cistern",
+      "stoneportal"
+    ],
+    "items": [
+      {
+        "id": "gnomonRod",
+        "name_en": "Bronze Sundial Gnomon Rod",
+        "name_zh": "青铜日晷立表针",
+        "found_in": "amphorae",
+        "used_on": "sundial"
+      },
+      {
+        "id": "waxPlug",
+        "name_en": "Block of Desert Beeswax",
+        "name_zh": "荒漠密封蜂蜡块",
+        "found_in": "amphorae",
+        "used_on": "combine"
+      },
+      {
+        "id": "sluicePlug",
+        "name_en": "Porous Terracotta Sluice Plug",
+        "name_zh": "素烧陶质水闸塞",
+        "found_in": "sundial",
+        "used_on": "combine"
+      },
+      {
+        "id": "sealedSluicePlug",
+        "name_en": "Wax-Sealed Terracotta Plug",
+        "name_zh": "涂蜡防水陶质水闸塞",
+        "found_in": "combine",
+        "used_on": "cistern"
+      }
+    ],
+    "toolbox_combines": [
+      {
+        "item_a": "sluicePlug",
+        "item_b": "waxPlug",
+        "result": "sealedSluicePlug",
+        "mechanic": "Inspect the Porous Terracotta Sluice Plug, manually select Block of Desert Beeswax, and rub a thick waterproof wax coat around its tapered rim"
+      }
+    ],
+    "two_step_actions": [
+      {
+        "target": "carved sandstone equinox shadow dial",
+        "step1_state": "r44_sundial_rod_in.jpg (Bronze Sundial Gnomon Rod seated upright inside altar bronze socket)",
+        "step2_result": "r44_sundial_aligned.jpg (setting concentric altitude rings to 83° · 60° · 37° aligns sun-slit beam and opens hidden spring niche with Terracotta Sluice Plug)"
+      },
+      {
+        "target": "Nabataean sandstone aqueduct cistern cascade",
+        "step1_state": "r44_cistern_plugged.jpg (Wax-Sealed Terracotta Plug wedged watertight into cracked Gate C overflow drain)",
+        "step2_result": "r44_cistern_balanced.jpg (setting weirs A=2:1, B=3:1, C=1:2 fills Cisterns 1/2/3 to 36L/20L/16L floating all three stone counterweights flush)"
+      },
+      {
+        "target": "monolithic rose-sandstone slide-bolt portal",
+        "step1_state": "r44_portal_unpinned.jpg (hydraulic counterweight keystone pressed inward freeing horizontal carved slide bolt)",
+        "step2_result": "r44_portal_open.jpg (heaving stone bolt aside rolls portal open onto sunlit rose-red Siq canyon)"
+      }
+    ],
+    "core_puzzles": [
+      {
+        "name": "Petra Sun-Slit Equinox & Solstice Altitude Dial",
+        "type": "Spherical astronomy solar-noon elevation math",
+        "clues": [
+          "Carved Nabataean astronomical frieze above niche: 'PETRA LATITUDE φ = 30° N | ECLIPTIC TILT ε = 23°'",
+          "Solar noon elevation relief: Equinox = 90° − φ; Summer & Winter Solstices = Equinox ± ε",
+          "Three concentric bronze altitude rings on sandstone dial labeled S (Summer), E (Equinox), and W (Winter)"
+        ],
+        "deduction_steps": "Calculate solar noon altitude at Petra's 30° N latitude: Equinox E = 90° - 30° = 60°. Summer Solstice S = 60° + 23° = 83°. Winter Solstice W = 60° - 23° = 37°. Seat the Bronze Gnomon Rod and rotate rings S/E/W to 83° · 60° · 37° to align the three pinhole apertures with the canyon sun-slit.",
+        "exact_solution": "Summer 83° · Equinox 60° · Winter 37°"
+      },
+      {
+        "name": "Nabataean 72-Liter Water-Channel Cistern Cascade",
+        "type": "Branching fractional flow conservation",
+        "clues": [
+          "Spring inlet delivers exactly 72 L into Upper Weir A (choices 1:2, 1:1, 2:1 splitting into Branches L and R)",
+          "Left Weir B splits Branch L into Cistern 1 & Cistern 2 (choices 1:3, 1:1, 3:1); Right Weir C splits Branch R into Cistern 2 (merged) & Cistern 3 (choices 1:2, 1:1, 2:1)",
+          "Carved sandstone float equilibrium marks: Cistern 1 = 36 L, Cistern 2 = 20 L, Cistern 3 = 16 L"
+        ],
+        "deduction_steps": "Only Branch L feeds Cistern 1 (36 L). Maximum Cistern 1 fraction at Weir B is 3/4: if L=24, max C1=18; if L=36, max C1=27; thus L MUST equal 48 L (forcing Weir A = 2:1, giving L=48, R=24) and Weir B MUST be 3:1 (giving C1 = 36 L and B→C2 = 12 L). Cistern 2 now needs 20 - 12 = 8 L from R=24 L while Cistern 3 needs 16 L (ratio 8:16 = 1:2), forcing Weir C = 1:2. Unique across all 27 weir states.",
+        "exact_solution": "Weir A = 2:1, Weir B = 3:1, Weir C = 1:2 (36 L / 20 L / 16 L)"
+      }
+    ],
+    "walkthrough_order": [
+      "Amphorae Niche → collect Bronze Sundial Gnomon Rod and Block of Desert Beeswax",
+      "Astronomical Frieze → read Petra Latitude 30° N, Tilt 23°, and solar-altitude formulas",
+      "Equinox Sundial → 2-step insert Gnomon Rod → compute 83° / 60° / 37° and set concentric rings → spring opens & niche yields Porous Terracotta Sluice Plug",
+      "Toolbox → combine Terracotta Sluice Plug + Desert Beeswax → Wax-Sealed Terracotta Plug",
+      "Water Cistern Cascade → 2-step seal cracked Gate C drain with Wax-Sealed Plug → solve 72 L cascade (A=2:1, B=3:1, C=1:2 → 36/20/16 L) → stone floats unlock portal pin",
+      "Stone Portal → 2-step depress counterweight keystone → heave carved sandstone slide bolt open onto Petra canyon → Escape"
+    ],
+    "photo_count": 15,
+    "photo_manifest": [
+      "r44_room_main.jpg",
+      "r44_room_flowing.jpg",
+      "r44_amphorae_full.jpg",
+      "r44_amphorae_empty.jpg",
+      "r44_frieze_detail.jpg",
+      "r44_sundial_empty.jpg",
+      "r44_sundial_rod_in.jpg",
+      "r44_sundial_aligned.jpg",
+      "r44_sundial_empty_niche.jpg",
+      "r44_cistern_dry.jpg",
+      "r44_cistern_plugged.jpg",
+      "r44_cistern_balanced.jpg",
+      "r44_portal_bolted.jpg",
+      "r44_portal_unpinned.jpg",
+      "r44_portal_open.jpg"
+    ]
+  },
+  {
+    "id": 45,
+    "act": 5,
+    "act_name": "Global Heritage & Sacred Architectural Spaces",
+    "difficulty_tier": "Expert",
+    "difficulty_score": 71,
+    "title_en": "The Nasrid Geometric Study",
+    "title_zh": "阿尔罕布拉纳斯里德几何书斋",
+    "setting_en": "14th-century Granada Alhambra Nasrid courtyard study with lacy carved stucco muqarnas arches, glazed alicatado tessellation dado, inlaid cedar calligraphy lectern, and white Macael marble water channel",
+    "setting_zh": "14世纪格拉纳达阿尔罕布拉宫纳斯里德几何书斋，繁复钟乳石灰泥拱廊、釉面拼花瓷砖壁裙、镶嵌雪松经架与白色大理石引水渠",
+    "lighting_mood": "Warm Andalusian golden afternoon light across dry stucco → shimmering water caustics dancing up white arches and open cypress garden doors",
+    "wide_shot_initial": "r45_room_main.jpg (dry white marble floor channel, stucco niche sealed, bone-inlaid cedar garden door locked)",
+    "wide_shot_changed": "r45_room_flowing.jpg (sunlit Sierra Nevada water rippling down carved marble floor channel casting shimmering caustics on arches)",
+    "zoom_spots": [
+      "lectern",
+      "tessellation",
+      "stuccoalcove",
+      "fountain",
+      "gardendoor"
+    ],
+    "items": [
+      {
+        "id": "silkCord",
+        "name_en": "Braided Silk Bookmark Cord",
+        "name_zh": "编织真丝书签绳",
+        "found_in": "lectern",
+        "used_on": "combine"
+      },
+      {
+        "id": "channelPin",
+        "name_en": "Eyeleted Brass Channel Pin",
+        "name_zh": "带孔黄铜水渠钩针",
+        "found_in": "stuccoalcove",
+        "used_on": "combine"
+      },
+      {
+        "id": "weightedGrapple",
+        "name_en": "Weighted Silk Channel Hook",
+        "name_zh": "配重丝绳水渠钓钩",
+        "found_in": "combine",
+        "used_on": "fountain"
+      },
+      {
+        "id": "nasridKey",
+        "name_en": "Gilded Nasrid Palace Key",
+        "name_zh": "鎏金纳斯里德宫殿钥匙",
+        "found_in": "fountain",
+        "used_on": "gardendoor"
+      }
+    ],
+    "toolbox_combines": [
+      {
+        "item_a": "channelPin",
+        "item_b": "silkCord",
+        "result": "weightedGrapple",
+        "mechanic": "Inspect the Eyeleted Brass Channel Pin, manually select Braided Silk Bookmark Cord, and knot the cord securely through the pin's eyelet to craft a Weighted Channel Hook"
+      }
+    ],
+    "two_step_actions": [
+      {
+        "target": "white Macael marble fountain floor drain lattice",
+        "step1_state": "r45_fountain_snagged.jpg (Weighted Silk Channel Hook lowered through marble drain lattice snagging floating bronze key-capsule)",
+        "step2_result": "r45_fountain_open.jpg (drawing capsule up and unscrewing waterproof cap yields Gilded Nasrid Palace Key)"
+      },
+      {
+        "target": "cedar-and-bone inlaid Alhambra garden portal",
+        "step1_state": "r45_door_key_in.jpg (Gilded Nasrid Palace Key inserted into ornate geometric keyhole)",
+        "step2_result": "r45_door_open.jpg (turning bolt swings inlaid cedar doors wide open onto sunlit Granada cypress gardens)"
+      }
+    ],
+    "core_puzzles": [
+      {
+        "name": "Alicatado 2×3 Shared-Boundary Tessellation Count",
+        "type": "Lattice inclusion-exclusion combinatorics",
+        "clues": [
+          "Glazed ceramic dado framed as a continuous 2 × 3 grid of 6 square Nasrid star medallions: each single medallion has 1 central 8-pointed Gold Star, 4 Corner Squares on its vertices, and 4 Ivory Crosses centered on its four boundary edges",
+          "Adjacent medallions share both their common Corner Squares and common Edge Crosses; three brass counter-dials below the frieze are embossed with [Gold Star] · [Corner Square] · [Ivory Cross]"
+        ],
+        "deduction_steps": "Avoid the naive multiplication trap (6×4=24 corners and 24 crosses). Count exact distinct tiles on the 2 × 3 shared-boundary lattice: Gold Stars (interior) = 2 × 3 = 6; Corner Squares (grid vertices) = (2 + 1) × (3 + 1) = 3 × 4 = 12; Ivory Crosses (grid edges) = 2×(3 + 1) vertical + 3×(2 + 1) horizontal = 8 + 9 = 17. Dial 06 · 12 · 17.",
+        "exact_solution": "06 Stars · 12 Corner Squares · 17 Ivory Crosses (06 · 12 · 17)"
+      },
+      {
+        "name": "Universal Classical Arabic Abjad Chronogram",
+        "type": "Historical isopsephy / numeral-letter cipher",
+        "clues": [
+          "Illuminated Nasrid manuscript on lectern indexing universal classical Abjad values (Alif=1, Ba=2, Jim=3, Dal=4, Ha=5, Waw=6, Zay=7, Hha=8, Ta=9, Ya=10, Kaf=20, Lam=30, Mim=40, Nun=50 — identical in both Andalusian Maghribi and Eastern Mashriqi systems)",
+          "Four-word stucco frieze inscription uncovered in open stucco niche: مجد (M-J-D, Glory) · حكم (H-K-M, Wisdom) · ملك (M-L-K, Kingdom) · نجم (N-J-M, Star)"
+        ],
+        "deduction_steps": "Sum each word's classical Abjad letter values: مجد (Mim 40 + Jim 3 + Dal 4) = 47; حكم (Hha 8 + Kaf 20 + Mim 40) = 68; ملك (Mim 40 + Lam 30 + Kaf 20) = 90; نجم (Nun 50 + Jim 3 + Mim 40) = 93. Rotate the four brass marble-fountain sluice rings to 47 · 68 · 90 · 93 to unleash water carrying the key-capsule down the marble rill.",
+        "exact_solution": "47 · 68 · 90 · 93"
+      }
+    ],
+    "walkthrough_order": [
+      "Calligraphy Lectern → read universal classical Abjad table (1–50) and collect Braided Silk Bookmark Cord",
+      "Tessellation Dado → compute exact 2×3 shared-lattice counts (6 stars, 12 vertices, 17 edges) → dial 06 · 12 · 17 → stucco alcove opens",
+      "Stucco Alcove → inspect uncovered 4-word Arabic inscription (مجد · حكم · ملك · نجم) and collect Eyeleted Brass Channel Pin",
+      "Toolbox → combine Brass Channel Pin + Braided Silk Cord → Weighted Silk Channel Hook",
+      "Marble Fountain → decode Abjad sums 47 · 68 · 90 · 93 → set 4 sluice collars → spring water streams down floor rill floating bronze capsule to drain → 2-step snag & open capsule → collect Gilded Nasrid Palace Key",
+      "Garden Portal → 2-step insert Gilded Nasrid Key → turn bolt and open into Granada cypress court → Escape"
+    ],
+    "photo_count": 15,
+    "photo_manifest": [
+      "r45_room_main.jpg",
+      "r45_room_flowing.jpg",
+      "r45_lectern_full.jpg",
+      "r45_lectern_empty.jpg",
+      "r45_tessellation_locked.jpg",
+      "r45_stucco_open.jpg",
+      "r45_stucco_empty.jpg",
+      "r45_fountain_dry.jpg",
+      "r45_fountain_flowing.jpg",
+      "r45_fountain_snagged.jpg",
+      "r45_fountain_open.jpg",
+      "r45_fountain_empty.jpg",
+      "r45_door_closed.jpg",
+      "r45_door_key_in.jpg",
+      "r45_door_open.jpg"
+    ]
+  },
+  {
+    "id": 46,
+    "act": 5,
+    "act_name": "Global Heritage & Sacred Architectural Spaces",
+    "difficulty_tier": "Expert",
+    "difficulty_score": 72,
+    "title_en": "The Intihuatana Observatory",
+    "title_zh": "安第斯太阳石天文台",
+    "setting_en": "15th-century high-altitude Inca mortarless polygonal-granite stone observatory atop an Andean ridge with a trapezoidal solstice window, carved Intihuatana hitching-post monolith, hanging wool quipu cords, and bronze-pinned stone portal",
+    "setting_zh": "15世纪安第斯山脊高海拔印加无灰缝多边形花岗岩天文台，内设梯形至日观测窗、拴日石碑（印蒂瓦塔纳）、羊毛奇普结绳与青铜暗销石门",
+    "lighting_mood": "Thin silver-gold Andean sunrise shaft entering trapezoidal sill → radiant triple golden sunbeam refracting across carved granite chamber and open cloud-peak sunrise",
+    "wide_shot_initial": "r46_room_main.jpg (dim polygonal granite observatory, narrow sunrise shaft hitting empty sill cradle, stone gate sealed)",
+    "wide_shot_changed": "r46_room_illuminated.jpg (triple golden beams refracting off aligned Intihuatana azimuth vanes, illuminating hidden puma wall niche)",
+    "zoom_spots": [
+      "quipushelf",
+      "altarchest",
+      "solsticewindow",
+      "intihuatana",
+      "stonegate"
+    ],
+    "items": [
+      {
+        "id": "bronzePinShank",
+        "name_en": "Cast-Bronze Lock Pin Shank",
+        "name_zh": "铸铜石门销柱",
+        "found_in": "altarchest",
+        "used_on": "combine"
+      },
+      {
+        "id": "sunMirror",
+        "name_en": "Hammered Inca Gold Sun-Mirror",
+        "name_zh": "锤纹印加黄金太阳镜",
+        "found_in": "altarchest",
+        "used_on": "solsticewindow"
+      },
+      {
+        "id": "pumaRingHead",
+        "name_en": "Carved Puma Bronze Ring-Head",
+        "name_zh": "美洲狮雕花青铜销环",
+        "found_in": "intihuatana",
+        "used_on": "combine"
+      },
+      {
+        "id": "incaBronzePin",
+        "name_en": "Assembled Inca Bronze Lock Pin",
+        "name_zh": "组装印加青铜门栓销",
+        "found_in": "combine",
+        "used_on": "stonegate"
+      }
+    ],
+    "toolbox_combines": [
+      {
+        "item_a": "bronzePinShank",
+        "item_b": "pumaRingHead",
+        "result": "incaBronzePin",
+        "mechanic": "Inspect the Cast-Bronze Lock Pin Shank, manually select Carved Puma Bronze Ring-Head, and wedge-lock the tapered tang to assemble the Inca Bronze Lock Pin"
+      }
+    ],
+    "two_step_actions": [
+      {
+        "target": "trapezoidal solstice window sill & Intihuatana prism",
+        "step1_state": "r46_window_mirror_in.jpg (Hammered Inca Gold Sun-Mirror seated in bronze window cradle bouncing dawn beam onto Intihuatana)",
+        "step2_result": "r46_intihuatana_aligned.jpg (rotating bronze azimuth vanes to 066° · 090° · 114° splits golden beam into hidden niche releasing Puma Bronze Ring-Head)"
+      },
+      {
+        "target": "polygonal granite trapezoidal observatory gate",
+        "step1_state": "r46_gate_pin_in.jpg (Assembled Inca Bronze Lock Pin inserted into precision-drilled stone mortise eye)",
+        "step2_result": "r46_gate_tripped.jpg (sliding bronze pin downward trips internal counter-stone so massive trapezoidal gate rolls open onto Andean sunrise)"
+      }
+    ],
+    "core_puzzles": [
+      {
+        "name": "Inca Quipu Positional Base-10 & Torn Summary Deduction",
+        "type": "Historical positional knot decoding & sum-cord subtraction",
+        "clues": [
+          "Carved granite Quipu Legend Stone: Upper band = 100s (Simple Knots), Middle band = 10s (Simple Knots), Lower band = 1s (Long Knot of 2–9 turns, Figure-Eight Knot = 1, Blank = 0); Top-Loop Summary Cord equals exact sum of all 4 pendant cords",
+          "Hanging alpaca-wool Quipu: Cord 1 (Gold/June) = [0, 6S, 6L]; Cord 2 (White/Equinox) = [0, 9S, 0]; Cord 3 (Crimson/December) = [1S, 1S, 4L]; Cord 4 (Indigo) = torn off; Top Summary Cord = [4S, 5S, 1 Figure-Eight]"
+        ],
+        "deduction_steps": "Decode intact base-10 cords: Gold = 066, White = 090, Crimson = 114; Top Summary Cord = 400 + 50 + 1 (Figure-Eight) = 451. Sum of three intact cords = 66 + 90 + 114 = 270. Deduce missing Torn Indigo Cord = 451 - 270 = 181. Enter 181 on the basalt altar chest tumbler.",
+        "exact_solution": "Cords 066, 090, 114; Summary 451 → Torn Cord Code = 181"
+      },
+      {
+        "name": "Intihuatana Solstice Azimuth Beam Alignment",
+        "type": "Andean archaeoastronomy horizon-azimuth symmetry",
+        "clues": [
+          "Carved East reference mark '090°' on the trapezoidal solstice window sill confirming horizon azimuth scale",
+          "Three intact colored quipu cords decoded above represent the exact Cusco/Machu Picchu (13° S) sunrise azimuths symmetric ±24° around Due East: Gold (June Solstice) = 066°, White (Equinox) = 090°, Crimson (December Solstice) = 114°"
+        ],
+        "deduction_steps": "Seat the Inca Gold Sun-Mirror in the trapezoidal window cradle to project the dawn sunbeam onto the central granite Intihuatana prism, then set its three rotatable bronze sight-vanes (Northern/June, Central/Equinox, Southern/December) to 066°, 090°, and 114° respectively. Triple beam convergence triggers the recessed granite niche.",
+        "exact_solution": "June 066° · Equinox 090° · December 114°"
+      }
+    ],
+    "walkthrough_order": [
+      "Quipu Shelf → study knot legend stone and decode Gold=066, White=090, Crimson=114, Summary=451 → subtract 451 - 270 = 181 for torn Indigo cord",
+      "Altar Chest → dial basalt stone tumbler to 181 → collect Cast-Bronze Lock Pin Shank and Hammered Inca Gold Sun-Mirror",
+      "Solstice Window → 2-step seat Gold Sun-Mirror in window cradle directing sunrise shaft onto central granite monolith",
+      "Intihuatana Monolith → rotate June/Equinox/December bronze azimuth vanes to 066° · 090° · 114° → triple golden beam unlocks wall niche → collect Carved Puma Bronze Ring-Head",
+      "Toolbox → combine Cast-Bronze Pin Shank + Puma Bronze Ring-Head → Assembled Inca Bronze Lock Pin",
+      "Granite Stone Gate → 2-step insert Inca Bronze Pin into granite mortise eye → slide downward to trip internal counter-stone and roll open gate onto snow-capped Andean sunrise → Grand Act V Escape"
+    ],
+    "photo_count": 15,
+    "photo_manifest": [
+      "r46_room_main.jpg",
+      "r46_room_illuminated.jpg",
+      "r46_quipu_detail.jpg",
+      "r46_chest_locked.jpg",
+      "r46_chest_open.jpg",
+      "r46_chest_empty.jpg",
+      "r46_window_empty.jpg",
+      "r46_window_mirror_in.jpg",
+      "r46_intihuatana_idle.jpg",
+      "r46_intihuatana_aligned.jpg",
+      "r46_intihuatana_empty.jpg",
+      "r46_gate_closed.jpg",
+      "r46_gate_pin_in.jpg",
+      "r46_gate_tripped.jpg",
+      "r46_gate_open.jpg"
+    ]
+  }
+]
