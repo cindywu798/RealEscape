@@ -1,0 +1,47 @@
+{
+  "wave": 5,
+  "rooms": "39-48",
+  "prop_sheets": [
+    {
+      "sheet": "re_prop_sheet_7",
+      "grid": "4x4",
+      "props": [
+        "prop_zellige_tiles", "prop_bronze_dipper", "prop_kite_tile", "prop_copper_ewer",
+        "prop_steaming_ewer", "prop_brass_weight", "prop_spice_bowl", "prop_screw_barrel",
+        "prop_ottoman_key", "prop_bamboo_tube", "prop_gold_powder", "prop_funzutsu",
+        "prop_lacquer_peg", "prop_yak_scroll", "prop_mallet_head", "prop_mallet_shaft"
+      ]
+    },
+    {
+      "sheet": "re_prop_sheet_8",
+      "grid": "4x4",
+      "props": [
+        "prop_singing_mallet", "prop_dorje_key", "prop_papyrus_shard", "prop_sizing_brush",
+        "prop_mended_shard", "prop_scarab_stamp", "prop_gnomon_rod", "prop_beeswax",
+        "prop_terracotta_plug", "prop_sealed_plug", "prop_silk_cord", "prop_channel_pin",
+        "prop_silk_grapple", "prop_pin_shank", "prop_sun_mirror", "prop_puma_ring"
+      ]
+    },
+    {
+      "sheet": "re_prop_sheet_9",
+      "grid": "3x2",
+      "props": [
+        "prop_inca_pin", "prop_vernier_loupe", "prop_cal_dividers", "prop_patch_cable", "prop_bunker_key"
+      ]
+    }
+  ],
+  "reused_props": ["prop_key_blade", "prop_key_bow", "prop_atelier_key", "prop_faberge_key", "prop_brass_caliper", "prop_cellar_key"],
+  "scenes_per_room_budget": "6-7 AI + 2-3 PIL = 9 scenes/room (90 total scenes across R39-R48)",
+  "room_scenes": {
+    "39": ["r39_room_main", "r39_room_steamy (PIL warm_highlight)", "r39_basin_idle", "r39_zellige_idle", "r39_zellige_open (AI edit)", "r39_brazier_idle", "r39_mirror_fog (PIL warm_highlight)", "r39_door_closed", "r39_door_open (AI edit)"],
+    "40": ["r40_room_main", "r40_room_changed (PIL golden_sunlit)", "r40_shelves_idle", "r40_burner_closed", "r40_burner_open (AI edit)", "r40_scale_idle", "r40_scale_balanced (PIL warm_highlight)", "r40_door_closed", "r40_door_open (AI edit)"],
+    "41": ["r41_room_main", "r41_room_changed (PIL golden_sunlit)", "r41_chest_idle", "r41_makie_idle", "r41_makie_dusted (PIL golden_sunlit)", "r41_muro_closed", "r41_muro_open (AI edit)", "r41_door_closed", "r41_door_open (AI edit)"],
+    "42": ["r42_room_main", "r42_room_changed (PIL golden_sunlit)", "r42_altar_idle", "r42_wheels_idle", "r42_wheels_open (PIL warm_highlight)", "r42_bowls_idle", "r42_bowls_open (AI edit)", "r42_door_closed", "r42_door_open (AI edit)"],
+    "43": ["r43_room_main", "r43_room_backlit (PIL golden_sunlit)", "r43_desk_idle", "r43_lighttable_idle", "r43_lighttable_lit (PIL golden_sunlit)", "r43_nilometer_idle", "r43_jars_idle", "r43_door_closed", "r43_door_open (AI edit)"],
+    "44": ["r44_room_main", "r44_room_flowing (PIL golden_sunlit)", "r44_amphorae_idle", "r44_sundial_idle", "r44_sundial_aligned (PIL golden_sunlit)", "r44_cistern_dry", "r44_cistern_flowing (AI edit)", "r44_door_closed", "r44_door_open (AI edit)"],
+    "45": ["r45_room_main", "r45_room_flowing (PIL golden_sunlit)", "r45_lectern_idle", "r45_dado_idle", "r45_alcove_open (AI edit)", "r45_fountain_dry", "r45_fountain_flowing (PIL warm_highlight)", "r45_door_closed", "r45_door_open (AI edit)"],
+    "46": ["r46_room_main", "r46_room_illuminated (PIL golden_sunlit)", "r46_quipu_idle", "r46_chest_closed", "r46_chest_open (AI edit)", "r46_window_idle", "r46_intihuatana_idle", "r46_door_closed", "r46_door_open (AI edit)"],
+    "47": ["r47_room_main", "r47_room_map_open (PIL warm_highlight)", "r47_console_idle", "r47_drum_idle", "r47_cabinet_closed", "r47_cabinet_open (AI edit)", "r47_map_idle", "r47_door_closed", "r47_door_open (AI edit)"],
+    "48": ["r48_room_main", "r48_room_live (PIL warm_highlight)", "r48_desk_idle", "r48_plugboard_idle", "r48_rotor_idle", "r48_bakelite_closed", "r48_bakelite_open (AI edit)", "r48_door_closed", "r48_door_open (AI edit)"]
+  }
+}

@@ -44,6 +44,16 @@ enum RoomID: Int, CaseIterable, Identifiable {
     case room36 = 36
     case room37 = 37
     case room38 = 38
+    case room39 = 39
+    case room40 = 40
+    case room41 = 41
+    case room42 = 42
+    case room43 = 43
+    case room44 = 44
+    case room45 = 45
+    case room46 = 46
+    case room47 = 47
+    case room48 = 48
 
     var id: Int { rawValue }
 
@@ -101,6 +111,16 @@ enum RoomID: Int, CaseIterable, Identifiable {
         case .room36: return "Lv.36 Very Hard"
         case .room37: return "Lv.37 Very Hard"
         case .room38: return "Lv.38 Expert"
+        case .room39: return "Lv.39 Expert"
+        case .room40: return "Lv.40 Expert"
+        case .room41: return "Lv.41 Expert"
+        case .room42: return "Lv.42 Expert"
+        case .room43: return "Lv.43 Expert"
+        case .room44: return "Lv.44 Expert"
+        case .room45: return "Lv.45 Expert"
+        case .room46: return "Lv.46 Expert+"
+        case .room47: return "Lv.47 Expert+"
+        case .room48: return "Lv.48 Master"
         }
     }
 
@@ -144,6 +164,16 @@ enum RoomID: Int, CaseIterable, Identifiable {
         case .room36: return "Lv.36 高难"
         case .room37: return "Lv.37 高难"
         case .room38: return "Lv.38 专家"
+        case .room39: return "Lv.39 专家"
+        case .room40: return "Lv.40 专家"
+        case .room41: return "Lv.41 专家"
+        case .room42: return "Lv.42 专家"
+        case .room43: return "Lv.43 专家"
+        case .room44: return "Lv.44 专家"
+        case .room45: return "Lv.45 专家"
+        case .room46: return "Lv.46 专家+"
+        case .room47: return "Lv.47 专家+"
+        case .room48: return "Lv.48 大师"
         }
     }
 
@@ -187,6 +217,16 @@ enum RoomID: Int, CaseIterable, Identifiable {
         case .room36: return "The Warbird Hangar Cockpit"
         case .room37: return "The Victorian Iron Foundry"
         case .room38: return "The Alpine Rack Switchhouse"
+        case .room39: return "The Zellige Courtyard Hammam"
+        case .room40: return "The Ottoman Spice Vault"
+        case .room41: return "The Kyoto Urushi Studio"
+        case .room42: return "The Himalayan Mantra Archive"
+        case .room43: return "The Cairo Papyrus Chamber"
+        case .room44: return "The Nabataean Sandstone Niche"
+        case .room45: return "The Nasrid Geometric Study"
+        case .room46: return "The Intihuatana Observatory"
+        case .room47: return "The Tremor Listening Post"
+        case .room48: return "Hut Six Cipher Room"
         }
     }
 
@@ -230,6 +270,16 @@ enum RoomID: Int, CaseIterable, Identifiable {
         case .room36: return "复古机库驾驶舱"
         case .room37: return "维多利亚铸铁工坊"
         case .room38: return "瑞士山地齿轮铁路扳道房"
+        case .room39: return "摩洛哥马赛克庭院浴室"
+        case .room40: return "伊斯坦布尔大巴扎香料密窖"
+        case .room41: return "京都漆艺金莳绘工坊"
+        case .room42: return "喜马拉雅转经筒藏经阁"
+        case .room43: return "开罗莎草纸修复密室"
+        case .room44: return "佩特拉纳巴泰砂岩密龛"
+        case .room45: return "阿尔罕布拉纳斯里德几何书斋"
+        case .room46: return "安第斯太阳石天文台"
+        case .room47: return "1960年代地震监听哨"
+        case .room48: return "密码破译六号木屋"
         }
     }
 
@@ -273,6 +323,16 @@ enum RoomID: Int, CaseIterable, Identifiable {
         case .room36: return "Hangar 36 · 1944 Recon Craft"
         case .room37: return "Foundry 37 · 1892 Cupola Works"
         case .room38: return "Switch 38 · 1912 Abt Cog Rail"
+        case .room39: return "Hammam 39 · 16th-C Fez Riad"
+        case .room40: return "Vault 40 · 17th-C Grand Bazaar"
+        case .room41: return "Studio 41 · Edo Kyoto Maki-e"
+        case .room42: return "Archive 42 · 15th-C Sutra Hall"
+        case .room43: return "Chamber 43 · 1922 Cairo Museum"
+        case .room44: return "Niche 44 · Petra Sanctuary"
+        case .room45: return "Study 45 · 14th-C Alhambra"
+        case .room46: return "Peak 46 · 15th-C Inca Ridge"
+        case .room47: return "Post 47 · 1964 Alaska USGS"
+        case .room48: return "Hut 48 · 1943 Bletchley Park"
         }
     }
 
@@ -316,6 +376,16 @@ enum RoomID: Int, CaseIterable, Identifiable {
         case .room36: return "36 室 · 1944 高空侦察机驾驶舱"
         case .room37: return "37 室 · 1892 维多利亚铸铁坊"
         case .room38: return "38 室 · 1912 瑞士齿轨扳道房"
+        case .room39: return "39 室 · 16世纪非斯庭院浴室"
+        case .room40: return "40 室 · 17世纪大巴扎香料密窖"
+        case .room41: return "41 室 · 江户京都金莳绘工坊"
+        case .room42: return "42 室 · 15世纪藏式转经藏经阁"
+        case .room43: return "43 室 · 1922 开罗古物博物馆"
+        case .room44: return "44 室 · 佩特拉玫瑰砂岩圣龛"
+        case .room45: return "45 室 · 14世纪格拉纳达阿尔罕布拉"
+        case .room46: return "46 室 · 15世纪印加安第斯山脊"
+        case .room47: return "47 室 · 1964 阿拉斯加地震监听哨"
+        case .room48: return "48 室 · 1943 布莱切利园六号木屋"
         }
     }
 
@@ -363,6 +433,16 @@ enum RoomID: Int, CaseIterable, Identifiable {
         case .room36: return "r36_room_dark"
         case .room37: return "r37_room_main"
         case .room38: return "r38_room_main"
+        case .room39: return "r39_room_main"
+        case .room40: return "r40_room_main"
+        case .room41: return "r41_room_main"
+        case .room42: return "r42_room_main"
+        case .room43: return "r43_room_main"
+        case .room44: return "r44_room_main"
+        case .room45: return "r45_room_main"
+        case .room46: return "r46_room_main"
+        case .room47: return "r47_room_main"
+        case .room48: return "r48_room_main"
         }
     }
 }
@@ -518,6 +598,37 @@ enum OverlayType: Equatable {
     case inspectCrucible
     case inspectPinion16
     case r38Gearbox
+    // Wave 5 (Rooms 39-48) Ancient Sanctuaries & Cold War Cryptanalysis Interactive Puzzles
+    case r39ZelligeWall
+    case inspectCopperEwer
+    case r39MirrorCipher
+    case r40SpiceMatrix
+    case r40OttomanScale
+    case inspectOttomanKey
+    case inspectFunzutsu
+    case r41MakieStencil
+    case r41MuroBox
+    case r42PrayerWheels
+    case inspectSingingMallet
+    case r42SingingBowls
+    case inspectPapyrusShard
+    case r43LightTable
+    case r43Nilometer
+    case r44EquinoxDial
+    case inspectSluicePlug
+    case r44CisternCascade
+    case r45AlicatadoGrid
+    case inspectChannelPin
+    case r45AbjadFountain
+    case r46QuipuReader
+    case r46Intihuatana
+    case inspectIncaPin
+    case r47SeismoDrum
+    case inspectDividersW5
+    case r47TriangulationMap
+    case r48Plugboard
+    case r48EnigmaRotor
+    case inspectHutKey
     case hint
     case roomMenu
     case victory
@@ -1325,6 +1436,290 @@ enum ItemCatalog {
             descEN: "Keyed 16-tooth brass spur pinion ready to mount inside the cast-iron two-stage compound semaphore reduction gearbox!",
             descZH: "已装配青铜键销的 16 齿黄铜齿轮，装入两级复合减速齿轮箱驱动臂板信号机！",
             sfSymbol: "gearshape.2.fill", tint: Color(red: 0.48, green: 0.90, blue: 0.68), propAsset: "prop_brass_gear"
+        ),
+
+        // Room 39 — The Zellige Courtyard Hammam
+        "basinTiles": ItemDef(
+            id: "basinTiles", nameEN: "Three Zellige Tiles", nameZH: "三枚釉面泽利吉砖",
+            descEN: "Two inward Turquoise Lozenges and one outward Cobalt-Saffron Kite from the marble plunge basin rim. Seat them into the 8-fold Khatam wall rosette.",
+            descZH: "大理石水池边拾得的三枚手工泽利吉瓷砖（两枚绿松石菱形、一枚钴蓝藏红花风筝砖），嵌入墙面八重星形花盘。",
+            sfSymbol: "square.grid.2x2.fill", tint: Color(red: 0.25, green: 0.80, blue: 0.78), propAsset: "prop_zellige_tiles"
+        ),
+        "bronzeDipper": ItemDef(
+            id: "bronzeDipper", nameEN: "Hot-Water Dipper", nameZH: "热泉水青铜水瓢",
+            descEN: "Brimming bronze hammam dipper filled with scalding thermal spring water. Inspect Hammered Copper Ewer to decant it inside!",
+            descZH: "盛满滚烫温泉水的青铜水瓢。点道具栏「锤纹紫铜细口水壶」🔍 将热水倾注其中！",
+            sfSymbol: "drop.fill", tint: Color(red: 0.88, green: 0.64, blue: 0.34), propAsset: "prop_bronze_dipper"
+        ),
+        "missingTile": ItemDef(
+            id: "missingTile", nameEN: "Cobalt-Saffron Kite", nameZH: "钴蓝藏红花风筝砖",
+            descEN: "Fourth hand-cut Cobalt-Saffron Kite tile found resting beside the brass charcoal brazier. Seat it alongside the basin tiles on the zellige wall!",
+            descZH: "炭火盆旁发现的第四枚钴蓝藏红花风筝砖，与池边三砖一并嵌入马赛克星盘完成 D8 对称！",
+            sfSymbol: "diamond.fill", tint: Color(red: 0.26, green: 0.56, blue: 0.96), propAsset: "prop_kite_tile"
+        ),
+        "copperEwer": ItemDef(
+            id: "copperEwer", nameEN: "Hammered Copper Ewer", nameZH: "锤纹紫铜细口水壶",
+            descEN: "Empty Moroccan Fez hammered copper ewer retrieved from the zellige counterweight niche. Tap 🔍 and decant the Hot-Water Bronze Dipper inside!",
+            descZH: "完成八重星盘后从暗龛取出的空紫铜细口水壶。点 🔍 倒入「热泉水青铜水瓢」！",
+            sfSymbol: "drop.circle.fill", tint: Color(red: 0.90, green: 0.54, blue: 0.34), propAsset: "prop_copper_ewer"
+        ),
+        "steamingEwer": ItemDef(
+            id: "steamingEwer", nameEN: "Steaming Copper Ewer", nameZH: "滚烫泉水紫铜壶",
+            descEN: "Narrow-spouted copper ewer filled with boiling spring water. Pour over the glowing basalt hearth stones to fill the vault with dense steam!",
+            descZH: "盛满滚烫温泉水的紫铜水壶，倾倒在炽热玄武岩火盆上腾起浓雾，令对面银镜显影！",
+            sfSymbol: "humidity.fill", tint: Color(red: 0.98, green: 0.72, blue: 0.36), propAsset: "prop_steaming_ewer"
+        ),
+
+        // Room 40 — The Ottoman Spice Vault
+        "ottomanKeyBit": ItemDef(
+            id: "ottomanKeyBit", nameEN: "Threaded Key Bit", nameZH: "螺纹黄铜钥匙齿端",
+            descEN: "Reverse-threaded brass key bit tucked behind the copper spice urns. Combine with the Hollow Ottoman Screw-Key Barrel!",
+            descZH: "铜香料瓮后藏着的反螺纹黄铜钥匙齿端，与「奥斯曼螺旋锁空心钥管」旋合拼装！",
+            sfSymbol: "wrench.adjustable.fill", tint: Color(red: 0.90, green: 0.72, blue: 0.36), propAsset: "prop_key_blade"
+        ),
+        "weight145": ItemDef(
+            id: "weight145", nameEN: "145-Dirhem Weight", nameZH: "145迪拉姆黄铜砝码",
+            descEN: "Precision Ottoman bell weight stamped '145 DIRHEMS' unlocked from the bronze incense censer. Place it on the right scale pan!",
+            descZH: "按香料矩秩序开启熏香炉暗屉取出的 145 迪拉姆黄铜钟形砝码，放上奥斯曼天平右盘！",
+            sfSymbol: "scalemass.fill", tint: Color(red: 0.92, green: 0.74, blue: 0.34), propAsset: "prop_brass_weight"
+        ),
+        "royalBlendBowl": ItemDef(
+            id: "royalBlendBowl", nameEN: "1.15-Oka Spice Bowl", nameZH: "1.15奥卡御用香料碗",
+            descEN: "Wax-sealed palace tribute bowl weighing exactly 1.15 Oka (0.25+0.10+0.35+0.45 Oka). Seat it on the left pan of the Ottoman scale!",
+            descZH: "封缄完好的 1.15 奥卡御用香料碗（1 奥卡 = 400 迪拉姆），放上天平左盘配平称量！",
+            sfSymbol: "cup.and.saucer.fill", tint: Color(red: 0.94, green: 0.62, blue: 0.28), propAsset: "prop_spice_bowl"
+        ),
+        "screwKeyBarrel": ItemDef(
+            id: "screwKeyBarrel", nameEN: "Screw-Key Barrel", nameZH: "奥斯曼空心钥管",
+            descEN: "Hollow cylindrical Ottoman screw-padlock barrel released by balancing 460 dirhems. Tap 🔍 and thread the Brass Key Bit inside!",
+            descZH: "配平 460 迪拉姆后从天平基座取出的空心螺旋锁钥管。点 🔍 旋入「螺纹黄铜钥匙齿端」！",
+            sfSymbol: "cylinder.fill", tint: Color(red: 0.86, green: 0.68, blue: 0.36), propAsset: "prop_screw_barrel"
+        ),
+        "ottomanPadlockKey": ItemDef(
+            id: "ottomanPadlockKey", nameEN: "Ottoman Screw-Key", nameZH: "奥斯曼螺旋锁钥匙",
+            descEN: "Assembled cylindrical Ottoman reverse-thread screw-key. Insert into the chained bazaar vault padlock and twist counterclockwise!",
+            descZH: "组装完毕的奥斯曼圆柱螺旋锁钥匙，插入大巴扎雪松门铜锁逆时针旋开脱链！",
+            sfSymbol: "key.horizontal.fill", tint: Color(red: 0.98, green: 0.80, blue: 0.38), propAsset: "prop_ottoman_key"
+        ),
+
+        // Room 41 — The Kyoto Urushi Studio
+        "bambooTube": ItemDef(
+            id: "bambooTube", nameEN: "Silk Bamboo Tube", nameZH: "丝网竹制粉筒",
+            descEN: "Fine-mesh silk-capped Kyoto maki-e bamboo cylinder from the tool chest. Tap 🔍 and load Fine Gold Kinpun powder inside!",
+            descZH: "工具箱里的丝网封口竹制莳绘粉筒。点 🔍 倒入「极细金粉包」组装粉筒！",
+            sfSymbol: "cylinder.split.1x2.fill", tint: Color(red: 0.78, green: 0.68, blue: 0.42), propAsset: "prop_bamboo_tube"
+        ),
+        "goldPowder": ItemDef(
+            id: "goldPowder", nameEN: "Fine Gold Kinpun", nameZH: "极细金粉包（金粉）",
+            descEN: "Folded washi packet of ultra-fine 24K Kyoto kinpun gold dust. Combine with Silk-Capped Bamboo Tube to craft a Maki-e Funzutsu!",
+            descZH: "和纸折包的京都极细 24K 金粉，装入「丝网竹制粉筒」方可筛撒金莳绘！",
+            sfSymbol: "sparkles", tint: Color(red: 0.98, green: 0.82, blue: 0.32), propAsset: "prop_gold_powder"
+        ),
+        "filledFunzutsu": ItemDef(
+            id: "filledFunzutsu", nameEN: "Loaded Funzutsu", nameZH: "装金粉的莳绘粉筒",
+            descEN: "Traditional gold-loaded Kyoto maki-e funzutsu duster. Register the 3 katazome stencils (180°/270°/90°) and dust the lacquered board!",
+            descZH: "填装金粉的京都莳绘粉筒，校准松/浪/鹤三层型纸后轻弹撒金显出荫室温湿度配方！",
+            sfSymbol: "paintbrush.fill", tint: Color(red: 0.96, green: 0.78, blue: 0.34), propAsset: "prop_funzutsu"
+        ),
+        "lacquerPeg": ItemDef(
+            id: "lacquerPeg", nameEN: "Cured Lacquer Peg", nameZH: "阴干黑金漆隔扇栓",
+            descEN: "Mirror-cured black-and-gold urushi fusuma release peg retrieved from the hinoki muro cabinet. Seat inside the brass hikite recess!",
+            descZH: "在 24°C / 74% RH 荫室彻底阴干的黑金漆暗栓，插入隔扇门铜拉手槽起开暗销！",
+            sfSymbol: "pin.fill", tint: Color(red: 0.92, green: 0.74, blue: 0.36), propAsset: "prop_lacquer_peg"
+        ),
+
+        // Room 42 — The Himalayan Mantra Archive
+        "yakScroll": ItemDef(
+            id: "yakScroll", nameEN: "Yak-Leather Scroll", nameZH: "牦牛皮泛音密卷",
+            descEN: "Rolled Tibetan yak-leather acoustic manuscript. Unroll beside the butter lamps on the altar table to read the 4 harmonic singing-bowl ratios!",
+            descZH: "卷起的藏地牦牛皮泛音密卷，在酥油灯供桌上摊开查阅四步颂钵纯律音程！",
+            sfSymbol: "scroll.fill", tint: Color(red: 0.86, green: 0.68, blue: 0.44), propAsset: "prop_yak_scroll"
+        ),
+        "suedeHead": ItemDef(
+            id: "suedeHead", nameEN: "Suede Mallet Head", nameZH: "鹿皮颂钵锤头",
+            descEN: "Soft Himalayan yak-suede wrapped singing-bowl striker head from the altar table. Peg onto the Carved Peachwood Striker Shaft!",
+            descZH: "供桌上的鹿皮包头颂钵锤头，与「雕花桃木颂钵敲棒柄」榫接组装成敲击木槌！",
+            sfSymbol: "circle.inset.filled", tint: Color(red: 0.88, green: 0.70, blue: 0.46), propAsset: "prop_mallet_head"
+        ),
+        "strikerShaft": ItemDef(
+            id: "strikerShaft", nameEN: "Peachwood Shaft", nameZH: "雕花桃木敲棒柄",
+            descEN: "Tapered carved peachwood shaft unlatched when all 5 prayer wheels showed Open Lotuses. Tap 🔍 and peg on the Suede Mallet Head!",
+            descZH: "五座转经筒全开莲花后弹出的雕花桃木棒柄。点 🔍 套上「鹿皮颂钵锤头」拼装！",
+            sfSymbol: "wand.and.rays", tint: Color(red: 0.80, green: 0.56, blue: 0.36), propAsset: "prop_mallet_shaft"
+        ),
+        "singingMallet": ItemDef(
+            id: "singingMallet", nameEN: "Singing-Bowl Mallet", nameZH: "组装颂钵敲击木槌",
+            descEN: "Balanced suede-headed Tibetan singing-bowl mallet. Poise over the 5 bronze bowls and strike the exact harmonic ratio sequence!",
+            descZH: "组装完成的颂钵木槌，悬于五尊铜颂钵上方按纯律泛音序列敲响共振门栓！",
+            sfSymbol: "hammer.fill", tint: Color(red: 0.94, green: 0.74, blue: 0.40), propAsset: "prop_singing_mallet"
+        ),
+        "dorjeKey": ItemDef(
+            id: "dorjeKey", nameEN: "Iron Dorje Key", nameZH: "精铁金刚杵钥匙",
+            descEN: "Forged Tibetan iron dorje temple bar key released by the singing bowls. Insert into the crimson monastery portal escutcheon!",
+            descZH: "颂钵共振解开簧片锁后取出的精铁金刚杵门栓钥匙，插入朱漆寺门青铜莲花锁孔！",
+            sfSymbol: "key.horizontal.fill", tint: Color(red: 0.86, green: 0.78, blue: 0.64), propAsset: "prop_dorje_key"
+        ),
+
+        // Room 43 — The Cairo Papyrus Chamber
+        "papyrusShard4": ItemDef(
+            id: "papyrusShard4", nameEN: "Papyrus Shard 4", nameZH: "残缺莎草纸碎片4",
+            descEN: "Frayed Middle Kingdom cartouche papyrus fragment from the restoration desk. Tap 🔍 and coat its fibers with Gum-Arabic Archival Brush!",
+            descZH: "修复台上的中王国王名圈莎草纸残片 4。点 🔍 用「阿拉伯树胶修复毛刷」涂胶！",
+            sfSymbol: "doc.plaintext.fill", tint: Color(red: 0.90, green: 0.78, blue: 0.54), propAsset: "prop_papyrus_shard"
+        ),
+        "sizingBrush": ItemDef(
+            id: "sizingBrush", nameEN: "Gum-Arabic Brush", nameZH: "阿拉伯树胶毛刷",
+            descEN: "Fine archival conservation brush dipped in translucent acacia gum-arabic sizing. Coat Papyrus Shard 4 before bonding on the light-table!",
+            descZH: "蘸有天然阿拉伯树胶的文物修复毛刷，涂抹「残缺莎草纸碎片4」边缘使其贴合玻璃透光台！",
+            sfSymbol: "paintbrush.pointed.fill", tint: Color(red: 0.88, green: 0.70, blue: 0.42), propAsset: "prop_sizing_brush"
+        ),
+        "mendedShard4": ItemDef(
+            id: "mendedShard4", nameEN: "Gum-Sized Shard 4", nameZH: "涂胶莎草纸碎片4",
+            descEN: "Archivally sized fourth papyrus fragment ready to seat on the glass light-table and align recto/verso fibers!",
+            descZH: "已涂胶待贴的莎草纸碎片 4，放上透光玻璃台校准纤维与王名圈轮廓开启背光！",
+            sfSymbol: "doc.richtext.fill", tint: Color(red: 0.95, green: 0.82, blue: 0.50), propAsset: "prop_mended_shard"
+        ),
+        "scarabStamp": ItemDef(
+            id: "scarabStamp", nameEN: "Scarab Seal Stamp", nameZH: "雕花圣甲虫印章",
+            descEN: "Carved steatite scarab bayonet stamp unlocked from the Nilometer (6c 4p 3f). Seat into the dedicated Guardian canopic jar lid!",
+            descZH: "解开尼罗河水位尺（6肘4掌3指）取出的雕花圣甲虫印章，按王名圈铭文压入对应守护神罐盖！",
+            sfSymbol: "seal.fill", tint: Color(red: 0.36, green: 0.78, blue: 0.70), propAsset: "prop_scarab_stamp"
+        ),
+        "museumKey": ItemDef(
+            id: "museumKey", nameEN: "Museum Vault Key", nameZH: "博物馆密室钥匙",
+            descEN: "Heavy 1922 Cairo Antiquities Museum brass key retrieved from the Falcon-headed Qebehsenuef canopic jar. Unlock the wrought-iron grille!",
+            descZH: "从西方隼首卡诺匹斯罐取出的 1922 开罗博物馆黄铜密室钥匙，开启锻铁拱门！",
+            sfSymbol: "key.horizontal.fill", tint: Color(red: 0.96, green: 0.80, blue: 0.40), propAsset: "prop_atelier_key"
+        ),
+
+        // Room 44 — The Nabataean Sandstone Niche
+        "gnomonRod": ItemDef(
+            id: "gnomonRod", nameEN: "Bronze Gnomon Rod", nameZH: "青铜日晷立表针",
+            descEN: "Tapered Nabataean bronze sundial gnomon rod found among the desert amphorae. Seat upright inside the sandstone equinox dial socket!",
+            descZH: "陶罐龛中拾得的纳巴泰青铜日晷立表针，竖直插入砂岩日晷底座校准太阳高度环！",
+            sfSymbol: "sun.max.fill", tint: Color(red: 0.90, green: 0.68, blue: 0.36), propAsset: "prop_gnomon_rod"
+        ),
+        "waxPlug": ItemDef(
+            id: "waxPlug", nameEN: "Desert Beeswax", nameZH: "荒漠密封蜂蜡块",
+            descEN: "Dense aromatic amber Nabataean beeswax cake from the amphorae niche. Waterproof the Porous Terracotta Sluice Plug before sealing Gate C!",
+            descZH: "陶罐旁的荒漠蜂蜡块，涂抹在素烧陶质水闸塞外缘形成防水密封层！",
+            sfSymbol: "cube.fill", tint: Color(red: 0.96, green: 0.76, blue: 0.28), propAsset: "prop_beeswax"
+        ),
+        "sluicePlug": ItemDef(
+            id: "sluicePlug", nameEN: "Terracotta Plug", nameZH: "素烧陶质水闸塞",
+            descEN: "Porous unglazed terracotta drain plug retrieved from the aligned equinox dial niche. Tap 🔍 and rub with Desert Beeswax to waterproof!",
+            descZH: "校准 83°/60°/37° 日晷后取出的素烧陶塞。点 🔍 涂抹「荒漠密封蜂蜡块」防渗漏！",
+            sfSymbol: "cone.fill", tint: Color(red: 0.84, green: 0.48, blue: 0.34), propAsset: "prop_terracotta_plug"
+        ),
+        "sealedSluicePlug": ItemDef(
+            id: "sealedSluicePlug", nameEN: "Wax-Sealed Plug", nameZH: "涂蜡防水陶闸塞",
+            descEN: "Watertight beeswax-coated terracotta sluice plug. Wedge into the cracked Gate C overflow drain before balancing the 72 L aqueduct cascade!",
+            descZH: "裹满蜂蜡的防水陶质水闸塞，塞紧 C 闸裂口后配平 72 升三级水渠蓄水池！",
+            sfSymbol: "drop.triangle.fill", tint: Color(red: 0.94, green: 0.66, blue: 0.30), propAsset: "prop_sealed_plug"
+        ),
+
+        // Room 45 — The Nasrid Geometric Study
+        "silkCord": ItemDef(
+            id: "silkCord", nameEN: "Braided Silk Cord", nameZH: "编织真丝书签绳",
+            descEN: "Crimson-and-gold Granadan braided silk bookmark cord from the Nasrid lectern. Knot onto the Eyeleted Brass Channel Pin!",
+            descZH: "纳斯里德经架上的红金真丝书签绳，系牢在「带孔黄铜水渠钩针」尾孔制成配重钓钩！",
+            sfSymbol: "lasso", tint: Color(red: 0.92, green: 0.36, blue: 0.42), propAsset: "prop_silk_cord"
+        ),
+        "channelPin": ItemDef(
+            id: "channelPin", nameEN: "Brass Channel Pin", nameZH: "带孔黄铜水渠钩针",
+            descEN: "Heavy eyeleted brass hydraulic pin unlatched inside the stucco alcove (06·12·17). Tap 🔍 and knot the Braided Silk Bookmark Cord!",
+            descZH: "解开 2×3 瓷砖晶格计数（06·12·17）从灰泥暗龛取出的黄铜钩针。点 🔍 系上真丝书签绳！",
+            sfSymbol: "paperclip", tint: Color(red: 0.92, green: 0.74, blue: 0.38), propAsset: "prop_channel_pin"
+        ),
+        "weightedGrapple": ItemDef(
+            id: "weightedGrapple", nameEN: "Weighted Silk Hook", nameZH: "配重丝绳水渠钓钩",
+            descEN: "Weighted brass grapple knotted to Granadan silk cord. Lower through the marble fountain drain lattice to snag the floating key-capsule!",
+            descZH: "丝绳系牢的配重水渠钓钩，放水冲下铜囊后探入大理石排水格栅钩起钥匙囊！",
+            sfSymbol: "link", tint: Color(red: 0.94, green: 0.56, blue: 0.38), propAsset: "prop_silk_grapple"
+        ),
+        "nasridKey": ItemDef(
+            id: "nasridKey", nameEN: "Gilded Nasrid Key", nameZH: "鎏金纳斯里德钥匙",
+            descEN: "Ornate gilded Alhambra palace key unscrewed from the retrieved bronze water-capsule. Unlock the inlaid cedar garden portal!",
+            descZH: "从大理石水渠钓起并拧开防水铜囊取得的鎏金宫殿钥匙，开启雪松镶骨花园门！",
+            sfSymbol: "key.horizontal.fill", tint: Color(red: 0.98, green: 0.82, blue: 0.38), propAsset: "prop_faberge_key"
+        ),
+
+        // Room 46 — The Intihuatana Observatory
+        "bronzePinShank": ItemDef(
+            id: "bronzePinShank", nameEN: "Bronze Pin Shank", nameZH: "铸铜石门销柱",
+            descEN: "Tapered Inca cast-bronze lock pin shank from the 181 basalt altar chest. Tap 🔍 and wedge-lock the Carved Puma Ring-Head onto its tang!",
+            descZH: "解开 181 玄武岩石匣取出的铸铜石门销柱。点 🔍 套锁「美洲狮雕花青铜销环」！",
+            sfSymbol: "bolt.horizontal.fill", tint: Color(red: 0.86, green: 0.64, blue: 0.36), propAsset: "prop_pin_shank"
+        ),
+        "sunMirror": ItemDef(
+            id: "sunMirror", nameEN: "Inca Gold Mirror", nameZH: "印加黄金太阳镜",
+            descEN: "Hammered specular Inca gold sun-mirror from the basalt chest. Seat inside the trapezoidal solstice window sill cradle!",
+            descZH: "玄武岩石匣里的锤纹印加黄金太阳镜，放入梯形至日观测窗青铜镜座折射朝阳！",
+            sfSymbol: "sun.haze.fill", tint: Color(red: 0.98, green: 0.82, blue: 0.34), propAsset: "prop_sun_mirror"
+        ),
+        "pumaRingHead": ItemDef(
+            id: "pumaRingHead", nameEN: "Puma Ring-Head", nameZH: "美洲狮青铜销环",
+            descEN: "Carved Andean puma bronze grip ring released by converging triple solstice beams (066°/090°/114°). Combine with Cast-Bronze Pin Shank!",
+            descZH: "校准 066°/090°/114° 太阳方位角后从岩龛取出的美洲狮销环，与铸铜销柱组装成门栓销！",
+            sfSymbol: "circle.circle.fill", tint: Color(red: 0.94, green: 0.72, blue: 0.34), propAsset: "prop_puma_ring"
+        ),
+        "incaBronzePin": ItemDef(
+            id: "incaBronzePin", nameEN: "Inca Bronze Pin", nameZH: "印加青铜门栓销",
+            descEN: "Assembled puma-ringed Inca cast-bronze release pin. Insert into the trapezoidal granite gate mortise eye and slide downward!",
+            descZH: "拼装完成的印加青铜门栓销，插入多边形花岗岩石门暗眼向下拨脱配重石开门！",
+            sfSymbol: "key.fill", tint: Color(red: 0.96, green: 0.78, blue: 0.36), propAsset: "prop_inca_pin"
+        ),
+
+        // Room 47 — The Tremor Listening Post
+        "vernierLoupe": ItemDef(
+            id: "vernierLoupe", nameEN: "Vernier Scale Loupe", nameZH: "游标刻度放大镜",
+            descEN: "Precision USGS optical vernier hairline loupe from the console. Use on the smoked seismograph drum first, then clamp onto Brass Drafting Dividers!",
+            descZH: "控制台上的 USGS 精密游标放大镜：先置于滚筒地震仪读数，再与黄铜分规组合测距！",
+            sfSymbol: "magnifyingglass.circle.fill", tint: Color(red: 0.86, green: 0.82, blue: 0.54), propAsset: "prop_vernier_loupe"
+        ),
+        "brassDividers": ItemDef(
+            id: "brassDividers", nameEN: "Brass Dividers", nameZH: "黄铜绘图分规",
+            descEN: "Twin-leg USGS brass drafting dividers unlocked from the 4379 steel chart cabinet. Tap 🔍 and clamp on the Vernier Scale Loupe!",
+            descZH: "解开 4379 钢制图纸柜取出的黄铜绘图分规。点 🔍 装夹「游标刻度放大镜」校准距离刻度！",
+            sfSymbol: "compass.drawing", tint: Color(red: 0.92, green: 0.76, blue: 0.38), propAsset: "prop_brass_caliper"
+        ),
+        "calibratedDividers": ItemDef(
+            id: "calibratedDividers", nameEN: "Calibrated Dividers", nameZH: "游标三角分规",
+            descEN: "Vernier-calibrated triangulation dividers ready to strike 3 station range arcs on the backlit Alaska fault map and pin epicenter (7,6)!",
+            descZH: "校准完成的游标三角分规，在背光断层图上以三台站半径交会定位唯一震中 (7,6)！",
+            sfSymbol: "scope", tint: Color(red: 0.42, green: 0.90, blue: 0.72), propAsset: "prop_cal_dividers"
+        ),
+        "bunkerKey": ItemDef(
+            id: "bunkerKey", nameEN: "Seismic Post Key", nameZH: "监听哨钢门钥匙",
+            descEN: "Heavy olive-drab steel bulkhead deadbolt key retrieved from the relay recess behind the swung-open fault map.",
+            descZH: "定位震中弹开断层图后从应急继电器暗格取出的监听哨重型钢门钥匙。",
+            sfSymbol: "key.horizontal.fill", tint: Color(red: 0.74, green: 0.82, blue: 0.68), propAsset: "prop_bunker_key"
+        ),
+
+        // Room 48 — Hut Six Cipher Room
+        "patchCable": ItemDef(
+            id: "patchCable", nameEN: "Stecker Patch Cable", nameZH: "编织插线板跳线",
+            descEN: "Twin-plug braided Bletchley Park steckerbrett patch cord from the cipher desk. Link the deduced missing Enigma plugboard letter pair!",
+            descZH: "破译桌上的布莱切利园编织插线板跳线，接入由明文线索 WAVE 推算出的唯一缺失字母对！",
+            sfSymbol: "cable.connector", tint: Color(red: 0.72, green: 0.78, blue: 0.56), propAsset: "prop_patch_cable"
+        ),
+        "hutKeyShaft": ItemDef(
+            id: "hutKeyShaft", nameEN: "Milled Key Shaft", nameZH: "精铣黄铜钥匙杆",
+            descEN: "Precision milled brass mortise shaft ejected from the energized plugboard tray. Tap 🔍 and screw on the Bakelite Key Grip Bow!",
+            descZH: "插通 Q↔V 后从插线板铜屉弹出的精铣黄铜钥匙杆。点 🔍 旋合「电木钥匙握柄」！",
+            sfSymbol: "hammer.fill", tint: Color(red: 0.90, green: 0.76, blue: 0.42), propAsset: "prop_key_blade"
+        ),
+        "hutKeyBow": ItemDef(
+            id: "hutKeyBow", nameEN: "Bakelite Key Bow", nameZH: "电木钥匙握柄",
+            descEN: "Dark-brown threaded bakelite mortise key grip unlocked from the NOVA 4-wheel cipher box. Combine with Milled Brass Key Shaft!",
+            descZH: "拨出 NOVA 开启深棕电木密码盒取出的电木钥匙握柄，与精铣黄铜钥匙杆旋合成总钥匙！",
+            sfSymbol: "crown.fill", tint: Color(red: 0.68, green: 0.46, blue: 0.34), propAsset: "prop_key_bow"
+        ),
+        "hutMasterKey": ItemDef(
+            id: "hutMasterKey", nameEN: "Hut Six Master Key", nameZH: "六号木屋总钥匙",
+            descEN: "Assembled 1943 Bletchley Park Hut Six blackout exit master key. Insert into the timber door mortise lock and turn to escape!",
+            descZH: "组装完成的 1943 布莱切利园六号木屋总钥匙，插入灯火管制木门锁芯旋开通关！",
+            sfSymbol: "key.horizontal.fill", tint: Color(red: 0.98, green: 0.82, blue: 0.40), propAsset: "prop_cellar_key"
         )
     ]
 }
