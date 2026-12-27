@@ -34,6 +34,16 @@ enum RoomID: Int, CaseIterable, Identifiable {
     case room26 = 26
     case room27 = 27
     case room28 = 28
+    case room29 = 29
+    case room30 = 30
+    case room31 = 31
+    case room32 = 32
+    case room33 = 33
+    case room34 = 34
+    case room35 = 35
+    case room36 = 36
+    case room37 = 37
+    case room38 = 38
 
     var id: Int { rawValue }
 
@@ -81,6 +91,16 @@ enum RoomID: Int, CaseIterable, Identifiable {
         case .room26: return "Lv.26 Master+"
         case .room27: return "Lv.27 Master+"
         case .room28: return "Lv.28 Grandmaster"
+        case .room29: return "Lv.29 Very Hard"
+        case .room30: return "Lv.30 Very Hard"
+        case .room31: return "Lv.31 Very Hard"
+        case .room32: return "Lv.32 Very Hard"
+        case .room33: return "Lv.33 Very Hard"
+        case .room34: return "Lv.34 Very Hard"
+        case .room35: return "Lv.35 Very Hard"
+        case .room36: return "Lv.36 Very Hard"
+        case .room37: return "Lv.37 Very Hard"
+        case .room38: return "Lv.38 Expert"
         }
     }
 
@@ -114,6 +134,16 @@ enum RoomID: Int, CaseIterable, Identifiable {
         case .room26: return "Lv.26 大师+"
         case .room27: return "Lv.27 大师+"
         case .room28: return "Lv.28 宗师"
+        case .room29: return "Lv.29 高难"
+        case .room30: return "Lv.30 高难"
+        case .room31: return "Lv.31 高难"
+        case .room32: return "Lv.32 高难"
+        case .room33: return "Lv.33 高难"
+        case .room34: return "Lv.34 高难"
+        case .room35: return "Lv.35 高难"
+        case .room36: return "Lv.36 高难"
+        case .room37: return "Lv.37 高难"
+        case .room38: return "Lv.38 专家"
         }
     }
 
@@ -147,6 +177,16 @@ enum RoomID: Int, CaseIterable, Identifiable {
         case .room26: return "Murano Glassblowing Studio"
         case .room27: return "Oxford Scriptorium"
         case .room28: return "Dutch Cartography Hall"
+        case .room29: return "The Iron Horse Cab"
+        case .room30: return "The Airship Control Car"
+        case .room31: return "The Grand Liner Bridge"
+        case .room32: return "The Art-Deco Broadcast Booth"
+        case .room33: return "The Subterranean Signal Box"
+        case .room34: return "The Hydro Turbine Hall"
+        case .room35: return "The Fresnel Lantern Crown"
+        case .room36: return "The Warbird Hangar Cockpit"
+        case .room37: return "The Victorian Iron Foundry"
+        case .room38: return "The Alpine Rack Switchhouse"
         }
     }
 
@@ -180,6 +220,16 @@ enum RoomID: Int, CaseIterable, Identifiable {
         case .room26: return "穆拉诺玻璃工坊"
         case .room27: return "牛津古籍抄本室"
         case .room28: return "荷兰航海制图厅"
+        case .room29: return "蒸汽机车驾驶室"
+        case .room30: return "齐柏林飞艇吊舱控制室"
+        case .room31: return "远洋邮轮舰桥驾驶台"
+        case .room32: return "装饰艺术无线电广播室"
+        case .room33: return "地下地铁信号控制塔"
+        case .room34: return "水电站水轮机大厅"
+        case .room35: return "古灯塔菲涅尔透镜室"
+        case .room36: return "复古机库驾驶舱"
+        case .room37: return "维多利亚铸铁工坊"
+        case .room38: return "瑞士山地齿轮铁路扳道房"
         }
     }
 
@@ -213,6 +263,16 @@ enum RoomID: Int, CaseIterable, Identifiable {
         case .room26: return "Fornace 26 · Venetian Lagoon"
         case .room27: return "Scriptorium 27 · Chained Library"
         case .room28: return "Hall 28 · VOC Amsterdam Quay"
+        case .room29: return "Cab 29 · 1924 Pacific 4-6-2"
+        case .room30: return "Gondola 30 · 1936 Zeppelin"
+        case .room31: return "Bridge 31 · 1928 North Atlantic"
+        case .room32: return "Studio 32 · 1938 AM Control"
+        case .room33: return "Tower 33 · 1950s Interlocking"
+        case .room34: return "Gallery 34 · 1941 Dam Plant"
+        case .room35: return "Crown 35 · 1889 First-Order"
+        case .room36: return "Hangar 36 · 1944 Recon Craft"
+        case .room37: return "Foundry 37 · 1892 Cupola Works"
+        case .room38: return "Switch 38 · 1912 Abt Cog Rail"
         }
     }
 
@@ -246,6 +306,16 @@ enum RoomID: Int, CaseIterable, Identifiable {
         case .room26: return "26 室 · 穆拉诺玻璃吹制窑"
         case .room27: return "27 室 · 牛津链锁古籍室"
         case .room28: return "28 室 · 阿姆斯特丹航海大厅"
+        case .room29: return "29 室 · 1924 太平洋型蒸汽机车"
+        case .room30: return "30 室 · 1936 齐柏林飞艇吊舱"
+        case .room31: return "31 室 · 1928 北大西洋邮轮舰桥"
+        case .room32: return "32 室 · 1938 调幅无线电播控室"
+        case .room33: return "33 室 · 1950年代地铁联锁塔"
+        case .room34: return "34 室 · 1941 水电站水轮机厅"
+        case .room35: return "35 室 · 1889 一等菲涅尔灯塔室"
+        case .room36: return "36 室 · 1944 高空侦察机驾驶舱"
+        case .room37: return "37 室 · 1892 维多利亚铸铁坊"
+        case .room38: return "38 室 · 1912 瑞士齿轨扳道房"
         }
     }
 
@@ -283,6 +353,16 @@ enum RoomID: Int, CaseIterable, Identifiable {
         case .room26: return "r26_room_hot"
         case .room27: return "r27_room_main"
         case .room28: return "r28_room_main"
+        case .room29: return "r29_room_main"
+        case .room30: return "r30_room_main"
+        case .room31: return "r31_room_main"
+        case .room32: return "r32_room_onair"
+        case .room33: return "r33_room_main"
+        case .room34: return "r34_room_dark"
+        case .room35: return "r35_room_dark"
+        case .room36: return "r36_room_dark"
+        case .room37: return "r37_room_main"
+        case .room38: return "r38_room_main"
         }
     }
 }
@@ -407,6 +487,37 @@ enum OverlayType: Equatable {
     case r27ReliquaryLock
     case r28BlaeuChart
     case r28Sextant
+    // Wave 4 (Rooms 29-38) Industrial & Maritime Interactive Puzzles
+    case inspectTinPlate
+    case r29IndicatorCard
+    case r29BoilerManifold
+    case r29ThrottleQuadrant
+    case r30BallastRack
+    case r30BarographLock
+    case inspectRudderKey
+    case r31SignalBook
+    case r31Telegraph
+    case inspectKelvinBall
+    case r31BinnacleDial
+    case inspectTapeSplice
+    case r32SuperhetConsole
+    case r33MimicBoard
+    case r33LeverFrame
+    case inspectDeadmanKey
+    case r34PenstockValves
+    case r34Synchroscope
+    case inspectBreakerArm
+    case inspectArgandBurner
+    case r35FresnelOptics
+    case r35FlashList
+    case r36FuelCrossfeed
+    case inspectMagnetoKey
+    case r36CockpitDash
+    case r37SmeltingChart
+    case r37DamperRack
+    case inspectCrucible
+    case inspectPinion16
+    case r38Gearbox
     case hint
     case roomMenu
     case victory
@@ -972,6 +1083,248 @@ enum ItemCatalog {
             descEN: "Massive VOC brass-and-iron Amsterdam harbor gate key unlocked by dead-reckoning coordinates 6031.",
             descZH: "推算春分天文定位与航迹坐标 6031 后从航海仪宝箱取出的阿姆斯特丹港口大门钥匙。",
             sfSymbol: "key.horizontal.fill", tint: Color(red: 0.96, green: 0.80, blue: 0.42), propAsset: "prop_harbor_key"
+        ),
+
+        // Room 29 — The Iron Horse Cab
+        "brassTongs": ItemDef(
+            id: "brassTongs", nameEN: "Forged Coal Tongs", nameZH: "锻铁火钳",
+            descEN: "Heavy forged locomotive fireman tongs from the coal bunker. Inspect the Cobalt-Glazed Tin Plate to grip it safely for firebox heating.",
+            descZH: "煤斗旁的锻铁司炉火钳。点「钴釉铁片」🔍 夹紧后方可安全伸入火箱烘烤显字。",
+            sfSymbol: "flame.fill", tint: Color(red: 0.70, green: 0.73, blue: 0.78), propAsset: "prop_hibashi_tongs"
+        ),
+        "tinPlate": ItemDef(
+            id: "tinPlate", nameEN: "Cobalt-Glazed Tin Plate", nameZH: "钴釉铁片",
+            descEN: "Baldwin workshop plate stamped \"COBALT-GLAZE TALLY — LEGIBLE AT 400°F\". Tap 🔍 and grip it with Forged Coal Tongs before holding over coals!",
+            descZH: "刻有「钴釉铭片——400°F 显影」的铁片。先点 🔍 用锻铁火钳夹持再入炉烘烤！",
+            sfSymbol: "rectangle.inset.filled", tint: Color(red: 0.42, green: 0.62, blue: 0.90), propAsset: "prop_tin_plate"
+        ),
+        "tongsWithPlate": ItemDef(
+            id: "tongsWithPlate", nameEN: "Tongs Gripping Plate", nameZH: "火钳夹持的铁片",
+            descEN: "Cobalt-Glazed Tin Plate gripped securely in Forged Coal Tongs. Open the cast-iron firebox damper and heat it over the anthracite coals!",
+            descZH: "已用锻铁火钳稳稳夹紧的钴釉铁片，打开火箱炉门伸入炽炭上方烘烤显影！",
+            sfSymbol: "flame.circle.fill", tint: Color(red: 0.98, green: 0.56, blue: 0.24), propAsset: "prop_tongs_plate"
+        ),
+        "detentKey": ItemDef(
+            id: "detentKey", nameEN: "Quadrant Detent Key", nameZH: "黄铜节气阀棘齿键",
+            descEN: "Machined brass throttle pawl detent key ejected from the pressurized steam locker. Seat it in the 8-notch brass throttle quadrant.",
+            descZH: "锅炉达标后从蒸汽暗盒弹出的黄铜棘齿键，插入 8 档节气阀扇形盘解锁档位拉杆。",
+            sfSymbol: "key.fill", tint: Color(red: 0.94, green: 0.78, blue: 0.38), propAsset: "prop_detent_key"
+        ),
+
+        // Room 30 — The Airship Control Car
+        "valveHandle": ItemDef(
+            id: "valveHandle", nameEN: "Ballast Valve Lever", nameZH: "硬铝压载水阀柄",
+            descEN: "Riveted duralumin ballast dump lever from the chart table. Fit onto missing Station B3 spindle to level the Zeppelin.",
+            descZH: "海图桌上的硬铝压载水阀柄，装上 B3 号压载站阀轴即可操作全艇配平。",
+            sfSymbol: "wrench.fill", tint: Color(red: 0.80, green: 0.85, blue: 0.92), propAsset: "prop_vent_crank"
+        ),
+        "spokePin": ItemDef(
+            id: "spokePin", nameEN: "Rudder Spoke Pin", nameZH: "黄铜舵轮插销",
+            descEN: "Machined brass rudder wheel spoke pin recovered from the leveled barometer housing. Combine with Rudder Clutch Gear Collar!",
+            descZH: "飞艇配平后从气压计盒取出的黄铜舵轮插销，与方向舵离合齿圈拼装成离合钥匙！",
+            sfSymbol: "pin.fill", tint: Color(red: 0.92, green: 0.76, blue: 0.40), propAsset: "prop_spoke_pin"
+        ),
+        "gearCollar": ItemDef(
+            id: "gearCollar", nameEN: "Rudder Gear Collar", nameZH: "方向舵离合齿圈",
+            descEN: "Bronze transverse-bore rudder clutch collar unlocked from the 3-leg barometric drum box. Tap 🔍 and thread Brass Rudder Spoke Pin!",
+            descZH: "解开三段气压密码筒取出的方向舵离合齿圈。点 🔍 穿入黄铜舵轮插销即可成型！",
+            sfSymbol: "gearshape.fill", tint: Color(red: 0.86, green: 0.68, blue: 0.36), propAsset: "prop_brass_gear"
+        ),
+        "rudderLockKey": ItemDef(
+            id: "rudderLockKey", nameEN: "Rudder Clutch Key", nameZH: "方向舵离合钥匙",
+            descEN: "Assembled Zeppelin rudder clutch key. Insert into the mahogany rudder wheel central hub and spin hard starboard!",
+            descZH: "拼装完成的齐柏林方向舵离合钥匙，插入中央舵轮轴心并打满右舵解锁龙骨走廊舱门！",
+            sfSymbol: "key.horizontal.fill", tint: Color(red: 0.96, green: 0.80, blue: 0.42), propAsset: "prop_rudder_key"
+        ),
+
+        // Room 31 — The Grand Liner Bridge
+        "brassWingnut": ItemDef(
+            id: "brassWingnut", nameEN: "Binnacle Wingnut", nameZH: "黄铜罗经蝶形螺母",
+            descEN: "Solid brass marine binnacle retaining wingnut from the signal flag locker. Combine with the Kelvin Soft-Iron Sphere!",
+            descZH: "信号旗柜旁的黄铜罗经蝶形螺母，与开尔文软铁校正球旋紧组装成磁差校正器！",
+            sfSymbol: "bolt.circle.fill", tint: Color(red: 0.94, green: 0.78, blue: 0.38), propAsset: "prop_brass_wingnut"
+        ),
+        "softIronBall": ItemDef(
+            id: "softIronBall", nameEN: "Kelvin Iron Sphere", nameZH: "开尔文软铁校正球",
+            descEN: "Painted cast soft-iron quadrantal compensator sphere unlocked from the Chadburn telegraph. Tap 🔍 and fasten the Brass Wingnut!",
+            descZH: "敲响车钟顺序后从底座取出的开尔文软铁校正球。点 🔍 旋上黄铜蝶形螺母！",
+            sfSymbol: "circle.fill", tint: Color(red: 0.42, green: 0.48, blue: 0.56), propAsset: "prop_kelvin_ball"
+        ),
+        "assembledKelvinBall": ItemDef(
+            id: "assembledKelvinBall", nameEN: "Kelvin Compensator", nameZH: "磁差校正球组件",
+            descEN: "Assembled Kelvin soft-iron sphere with brass retaining wingnut. Bolt onto the empty starboard binnacle bracket!",
+            descZH: "装配螺母完毕的开尔文磁差校正球，装上黄铜罗经箱右舷空支架掀开罗经罩！",
+            sfSymbol: "safari.fill", tint: Color(red: 0.54, green: 0.88, blue: 0.70), propAsset: "prop_kelvin_mounted"
+        ),
+        "wingDoorKey": ItemDef(
+            id: "wingDoorKey", nameEN: "Bridge Wing Key", nameZH: "翼桥水密门钥匙",
+            descEN: "Heavy brass North Atlantic watertight bridge-wing door key released by aligning the binnacle pelorus ring.",
+            descZH: "校准罗经方位环后弹出的远洋邮轮翼桥水密门黄铜钥匙。",
+            sfSymbol: "key.horizontal.fill", tint: Color(red: 0.96, green: 0.80, blue: 0.42), propAsset: "prop_harbor_key"
+        ),
+
+        // Room 32 — The Art-Deco Broadcast Booth
+        "splicingFoil": ItemDef(
+            id: "splicingFoil", nameEN: "Splicing Foil", nameZH: "铝箔磁带接驳条",
+            descEN: "Conductive 45° diagonal aluminum broadcast splicing foil from the editing desk. Flip the torn tape head-in before bonding!",
+            descZH: "剪辑台上的 45° 斜切铝箔磁带接驳条。先将倒卷断带首尾翻转再粘接！",
+            sfSymbol: "scissors", tint: Color(red: 0.82, green: 0.86, blue: 0.92), propAsset: "prop_splicing_foil"
+        ),
+        "tornTape": ItemDef(
+            id: "tornTape", nameEN: "Tail-Out Tape Strip", nameZH: "倒卷断裂醋酸磁带",
+            descEN: "Snapped oxide master tape stamped \"◄ TAIL-OUT REEL\" with backward cue pulses \"5 · 8 · 9\". Tap 🔍 to flip head-in & splice with Aluminum Foil!",
+            descZH: "印有「◄ TAIL-OUT」倒卷标记与反向脉冲「5 · 8 · 9」的断带。点 🔍 翻转首尾后用铝箔条接驳！",
+            sfSymbol: "recordingtape", tint: Color(red: 0.72, green: 0.56, blue: 0.44), propAsset: "prop_torn_tape"
+        ),
+        "splicedTape": ItemDef(
+            id: "splicedTape", nameEN: "Spliced Master Tape", nameZH: "翻转接驳后的母带",
+            descEN: "Head-in restored master acetate tape bonded cleanly at 45°. Thread across the chrome dual-reel recorder heads and press PLAY!",
+            descZH: "翻转并 45° 接驳完毕的正向母带，装上双盘录音机磁头按播放读取示波器载频！",
+            sfSymbol: "recordingtape.circle.fill", tint: Color(red: 0.48, green: 0.88, blue: 0.68), propAsset: "prop_spliced_tape"
+        ),
+        "interlockPlug": ItemDef(
+            id: "interlockPlug", nameEN: "ON-AIR Interlock Plug", nameZH: "胶木联锁安全插头",
+            descEN: "Bakelite broadcast studio electromagnetic interlock plug released once ON-AIR extinguished. Insert & twist 90° on the acoustic door!",
+            descZH: "ON-AIR 熄灭后从控制台弹出的胶木联锁安全插头，插入隔音门插座右旋 90° 断磁开门！",
+            sfSymbol: "powerplug.fill", tint: Color(red: 0.92, green: 0.42, blue: 0.34), propAsset: "prop_interlock_plug"
+        ),
+
+        // Room 33 — The Subterranean Signal Box
+        "deadmanGrip": ItemDef(
+            id: "deadmanGrip", nameEN: "Deadman T-Grip", nameZH: "胶木司机制动握柄",
+            descEN: "Heavy bakelite motorman deadman T-handle from the timetable inspection tray. Twist-lock onto the Steel Deadman Key Shank!",
+            descZH: "时刻表巡检盘里的胶木司机制动 T 形握柄，与精钢制动钥匙杆旋锁拼装！",
+            sfSymbol: "hammer.fill", tint: Color(red: 0.58, green: 0.46, blue: 0.40), propAsset: "prop_deadman_grip"
+        ),
+        "deadmanShank": ItemDef(
+            id: "deadmanShank", nameEN: "Deadman Key Shank", nameZH: "精钢制动钥匙杆",
+            descEN: "Machined steel subway deadman lock shank ejected from the Armstrong interlocking frame. Tap 🔍 and lock on the Bakelite T-Grip!",
+            descZH: "扳道联锁机框弹出的精钢制动钥匙杆。点 🔍 套上胶木 T 形握柄旋紧组装！",
+            sfSymbol: "key.viewfinder", tint: Color(red: 0.78, green: 0.84, blue: 0.90), propAsset: "prop_key_blade"
+        ),
+        "deadmanBrakeKey": ItemDef(
+            id: "deadmanBrakeKey", nameEN: "Deadman Master Key", nameZH: "司机制动总钥匙",
+            descEN: "Spring-collared motorman deadman brake master key. Insert into the riveted steel signal-tower exit door and depress to turn!",
+            descZH: "组装完成的司机制动总钥匙，插入铆接钢门锁芯按压顺时针旋转！",
+            sfSymbol: "key.horizontal.fill", tint: Color(red: 0.94, green: 0.76, blue: 0.38), propAsset: "prop_deadman_key"
+        ),
+
+        // Room 34 — The Hydro Turbine Hall
+        "busFuse": ItemDef(
+            id: "busFuse", nameEN: "Copper Bus Fuse", nameZH: "重型紫铜母线熔丝",
+            descEN: "High-amperage ceramic-and-copper generator bus cartridge fuse unlocked by balancing the 3 turbine penstocks. Snap into the Breaker Lever!",
+            descZH: "水轮机三闸配平后从油柜取出的重型紫铜熔断器，卡入绝缘断路器操作柄！",
+            sfSymbol: "bolt.fill", tint: Color(red: 0.94, green: 0.62, blue: 0.36), propAsset: "prop_bus_fuse"
+        ),
+        "breakerHandle": ItemDef(
+            id: "breakerHandle", nameEN: "Insulated Breaker Lever", nameZH: "绝缘断路器操作柄",
+            descEN: "Phenolic high-voltage oil-breaker knife lever released by the Westinghouse synchroscope. Tap 🔍 and snap in the Copper Bus Fuse!",
+            descZH: "同期表提前角校准后弹出的绝缘断路器操作柄。点 🔍 装入重型紫铜母线熔丝！",
+            sfSymbol: "switch.2", tint: Color(red: 0.82, green: 0.44, blue: 0.32), propAsset: "prop_breaker_handle"
+        ),
+        "fusedBreakerArm": ItemDef(
+            id: "fusedBreakerArm", nameEN: "Fused Breaker Arm", nameZH: "装熔丝断路器拉杆",
+            descEN: "Fully fused high-voltage grid-tie breaker arm. Seat downward in the slate knife-switch jaws and throw UP to SYNCH-CLOSED!",
+            descZH: "装妥熔丝的高压断路器拉杆，卡入石板刀闸并向上合闸并网解锁大门！",
+            sfSymbol: "bolt.shield.fill", tint: Color(red: 0.44, green: 0.90, blue: 0.68), propAsset: "prop_fused_breaker"
+        ),
+
+        // Room 35 — The Fresnel Lantern Crown
+        "wickCartridge": ItemDef(
+            id: "wickCartridge", nameEN: "Cotton Wick Cartridge", nameZH: "煤油棉芯灯筒",
+            descEN: "Multi-ring woven cotton kerosene wick cartridge from the lighthouse oil bench. Bayonet-lock into the Fluted Brass Lamp Chimney!",
+            descZH: "灯塔油台上的多层棉芯煤油灯筒，卡入棱纹黄铜灯罩筒组成阿甘德灯头！",
+            sfSymbol: "flame", tint: Color(red: 0.92, green: 0.86, blue: 0.72), propAsset: "prop_wick_cartridge"
+        ),
+        "brassChimney": ItemDef(
+            id: "brassChimney", nameEN: "Brass Lamp Chimney", nameZH: "棱纹黄铜灯罩筒",
+            descEN: "Fluted brass Argand draft chimney from the almanac desk. Tap 🔍 and lock the Kerosene Cotton Wick Cartridge inside!",
+            descZH: "航海历书桌上的棱纹黄铜灯罩筒。点 🔍 旋入煤油棉芯灯筒拼装完整灯头！",
+            sfSymbol: "lamp.table.fill", tint: Color(red: 0.94, green: 0.78, blue: 0.42), propAsset: "prop_brass_chimney"
+        ),
+        "argandBurner": ItemDef(
+            id: "argandBurner", nameEN: "Assembled Argand Burner", nameZH: "组装阿甘德灯头",
+            descEN: "Complete first-order Argand lighthouse burner ready to ignite inside the crystal Fresnel lens focal carriage!",
+            descZH: "组装完毕的一等灯塔阿甘德灯头，放入中央菲涅尔水晶透镜焦座并准直光束！",
+            sfSymbol: "sun.max.fill", tint: Color(red: 1.0, green: 0.82, blue: 0.34), propAsset: "prop_argand_burner"
+        ),
+        "doggingSpoke": ItemDef(
+            id: "doggingSpoke", nameEN: "Storm-Hatch Spoke", nameZH: "铸铁风暴舱盖扳杆",
+            descEN: "Forged cast-iron dogging spoke retrieved from the weight-box. Insert into the bronze floor storm-hatch wheel boss and spin open!",
+            descZH: "发条重锤箱取出的铸铁风暴舱盖扳手杆，插入地板青铜舱盖轮毂逆时针旋开！",
+            sfSymbol: "wrench.and.screwdriver.fill", tint: Color(red: 0.70, green: 0.74, blue: 0.80), propAsset: "prop_counter_bar"
+        ),
+
+        // Room 36 — The Warbird Hangar Cockpit
+        "magnetoBlade": ItemDef(
+            id: "magnetoBlade", nameEN: "Magneto Key Blade", nameZH: "黄铜磁电机钥匙杆",
+            descEN: "Slotted brass twin-engine magneto ignition blade from the mechanic cart. Tap 🔍 and rivet onto the Stamped Steel Ignition Bow!",
+            descZH: "机务工具车上的黄铜磁电机钥匙齿杆。点 🔍 与冲压钢点火钥匙柄铆合！",
+            sfSymbol: "key.viewfinder", tint: Color(red: 0.92, green: 0.78, blue: 0.42), propAsset: "prop_key_blade"
+        ),
+        "magnetoBow": ItemDef(
+            id: "magnetoBow", nameEN: "Steel Ignition Bow", nameZH: "冲压钢点火钥匙柄",
+            descEN: "Stamped steel warbird ignition bow unlocked from the balanced fuel crossfeed map flap. Combine with Brass Magneto Key Blade!",
+            descZH: "四油箱配平后从副翼图袋弹出的冲压钢钥匙柄，与黄铜磁电机齿杆铆装成点火钥匙！",
+            sfSymbol: "tag.fill", tint: Color(red: 0.76, green: 0.82, blue: 0.88), propAsset: "prop_key_bow"
+        ),
+        "magnetoKey": ItemDef(
+            id: "magnetoKey", nameEN: "Aircraft Magneto Key", nameZH: "航空磁电机点火钥匙",
+            descEN: "Assembled 1944 twin-engine reconnaissance magneto key. Unlock the gyro shield at target heading, seat key & run magneto check!",
+            descZH: "拼装完成的 1944 双发侦察机磁电机点火钥匙，校准陀螺仪掀开护盖后插钥试车！",
+            sfSymbol: "airplane", tint: Color(red: 0.98, green: 0.82, blue: 0.36), propAsset: "prop_gold_key"
+        ),
+
+        // Room 37 — The Victorian Iron Foundry
+        "copperIngot": ItemDef(
+            id: "copperIngot", nameEN: "Ingot C (Copper Bar)", nameZH: "C号金属锭（红铜）",
+            descEN: "Ingot C (445 g / 50 cm³ = 8.90 g/cm³ Copper, melts 1085°C — hard enough >900°C yet melts below 1150°C). Seat inside Graphite Crucible!",
+            descZH: "C 号红铜锭（445g / 50cm³ = 8.90 g/cm³，熔点 1085°C，既高于 900°C 硬度线又能于 1150°C 熔化）。装入石墨坩埚！",
+            sfSymbol: "cube.fill", tint: Color(red: 0.88, green: 0.50, blue: 0.32), propAsset: "prop_copper_ingot"
+        ),
+        "emptyCrucible": ItemDef(
+            id: "emptyCrucible", nameEN: "Graphite Crucible", nameZH: "火钳夹持的石墨坩埚",
+            descEN: "High-temperature plumbago crucible held in iron pouring tongs. Tap 🔍 and load the deduced metal ingot inside!",
+            descZH: "铁钳夹持的耐高温石墨坩埚。点 🔍 放入推算出的合适金属锭即可入炉熔炼！",
+            sfSymbol: "cup.and.saucer.fill", tint: Color(red: 0.62, green: 0.66, blue: 0.72), propAsset: "prop_empty_crucible"
+        ),
+        "loadedCrucible": ItemDef(
+            id: "loadedCrucible", nameEN: "Loaded Crucible (C)", nameZH: "装入C号锭的坩埚",
+            descEN: "Graphite crucible loaded with Ingot C (Copper). Lower into the roaring 1150°C cupola hearth to liquefy!",
+            descZH: "装入 C 号红铜锭的石墨坩埚，送入 1150°C 鼓风熔炉炭火中熔化为铜液！",
+            sfSymbol: "flame.fill", tint: Color(red: 0.94, green: 0.58, blue: 0.28), propAsset: "prop_loaded_crucible"
+        ),
+        "moltenCrucible": ItemDef(
+            id: "moltenCrucible", nameEN: "Molten Copper Crucible", nameZH: "满盛熔融铜液的坩埚",
+            descEN: "White-orange liquid copper (1085°C) glowing inside the crucible! Pour swiftly into the green-sand key casting flask sprue!",
+            descZH: "满盛炽热 1085°C 熔融铜液的坩埚，迅速浇注入型砂钥匙铸箱的浇口！",
+            sfSymbol: "flame.circle.fill", tint: Color(red: 1.0, green: 0.66, blue: 0.20), propAsset: "prop_molten_crucible"
+        ),
+        "castCopperKey": ItemDef(
+            id: "castCopperKey", nameEN: "Cast Copper Key", nameZH: "新铸紫铜工坊钥匙",
+            descEN: "Hard freshly quenched solid copper warded key cast from the green-sand flask. Insert into the riveted ironworks blast door!",
+            descZH: "由型砂铸箱急冷脱模的新铸高硬紫铜工坊钥匙，插入铆接防爆铁门锁芯开门！",
+            sfSymbol: "key.horizontal.fill", tint: Color(red: 0.90, green: 0.54, blue: 0.34), propAsset: "prop_copper_key"
+        ),
+
+        // Room 38 — The Alpine Rack Switchhouse
+        "pinion16": ItemDef(
+            id: "pinion16", nameEN: "16-Tooth Brass Pinion", nameZH: "16齿黄铜正齿轮",
+            descEN: "Precision 16-tooth Swiss Abt-rack brass spur pinion unlocked from the snow-report box. Tap 🔍 and seat the Bronze Cotter Pin in its hub!",
+            descZH: "雪深报告箱解锁取出的 16 齿黄铜正齿轮。点 🔍 装入青铜轴键开口销！",
+            sfSymbol: "gearshape.fill", tint: Color(red: 0.94, green: 0.78, blue: 0.38), propAsset: "prop_egg_pinion"
+        ),
+        "cotterPin": ItemDef(
+            id: "cotterPin", nameEN: "Bronze Cotter Pin", nameZH: "青铜轴键开口销",
+            descEN: "Tapered bronze shaft keyway cotter pin from the snow-report box. Combine with the 16-Tooth Brass Pinion to transmit torque!",
+            descZH: "雪深报告箱取出的青铜轴键开口销，装入 16 齿正齿轮轴孔后方可传递扭矩！",
+            sfSymbol: "pin.fill", tint: Color(red: 0.86, green: 0.66, blue: 0.36), propAsset: "prop_shear_pin"
+        ),
+        "keyedPinion16": ItemDef(
+            id: "keyedPinion16", nameEN: "Keyed 16T Pinion", nameZH: "装键销的16齿齿轮",
+            descEN: "Keyed 16-tooth brass spur pinion ready to mount inside the cast-iron two-stage compound semaphore reduction gearbox!",
+            descZH: "已装配青铜键销的 16 齿黄铜齿轮，装入两级复合减速齿轮箱驱动臂板信号机！",
+            sfSymbol: "gearshape.2.fill", tint: Color(red: 0.48, green: 0.90, blue: 0.68), propAsset: "prop_brass_gear"
         )
     ]
 }

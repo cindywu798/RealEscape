@@ -72,6 +72,26 @@ final class RealEscapeStore: ObservableObject {
     @Published var r27LetterDials: [Int] = [0, 0, 0, 0]
     @Published var r28SextantDeg: Int = 60
 
+    // Wave 4 (Rooms 29–38) transient puzzle states
+    @Published var r29Valves: [Bool] = [false, false, false, false, false]
+    @Published var r29ThrottleSeq: [Int] = []
+    @Published var r30Ballast: [Bool] = [false, false, false, false, false]
+    @Published var r30Pressures: [Int] = [940, 880, 820]
+    @Published var r31TelegraphSeq: [String] = []
+    @Published var r31PelorusDeg: Int = 240
+    @Published var r32TapeFlipped: Bool = false
+    @Published var r32TuneFreqs: [Int] = [980, 1430, 1890]
+    @Published var r33Levers: [Bool] = [false, false, false, false, false]
+    @Published var r34Penstocks: [Int] = [30, 30, 30]
+    @Published var r34SynchroDeg: Int = 360
+    @Published var r35RailCm: Int = 20
+    @Published var r35PrismDeg: Int = 30
+    @Published var r36Crossfeed: [Int] = [0, 0, 0]
+    @Published var r36GyroDeg: Int = 90
+    @Published var r36MagSeq: [String] = []
+    @Published var r37DamperSeq: [String] = []
+    @Published var r38GearSlots: [Int] = [0, 0, 0, 0]
+
     private var narrationTask: Task<Void, Never>?
     private let completedKey = "RealEscape.completedRooms"
 
@@ -161,6 +181,7 @@ final class RealEscapeStore: ObservableObject {
         scalePanState = [0, 0, 0, 0]
         resetWave2State()
         resetWave3State()
+        resetWave4State()
         if !silent {
             HapticsManager.shared.brassTap()
             switch currentRoom {
@@ -185,7 +206,9 @@ final class RealEscapeStore: ObservableObject {
             case .room10:
                 say("The Grand Bank Director's Vault — decode Polybius coordinates, balance the Mensa two-pan scale, forge the master key, and open the vault!", "大银行金库密室——查 4×4 矩阵坐标、破解双盘减法天平、拼装总钥匙打开双锁大金库！")
             default:
-                if currentRoom.rawValue >= 19 {
+                if currentRoom.rawValue >= 29 {
+                    wave4IntroNarration()
+                } else if currentRoom.rawValue >= 19 {
                     wave3IntroNarration()
                 } else {
                     wave2IntroNarration()
@@ -245,6 +268,7 @@ final class RealEscapeStore: ObservableObject {
         }
         if selectWave2Combine(id) { return }
         if selectWave3Combine(id) { return }
+        if selectWave4Combine(id) { return }
 
         if selectedItem == id {
             selectedItem = nil
@@ -272,6 +296,8 @@ final class RealEscapeStore: ObservableObject {
         } else if inspectWave2Item(id) {
             return
         } else if inspectWave3Item(id) {
+            return
+        } else if inspectWave4Item(id) {
             return
         } else {
             overlay = .inspectItem(id)
@@ -358,12 +384,13 @@ final class RealEscapeStore: ObservableObject {
         case (.room10, "scale"): return L("Two-Pan Banker's Scale", "银行家双盘黄铜天平")
         case (.room10, "terminal"): return L("Security Shutter Terminal", "安全卷帘门密码终端")
         case (.room10, "door"): return L("Circular Sovereign Vault Door", "圆形大银行核心金库门")
-        default: return currentViewTitleW3 ?? currentViewTitleW2 ?? L(currentRoom.titleEN, currentRoom.titleZH)
+        default: return currentViewTitleW4 ?? currentViewTitleW3 ?? currentViewTitleW2 ?? L(currentRoom.titleEN, currentRoom.titleZH)
         }
     }
 
     // MARK: - Current Photo Asset Name (100% Wide-Shot Consistency + Vanishing Items + 2-Step States)
     var currentPhotoName: String {
+        if let w4 = currentPhotoNameW4 { return w4 }
         if let w3 = currentPhotoNameW3 { return w3 }
         if let w2 = currentPhotoNameW2 { return w2 }
         switch currentRoom {
@@ -715,7 +742,9 @@ final class RealEscapeStore: ObservableObject {
                 props.append(ScenePropOverlay(id: "r10_vkey_in", assetName: "prop_vault_master_key", x: 0.50, y: 0.90, width: 0.10, height: 0.16, rotation: 0, isInsertedLock: !flags.contains("r10_key_turned"), turnDegrees: 90))
             }
         default:
-            if currentRoom.rawValue >= 19 {
+            if currentRoom.rawValue >= 29 {
+                props.append(contentsOf: currentScenePropsW4)
+            } else if currentRoom.rawValue >= 19 {
                 props.append(contentsOf: currentScenePropsW3)
             } else {
                 props.append(contentsOf: currentScenePropsW2)
@@ -1155,7 +1184,7 @@ final class RealEscapeStore: ObservableObject {
             }
 
         default:
-            return currentHitZonesW3 ?? currentHitZonesW2 ?? []
+            return currentHitZonesW4 ?? currentHitZonesW3 ?? currentHitZonesW2 ?? []
         }
     }
 
@@ -2087,8 +2116,8 @@ final class RealEscapeStore: ObservableObject {
             }
 
         default:
-            if !handleActionW2(act) {
-                _ = handleActionW3(act)
+            if !handleActionW2(act) && !handleActionW3(act) {
+                _ = handleActionW4(act)
             }
         }
     }
@@ -2148,8 +2177,8 @@ final class RealEscapeStore: ObservableObject {
                 flags.insert("r10_term_open")
                 say("7418 accepted! The steel security shutter rolls up (wide vault updated) revealing the Silver Director Card & Brass Key Bow!", "7418 密码正确！安全钢卷帘门轰隆升起（金库全景同步更新），露出银色行长门禁卡与雕花钥匙握柄！", ok: true)
             default:
-                if !evaluateKeypadW2(id: id) {
-                    _ = evaluateKeypadW3(id: id)
+                if !evaluateKeypadW2(id: id) && !evaluateKeypadW3(id: id) {
+                    _ = evaluateKeypadW4(id: id)
                 }
             }
         } else {
@@ -2692,7 +2721,7 @@ final class RealEscapeStore: ObservableObject {
             return HintResult(textEN: "Both locks are clear! Tap the grand spoked brass wheel in the center of the vault door to swing it open!", textZH: "上下双锁已全部解除！点击大金库门正中央的黄铜转轮推开大门通关！", spotView: "door", spotX: 0.50, spotY: 0.50)
 
         default:
-            return nextHintW3() ?? nextHintW2() ?? HintResult(textEN: "Explore every fixture closely!", textZH: "仔细观察房间的每一处机关！", spotView: nil, spotX: 0.5, spotY: 0.5)
+            return nextHintW4() ?? nextHintW3() ?? nextHintW2() ?? HintResult(textEN: "Explore every fixture closely!", textZH: "仔细观察房间的每一处机关！", spotView: nil, spotX: 0.5, spotY: 0.5)
         }
     }
 }

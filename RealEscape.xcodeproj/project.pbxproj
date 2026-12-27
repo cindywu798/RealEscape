@@ -14,9 +14,11 @@
 		B20000000000000000000006 /* RealEscapeStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000006 /* RealEscapeStore.swift */; };
 		B20000000000000000000009 /* RealEscapeStore+Wave2.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000009 /* RealEscapeStore+Wave2.swift */; };
 		B2000000000000000000000B /* RealEscapeStore+Wave3.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000000000000000000000B /* RealEscapeStore+Wave3.swift */; };
+		B2000000000000000000000D /* RealEscapeStore+Wave4.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000000000000000000000D /* RealEscapeStore+Wave4.swift */; };
 		B20000000000000000000007 /* OverlaysView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000007 /* OverlaysView.swift */; };
 		B2000000000000000000000A /* OverlaysView+Wave2.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000000000000000000000A /* OverlaysView+Wave2.swift */; };
 		B2000000000000000000000C /* OverlaysView+Wave3.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000000000000000000000C /* OverlaysView+Wave3.swift */; };
+		B2000000000000000000000E /* OverlaysView+Wave4.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000000000000000000000E /* OverlaysView+Wave4.swift */; };
 		B20000000000000000000008 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000008 /* ContentView.swift */; };
 		B2000000000000000000001A /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A2000000000000000000001A /* Assets.xcassets */; };
 		B2000000000000000000001C /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = A2000000000000000000001C /* PrivacyInfo.xcprivacy */; };
@@ -31,9 +33,11 @@
 		A20000000000000000000006 /* RealEscapeStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RealEscapeStore.swift; sourceTree = "<group>"; };
 		A20000000000000000000009 /* RealEscapeStore+Wave2.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "RealEscapeStore+Wave2.swift"; sourceTree = "<group>"; };
 		A2000000000000000000000B /* RealEscapeStore+Wave3.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "RealEscapeStore+Wave3.swift"; sourceTree = "<group>"; };
+		A2000000000000000000000D /* RealEscapeStore+Wave4.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "RealEscapeStore+Wave4.swift"; sourceTree = "<group>"; };
 		A20000000000000000000007 /* OverlaysView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OverlaysView.swift; sourceTree = "<group>"; };
 		A2000000000000000000000A /* OverlaysView+Wave2.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "OverlaysView+Wave2.swift"; sourceTree = "<group>"; };
 		A2000000000000000000000C /* OverlaysView+Wave3.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "OverlaysView+Wave3.swift"; sourceTree = "<group>"; };
+		A2000000000000000000000E /* OverlaysView+Wave4.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "OverlaysView+Wave4.swift"; sourceTree = "<group>"; };
 		A20000000000000000000008 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		A2000000000000000000001A /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		A2000000000000000000001B /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
@@ -105,6 +109,7 @@
 				A20000000000000000000006 /* RealEscapeStore.swift */,
 				A20000000000000000000009 /* RealEscapeStore+Wave2.swift */,
 				A2000000000000000000000B /* RealEscapeStore+Wave3.swift */,
+				A2000000000000000000000D /* RealEscapeStore+Wave4.swift */,
 			);
 			path = Engine;
 			sourceTree = "<group>";
@@ -115,6 +120,7 @@
 				A20000000000000000000007 /* OverlaysView.swift */,
 				A2000000000000000000000A /* OverlaysView+Wave2.swift */,
 				A2000000000000000000000C /* OverlaysView+Wave3.swift */,
+				A2000000000000000000000E /* OverlaysView+Wave4.swift */,
 				A20000000000000000000008 /* ContentView.swift */,
 			);
 			path = Views;
@@ -199,9 +205,11 @@
 				B20000000000000000000006 /* RealEscapeStore.swift in Sources */,
 				B20000000000000000000009 /* RealEscapeStore+Wave2.swift in Sources */,
 				B2000000000000000000000B /* RealEscapeStore+Wave3.swift in Sources */,
+				B2000000000000000000000D /* RealEscapeStore+Wave4.swift in Sources */,
 				B20000000000000000000007 /* OverlaysView.swift in Sources */,
 				B2000000000000000000000A /* OverlaysView+Wave2.swift in Sources */,
 				B2000000000000000000000C /* OverlaysView+Wave3.swift in Sources */,
+				B2000000000000000000000E /* OverlaysView+Wave4.swift in Sources */,
 				B20000000000000000000008 /* ContentView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

@@ -52,24 +52,26 @@ def _remove_white_bg_floodfill(
     px = rgba.load()
 
     # Material-specific tuning so studio shadows disappear 100% without ever nibbling silver corners or glass
-    is_rect_card = any(k in prop_name for k in ("director_card", "train_ticket", "blank_paper", "exposed_paper", "litmus_vial"))
-    is_bright_reel = any(k in prop_name for k in ("torn_reel", "repaired_reel"))
-    is_silver_prop = any(k in prop_name for k in ("tweezers", "key_blade", "ticket_punch", "padlock_key", "fuse", "shear_pin", "ink_tin", "dry_brayer", "egg_stem", "egg_gear_key", "blowpipe", "counter_bar"))
-    is_glass_lens = any(k in prop_name for k in ("monocle", "magnifier"))
+    is_rect_card = any(k in prop_name for k in ("director_card", "train_ticket", "blank_paper", "exposed_paper", "litmus_vial", "splicing_foil", "bus_fuse"))
+    is_bright_reel = any(k in prop_name for k in ("torn_reel", "repaired_reel", "spliced_tape"))
+    is_silver_prop = any(k in prop_name for k in ("tweezers", "key_blade", "ticket_punch", "padlock_key", "fuse", "shear_pin", "ink_tin", "dry_brayer", "egg_stem", "egg_gear_key", "blowpipe", "counter_bar", "tin_plate", "tongs_plate", "fused_breaker", "spoke_pin"))
+    is_glass_lens = any(k in prop_name for k in ("monocle", "magnifier", "brass_chimney", "argand_burner"))
     is_amber_bottle = any(k in prop_name for k in ("turpentine", "splice_kit"))
-    is_dark_shadow_prop = any(k in prop_name for k in ("heat_gun", "inked_brayer", "hatch_wheel", "assembled_wheel", "counterweight", "tuning_hook"))
-    is_spoked_metal = any(k in prop_name for k in ("copper_valve", "brass_gear", "hatch_wheel", "assembled_wheel", "stage_key", "counterweight", "egg_pinion", "faberge_key", "blue_key", "gold_key", "harbor_key", "sextant_arm"))
+    is_dark_shadow_prop = any(k in prop_name for k in ("heat_gun", "inked_brayer", "hatch_wheel", "assembled_wheel", "counterweight", "tuning_hook", "kelvin_ball", "kelvin_mounted", "deadman_grip", "deadman_key", "interlock_plug", "empty_crucible", "loaded_crucible", "molten_crucible", "wick_cartridge"))
+    is_spoked_metal = any(k in prop_name for k in ("copper_valve", "brass_gear", "hatch_wheel", "assembled_wheel", "stage_key", "counterweight", "egg_pinion", "faberge_key", "blue_key", "gold_key", "harbor_key", "sextant_arm", "detent_key", "rudder_key", "torn_tape", "copper_key"))
 
-    if is_rect_card:
-        eff_luma, eff_sat = 238, 12
+    if is_glass_lens:
+        eff_luma, eff_sat = 245, 9
+    elif is_rect_card:
+        eff_luma, eff_sat = 240, 10
     elif is_bright_reel:
-        eff_luma, eff_sat = 232, 12
+        eff_luma, eff_sat = 234, 12
     elif is_silver_prop:
-        eff_luma, eff_sat = 192, 14
+        eff_luma, eff_sat = 205, 14
     elif is_amber_bottle:
         eff_luma, eff_sat = 148, 56  # Amber glass casts a faint warm pinkish shadow on white backdrop
     elif is_dark_shadow_prop:
-        eff_luma, eff_sat = 165, 22
+        eff_luma, eff_sat = 146, 24
     else:
         eff_luma, eff_sat = shadow_luma, sat_thresh
 
