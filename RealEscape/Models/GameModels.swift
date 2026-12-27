@@ -54,6 +54,16 @@ enum RoomID: Int, CaseIterable, Identifiable {
     case room46 = 46
     case room47 = 47
     case room48 = 48
+    case room49 = 49
+    case room50 = 50
+    case room51 = 51
+    case room52 = 52
+    case room53 = 53
+    case room54 = 54
+    case room55 = 55
+    case room56 = 56
+    case room57 = 57
+    case room58 = 58
 
     var id: Int { rawValue }
 
@@ -121,6 +131,16 @@ enum RoomID: Int, CaseIterable, Identifiable {
         case .room46: return "Lv.46 Expert+"
         case .room47: return "Lv.47 Expert+"
         case .room48: return "Lv.48 Master"
+        case .room49: return "Lv.49 Expert"
+        case .room50: return "Lv.50 Expert"
+        case .room51: return "Lv.51 Expert"
+        case .room52: return "Lv.52 Expert"
+        case .room53: return "Lv.53 Expert"
+        case .room54: return "Lv.54 Expert+"
+        case .room55: return "Lv.55 Expert+"
+        case .room56: return "Lv.56 Expert+"
+        case .room57: return "Lv.57 Master"
+        case .room58: return "Lv.58 Master"
         }
     }
 
@@ -174,6 +194,16 @@ enum RoomID: Int, CaseIterable, Identifiable {
         case .room46: return "Lv.46 专家+"
         case .room47: return "Lv.47 专家+"
         case .room48: return "Lv.48 大师"
+        case .room49: return "Lv.49 专家"
+        case .room50: return "Lv.50 专家"
+        case .room51: return "Lv.51 专家"
+        case .room52: return "Lv.52 专家"
+        case .room53: return "Lv.53 专家"
+        case .room54: return "Lv.54 专家+"
+        case .room55: return "Lv.55 专家+"
+        case .room56: return "Lv.56 专家+"
+        case .room57: return "Lv.57 大师"
+        case .room58: return "Lv.58 大师"
         }
     }
 
@@ -227,6 +257,16 @@ enum RoomID: Int, CaseIterable, Identifiable {
         case .room46: return "The Intihuatana Observatory"
         case .room47: return "The Tremor Listening Post"
         case .room48: return "Hut Six Cipher Room"
+        case .room49: return "System/68 Tape Vault"
+        case .room50: return "Subterranean Radiosonde Vault"
+        case .room51: return "The Chancellery Safe Room"
+        case .room52: return "NORAD Sector Four Bunker"
+        case .room53: return "The Wilson Cloud Chamber"
+        case .room54: return "Permafrost Seed Cryo-Vault"
+        case .room55: return "The Rain-Slicked Casefile"
+        case .room56: return "Studio B Control Room"
+        case .room57: return "Atelier Saint-Honore"
+        case .room58: return "La Brigade Copper Kitchen"
         }
     }
 
@@ -280,6 +320,16 @@ enum RoomID: Int, CaseIterable, Identifiable {
         case .room46: return "安第斯太阳石天文台"
         case .room47: return "1960年代地震监听哨"
         case .room48: return "密码破译六号木屋"
+        case .room49: return "1968大型机磁带室"
+        case .room50: return "地下气象气球实验室"
+        case .room51: return "大使馆机密密室"
+        case .room52: return "冷战雷达指挥地堡"
+        case .room53: return "复古粒子云室实验室"
+        case .room54: return "北极冻土种子低温库"
+        case .room55: return "1940年代黑色电影侦探事务所"
+        case .room56: return "1970年代模拟录音棚控制室"
+        case .room57: return "巴黎高定裁缝工坊"
+        case .room58: return "米其林红铜主厨厨房"
         }
     }
 
@@ -333,6 +383,16 @@ enum RoomID: Int, CaseIterable, Identifiable {
         case .room46: return "Peak 46 · 15th-C Inca Ridge"
         case .room47: return "Post 47 · 1964 Alaska USGS"
         case .room48: return "Hut 48 · 1943 Bletchley Park"
+        case .room49: return "Vault 49 · 1968 Mainframe"
+        case .room50: return "Cavern 50 · 1962 Met Lab"
+        case .room51: return "Room 51 · 1966 Vienna Embassy"
+        case .room52: return "Bunker 52 · 1969 NORAD Sector 4"
+        case .room53: return "Lab 53 · 1958 Nuclear Basement"
+        case .room54: return "Cryo 54 · Svalbard Seed Vault"
+        case .room55: return "Office 55 · 1947 LA Noir"
+        case .room56: return "Studio 56 · 1974 Analog Desk"
+        case .room57: return "Atelier 57 · Rue Saint-Honore"
+        case .room58: return "Kitchen 58 · 3-Star Paris"
         }
     }
 
@@ -386,6 +446,16 @@ enum RoomID: Int, CaseIterable, Identifiable {
         case .room46: return "46 室 · 15世纪印加安第斯山脊"
         case .room47: return "47 室 · 1964 阿拉斯加地震监听哨"
         case .room48: return "48 室 · 1943 布莱切利园六号木屋"
+        case .room49: return "49 室 · 1968 高校大型机磁带室"
+        case .room50: return "50 室 · 1962 地下探空气球实验室"
+        case .room51: return "51 室 · 1966 维也纳外交使馆密室"
+        case .room52: return "52 室 · 1969 NORAD 四号雷达地堡"
+        case .room53: return "53 室 · 1958 大学核物理云室实验室"
+        case .room54: return "54 室 · 斯瓦尔巴永冻层种子库"
+        case .room55: return "55 室 · 1947 洛杉矶雨夜侦探事务所"
+        case .room56: return "56 室 · 1974 模拟母带录音棚控制室"
+        case .room57: return "57 室 · 巴黎圣奥诺雷高定裁缝工坊"
+        case .room58: return "58 室 · 巴黎米其林三星红铜主厨厨房"
         }
     }
 
@@ -443,6 +513,16 @@ enum RoomID: Int, CaseIterable, Identifiable {
         case .room46: return "r46_room_main"
         case .room47: return "r47_room_main"
         case .room48: return "r48_room_main"
+        case .room49: return "r49_room_main"
+        case .room50: return "r50_room_main"
+        case .room51: return "r51_room_main"
+        case .room52: return "r52_room_main"
+        case .room53: return "r53_room_main"
+        case .room54: return "r54_room_main"
+        case .room55: return "r55_room_main"
+        case .room56: return "r56_room_main"
+        case .room57: return "r57_room_main"
+        case .room58: return "r58_room_main"
         }
     }
 }
@@ -629,6 +709,39 @@ enum OverlayType: Equatable {
     case r48Plugboard
     case r48EnigmaRotor
     case inspectHutKey
+    // Wave 6 (Rooms 49-58)
+    case r49PunchCard
+    case inspectTapeReel
+    case r49BootSwitches
+    case r50IsobarChart
+    case inspectValveWheel
+    case r50HeliumManifold
+    case r50Barometer
+    case inspectGlassCarrier
+    case r51MicroficheViewer
+    case r51ProtocolBook
+    case r52RadarPlot
+    case inspectLaunchKeyB
+    case r52DualConsole
+    case r53GeigerLog
+    case inspectCoilFuse
+    case r53CloudChamber
+    case r54Thermostat
+    case inspectDeicer
+    case r54SeedGrid
+    case inspectNotepad
+    case r55BlindsControl
+    case r55CaseBoard
+    case r56MixingConsole
+    case inspectAudioCable
+    case r56PatchBay
+    case r57PatternTable
+    case r57MirrorSpec
+    case inspectClaspHook
+    case r57MannequinDials
+    case r58RecipeLedger
+    case r58SousVide
+    case inspectFreezerLever
     case hint
     case roomMenu
     case victory
@@ -1720,6 +1833,246 @@ enum ItemCatalog {
             descEN: "Assembled 1943 Bletchley Park Hut Six blackout exit master key. Insert into the timber door mortise lock and turn to escape!",
             descZH: "组装完成的 1943 布莱切利园六号木屋总钥匙，插入灯火管制木门锁芯旋开通关！",
             sfSymbol: "key.horizontal.fill", tint: Color(red: 0.98, green: 0.82, blue: 0.40), propAsset: "prop_cellar_key"
+        ),
+        "writeRing": ItemDef(
+            id: "writeRing", nameEN: "Write-Enable Ring", nameZH: "塑料写允许环",
+            descEN: "Molded red IBM 9-track write-enable plastic ring found beside the punch-card hopper. Snap into the rear hub groove of the 10.5-Inch Magnetic Tape Reel (\"NO RING, NO WRITE\")!",
+            descZH: "霍勒里斯卡片槽旁找到的红色九轨磁带写允许环，需扣入 10.5 英寸磁带盘背面环槽解除「无环禁写」互锁！",
+            sfSymbol: "circle.circle.fill", tint: Color(red: 0.90, green: 0.28, blue: 0.26), propAsset: "prop_write_ring"
+        ),
+        "magTapeReel": ItemDef(
+            id: "magTapeReel", nameEN: "10.5-Inch Tape Reel", nameZH: "10.5英寸磁带盘",
+            descEN: "Half-inch 9-track magnetic boot tape unlocked from the 7294 under-desk vault. Tap 🔍 and seat the Write-Enable Ring into its rear hub!",
+            descZH: "输入 7294 开启桌下磁带柜取出的九轨系统启动磁带盘。点 🔍 扣入「塑料写允许环」！",
+            sfSymbol: "recordingtape", tint: Color(red: 0.30, green: 0.56, blue: 0.82), propAsset: "prop_mag_tape"
+        ),
+        "writableTapeReel": ItemDef(
+            id: "writableTapeReel", nameEN: "Armed Tape Reel", nameZH: "装环磁带盘",
+            descEN: "Write-enabled 10.5-inch System/68 magnetic boot reel. Mount onto the left vertical 9-track drive spindle and latch the vacuum columns!",
+            descZH: "已装好写允许环的 10.5 英寸启动磁带盘，安装到左侧立式九轨磁带机上轴并加载引导！",
+            sfSymbol: "recordingtape", tint: Color(red: 0.92, green: 0.36, blue: 0.34), propAsset: "prop_armed_tape"
+        ),
+        "operatorCard": ItemDef(
+            id: "operatorCard", nameEN: "Operator Punch Badge", nameZH: "系统操作员穿孔磁卡",
+            descEN: "Authorized System/68 magnetic operator badge ejected after setting Octal 536 on the front console. Insert into the cleanroom door reader!",
+            descZH: "主控台拨出八进制 536 后弹出的操作员穿孔磁卡，插入防尘门读卡槽解除电磁门锁！",
+            sfSymbol: "creditcard.fill", tint: Color(red: 0.86, green: 0.82, blue: 0.66), propAsset: "prop_punch_badge"
+        ),
+        "valveWheel": ItemDef(
+            id: "valveWheel", nameEN: "Valve Handwheel", nameZH: "铸铁气阀手轮",
+            descEN: "Heavy cast-iron regulator handwheel found below the North Atlantic isobar chart. Tap 🔍 and seat the Copper Seal Gasket onto its collar!",
+            descZH: "北大西洋等压线天气图下方拾得的铸铁调压手轮。点 🔍 装入「紫铜密封垫圈」防漏气！",
+            sfSymbol: "gearshape.fill", tint: Color(red: 0.82, green: 0.24, blue: 0.22), propAsset: "prop_valve_wheel"
+        ),
+        "teflonRing": ItemDef(
+            id: "teflonRing", nameEN: "Copper Seal Gasket", nameZH: "紫铜密封垫圈",
+            descEN: "Machined soft-copper high-pressure helium seal ring from the balloon gantry bench. Combine with Cast-Iron Valve Handwheel!",
+            descZH: "气象气球配重架台拾得的紫铜高压密封垫圈，与「铸铁气阀手轮」组装成密封调压阀轮！",
+            sfSymbol: "circle.dashed", tint: Color(red: 0.88, green: 0.56, blue: 0.36), propAsset: "prop_copper_gasket"
+        ),
+        "sealedValve": ItemDef(
+            id: "sealedValve", nameEN: "Sealed Regulator Valve", nameZH: "密封调压阀轮",
+            descEN: "Leak-proof high-pressure helium regulator valve. Seat onto the compressed helium manifold stem and dial the exact PV=nRT lift pressure!",
+            descZH: "密封完好的氦气调压阀轮，装上高压汇流阀杆并调节至精确的浮力气压！",
+            sfSymbol: "gearshape.fill", tint: Color(red: 0.88, green: 0.44, blue: 0.28), propAsset: "prop_sealed_valve"
+        ),
+        "bulkheadKey": ItemDef(
+            id: "bulkheadKey", nameEN: "Cavern Bulkhead Key", nameZH: "洞库防爆门钥匙",
+            descEN: "Heavy brass meteorological cavern bulkhead key released from the Fortin mercury barometer cistern. Unlock the subterranean blast door!",
+            descZH: "校准福廷水银气压计（2-3-4-1 与 1015 hPa）后取出的洞库防爆门钥匙！",
+            sfSymbol: "key.fill", tint: Color(red: 0.78, green: 0.76, blue: 0.70), propAsset: "prop_bunker_key"
+        ),
+        "microficheCard": ItemDef(
+            id: "microficheCard", nameEN: "Microfiche Film", nameZH: "外交缩微平片",
+            descEN: "1966 Vienna diplomatic cable microfiche sheet from the ambassador's desk. Sandwich inside the Microfiche Glass Carrier before viewing!",
+            descZH: "大使真皮书桌拾得的 1966 维也纳外交密电缩微平片，须夹入「缩微玻璃载片夹」再放入阅读器！",
+            sfSymbol: "film.fill", tint: Color(red: 0.26, green: 0.38, blue: 0.78), propAsset: "prop_microfiche_film"
+        ),
+        "glassCarrier": ItemDef(
+            id: "glassCarrier", nameEN: "Glass Carrier", nameZH: "缩微玻璃载片夹",
+            descEN: "Hinged anti-Newton optical glass carrier from the marble hearth mantel. Tap 🔍 and load the Diplomatic Microfiche Film inside!",
+            descZH: "大理石壁炉台上找到的防牛顿环光学玻璃载片夹。点 🔍 夹入「外交缩微平片」！",
+            sfSymbol: "rectangle.on.rectangle", tint: Color(red: 0.86, green: 0.72, blue: 0.42), propAsset: "prop_glass_carrier"
+        ),
+        "loadedMicrofiche": ItemDef(
+            id: "loadedMicrofiche", nameEN: "Framed Microfiche", nameZH: "装帧缩微载片",
+            descEN: "Flat-sandwiched diplomatic microfiche carrier ready for the Kodak optical reader platen. Slide in and power the amber halogen lamp!",
+            descZH: "装帧平整的外交缩微载片，滑入桌面缩微胶片阅读器并点亮卤素灯投影全部六份密电！",
+            sfSymbol: "rectangle.on.rectangle", tint: Color(red: 0.42, green: 0.56, blue: 0.88), propAsset: "prop_framed_fiche"
+        ),
+        "chuteCrank": ItemDef(
+            id: "chuteCrank", nameEN: "Flue Ratchet Crank", nameZH: "烟道棘轮摇柄",
+            descEN: "Forged-iron fireplace flue gear crank unlocked from the 7492 marble mantel cubby. Seat onto the square arbor inside the hearth chute!",
+            descZH: "在壁炉拨盘输入 7492 取出的烟道棘轮摇柄，插入雕花壁炉暗道方轴旋开铸铁背板！",
+            sfSymbol: "wrench.and.screwdriver.fill", tint: Color(red: 0.64, green: 0.66, blue: 0.70), propAsset: "prop_vent_crank"
+        ),
+        "launchKeyA": ItemDef(
+            id: "launchKeyA", nameEN: "Commander Key A", nameZH: "指挥官A号启动钥匙",
+            descEN: "Red-fobbed NORAD Commander station key found beside the green-phosphor PPI radar scope. Insert into Station A of the dual-operator console!",
+            descZH: "绿磷光 PPI 雷达屏幕旁拾得的 NORAD 指挥官 A 号启动钥匙，插入双人控制台 A 席锁芯！",
+            sfSymbol: "key.fill", tint: Color(red: 0.92, green: 0.26, blue: 0.26), propAsset: "prop_launch_key_a"
+        ),
+        "extensionRod": ItemDef(
+            id: "extensionRod", nameEN: "Linkage Rod", nameZH: "伸缩机械同步连杆",
+            descEN: "Telescoping steel mechanical sync linkage rod from the polar plotting table. Attach to Deputy Officer Key B to bridge the 2-meter span!",
+            descZH: "极坐标标绘台拾得的伸缩机械同步连杆，连接至「副官B号启动钥匙」跨越两米双人间距！",
+            sfSymbol: "line.diagonal", tint: Color(red: 0.76, green: 0.80, blue: 0.84), propAsset: "prop_linkage_rod"
+        ),
+        "launchKeyB": ItemDef(
+            id: "launchKeyB", nameEN: "Deputy Key B", nameZH: "副官B号启动钥匙",
+            descEN: "Deputy Officer launch key unlocked from the 120080 steel security locker. Tap 🔍 and lock on the Telescoping Linkage Rod!",
+            descZH: "输入 120080 开启地堡装备柜取出的副官 B 号钥匙。点 🔍 接上「伸缩机械同步连杆」！",
+            sfSymbol: "key.fill", tint: Color(red: 0.56, green: 0.64, blue: 0.74), propAsset: "prop_launch_key_b"
+        ),
+        "linkedLaunchKey": ItemDef(
+            id: "linkedLaunchKey", nameEN: "Linkage-Armed Key B", nameZH: "连杆联动B号钥匙",
+            descEN: "Deputy Key B fitted with a 2-meter telescoping sync linkage arm. Insert into Station B so both launch keys turn within 2.0 seconds!",
+            descZH: "装好同步连杆的副官 B 号启动钥匙，插入控制台 B 席即可单人同步双转解除防爆锁！",
+            sfSymbol: "link", tint: Color(red: 0.74, green: 0.84, blue: 0.90), propAsset: "prop_linked_key_b"
+        ),
+        "coilFuse": ItemDef(
+            id: "coilFuse", nameEN: "Ceramic Coil Fuse", nameZH: "陶瓷高压线圈保险丝",
+            descEN: "High-current ceramic Helmholtz coil fuse from the progressive shielding plate rack. Tap 🔍 and clip onto the Copper Terminal Busbar!",
+            descZH: "辐射屏蔽板架拾得的陶瓷高压线圈保险丝。点 🔍 与「紫铜励磁汇流排」组合！",
+            sfSymbol: "bolt.horizontal.fill", tint: Color(red: 0.90, green: 0.88, blue: 0.82), propAsset: "prop_bus_fuse"
+        ),
+        "copperBusbar": ItemDef(
+            id: "copperBusbar", nameEN: "Copper Busbar", nameZH: "紫铜励磁汇流排",
+            descEN: "Heavy flat copper bridge bar found beside the yellow Geiger-Muller counter. Clip together with Ceramic Coil Fuse to energize the coils!",
+            descZH: "黄色盖革计数器旁拾得的紫铜励磁汇流排，与「陶瓷高压线圈保险丝」卡合组建励磁桥！",
+            sfSymbol: "bolt.horizontal.fill", tint: Color(red: 0.86, green: 0.54, blue: 0.34), propAsset: "prop_copper_busbar"
+        ),
+        "magnetBridge": ItemDef(
+            id: "magnetBridge", nameEN: "Helmholtz Bridge", nameZH: "亥姆霍兹励磁桥",
+            descEN: "Fused high-current copper bridge for the Wilson cloud chamber Helmholtz magnet coils. Clamp onto the binding posts and throw the knife switch!",
+            descZH: "组装完毕的亥姆霍兹励磁桥，卡上云室线圈接线柱并合闸通电点亮粒子雾迹！",
+            sfSymbol: "bolt.horizontal.fill", tint: Color(red: 0.94, green: 0.66, blue: 0.36), propAsset: "prop_magnet_bridge"
+        ),
+        "leadExitKey": ItemDef(
+            id: "leadExitKey", nameEN: "Shielded Lab Key", nameZH: "核物理实验室总钥匙",
+            descEN: "Heavy brass key unlocked from the 9472 lead-lined isotope safe. Insert into the radiation-shielded basement exit door!",
+            descZH: "输入 9472 开启铅衬同位素保险柜取出的核物理实验室总钥匙，开启辐射屏蔽钢门！",
+            sfSymbol: "key.horizontal.fill", tint: Color(red: 0.88, green: 0.76, blue: 0.42), propAsset: "prop_vault_master_key"
+        ),
+        "batteryPack": ItemDef(
+            id: "batteryPack", nameEN: "24V Cryo Battery", nameZH: "24V耐寒锂电池组",
+            descEN: "Arctic-rated 24V lithium battery pack from the permafrost cryo-bench. Combine with the Thermal De-Icer Cartridge to melt door frost!",
+            descZH: "低温工作台拾得的北极耐寒 24V 锂电池组，与「电热除霜芯」对接驱动除霜器！",
+            sfSymbol: "battery.100", tint: Color(red: 0.96, green: 0.76, blue: 0.18), propAsset: "prop_cryo_battery"
+        ),
+        "heatCartridge": ItemDef(
+            id: "heatCartridge", nameEN: "De-Icer Cartridge", nameZH: "电热除霜芯",
+            descEN: "Ceramic thermal-probe heating cartridge unlocked from the 255/270/312 K cryo-thermostat. Tap 🔍 and snap in the 24V Cryo Battery!",
+            descZH: "校准 255/270/312 K 温控仪后取出的电热除霜芯。点 🔍 装入「24V耐寒锂电池组」！",
+            sfSymbol: "flame.fill", tint: Color(red: 0.76, green: 0.82, blue: 0.88), propAsset: "prop_heat_cartridge"
+        ),
+        "poweredDeicer": ItemDef(
+            id: "poweredDeicer", nameEN: "Powered De-Icer", nameZH: "通电除霜装置",
+            descEN: "24V-powered permafrost thermal de-icer unit. Clamp into the wall door-seal heater junction and flip the amber toggle to thaw the reader!",
+            descZH: "通电就绪的热能除霜装置，接入墙面除霜接线盒并合闸融化防爆门读卡器厚霜！",
+            sfSymbol: "flame.fill", tint: Color(red: 0.98, green: 0.62, blue: 0.22), propAsset: "prop_powered_deicer"
+        ),
+        "vaultKeycard": ItemDef(
+            id: "vaultKeycard", nameEN: "Cryo Keycard", nameZH: "低温库门禁卡",
+            descEN: "Svalbard cryo-vault override badge released by solving the 4×4 heritage grain Latin square. Insert into the thawed blast-door reader!",
+            descZH: "解开 4×4 谷物拉丁方标本阵后弹出的低温库门禁卡，插入已解冻的防爆门读卡槽！",
+            sfSymbol: "creditcard.fill", tint: Color(red: 0.56, green: 0.84, blue: 0.96), propAsset: "prop_cryo_keycard"
+        ),
+        "indentedPad": ItemDef(
+            id: "indentedPad", nameEN: "Indented Notepad", nameZH: "压痕黄色便签纸",
+            descEN: "1947 detective legal pad whose torn-off top page left crisp stylus indentations. Tap 🔍 and shade gently sideways with the 4B Charcoal Pencil!",
+            descZH: "红木书桌上的压痕黄色便签纸，撕走的首页留下清晰笔迹压痕。点 🔍 用「4B软炭绘图铅笔」涂抹显影！",
+            sfSymbol: "doc.text.fill", tint: Color(red: 0.94, green: 0.86, blue: 0.46), propAsset: "prop_indented_pad"
+        ),
+        "charcoalPencil": ItemDef(
+            id: "charcoalPencil", nameEN: "4B Charcoal Pencil", nameZH: "4B软炭绘图铅笔",
+            descEN: "Soft 4B drafting charcoal pencil tucked along the cork caseboard rail. Rub across the Indented Legal Notepad to lift hidden instructions!",
+            descZH: "软木案情板边框拾得的 4B 软炭铅笔，轻擦「压痕黄色便签纸」显出百叶窗倾斜角度指令！",
+            sfSymbol: "pencil.tip", tint: Color(red: 0.42, green: 0.42, blue: 0.46), propAsset: "prop_charcoal_pencil"
+        ),
+        "revealedMemo": ItemDef(
+            id: "revealedMemo", nameEN: "Shaded Noir Memo", nameZH: "显影炭笔压痕便条",
+            descEN: "Charcoal-rubbed detective note: \"SLAT ANGLE = 45° — READ ONLY AMBER LIT BANDS TOP TO BOTTOM — SKIP RED-PINNED DECOYS.\"",
+            descZH: "炭笔显影出的侦探便条：「百叶窗角度 = 45° — 仅自上而下读取琥珀光带内的数字 — 忽略红图钉诱饵。」",
+            sfSymbol: "doc.text.fill", tint: Color(red: 0.92, green: 0.80, blue: 0.36), propAsset: "prop_revealed_memo"
+        ),
+        "officeExitKey": ItemDef(
+            id: "officeExitKey", nameEN: "Corridor Office Key", nameZH: "事务所走廊钥匙",
+            descEN: "Vintage brass night-latch key unlocked from the 7539 inner filing strongbox after exposing Hugo's triple alibi contradiction.",
+            descZH: "揭穿雨果三重证词矛盾、输入 7539 开启铁盒取出的侦探事务所走廊钥匙！",
+            sfSymbol: "key.fill", tint: Color(red: 0.80, green: 0.82, blue: 0.86), propAsset: "prop_silver_key"
+        ),
+        "bareCable": ItemDef(
+            id: "bareCable", nameEN: "Shielded Audio Cable", nameZH: "屏蔽音频线",
+            descEN: "Quarter-inch braided studio audio lead with one stripped end found on the Studer 2-inch tape deck. Tap 🔍 and crimp on the Brass TRS Plug!",
+            descZH: "两英寸母带盘式机旁拾得的屏蔽音频线，一端铜芯外露。点 🔍 压接「黄铜6.35mm音频插头」！",
+            sfSymbol: "cable.connector", tint: Color(red: 0.48, green: 0.48, blue: 0.52), propAsset: "prop_bare_cable"
+        ),
+        "trsPlug": ItemDef(
+            id: "trsPlug", nameEN: "Brass TRS Plug", nameZH: "黄铜6.35mm音频插头",
+            descEN: "Machined brass 1/4-inch TRS jack unlocked from the 2467 outboard rack. Combine with Shielded Audio Cable to complete the patch chain!",
+            descZH: "输入 2467 开启机架柜取出的 6.35mm 黄铜音频插头，与「屏蔽音频线」压接成修复跳线！",
+            sfSymbol: "powerplug.fill", tint: Color(red: 0.90, green: 0.74, blue: 0.38), propAsset: "prop_trs_plug"
+        ),
+        "repairedPatchCable": ItemDef(
+            id: "repairedPatchCable", nameEN: "Soldered TRS Cable", nameZH: "修复6.35mm跳线",
+            descEN: "Repaired balanced TRS patch lead. Plug into the Studio B patch-bay matrix, route TAPE→PREAMP→EQ→COMP→LOCK, and set threshold to +18 dB!",
+            descZH: "修复完成的 6.35mm 平衡跳线，接入跳线板按 TAPE→PREAMP→EQ→COMP→LOCK 路由并调至 +18 dB！",
+            sfSymbol: "cable.connector", tint: Color(red: 0.92, green: 0.76, blue: 0.40), propAsset: "prop_trs_cable"
+        ),
+        "airlockStudioKey": ItemDef(
+            id: "airlockStudioKey", nameEN: "Acoustic Airlock Key", nameZH: "隔音气密门钥匙",
+            descEN: "Heavy studio deadbolt key dropped after tripping the +18 dB compressor relay and extinguishing ON AIR lockdown.",
+            descZH: "触发 +18 dB 压限继电器熄灭 ON AIR 锁闭灯后弹出的隔音气密门钥匙！",
+            sfSymbol: "key.fill", tint: Color(red: 0.76, green: 0.78, blue: 0.82), propAsset: "prop_padlock_key"
+        ),
+        "ivoryHookTip": ItemDef(
+            id: "ivoryHookTip", nameEN: "Ivory Hook Blade", nameZH: "象牙暗扣钩头",
+            descEN: "Carved French ivory corset-clasp hook blade from the oak cutting table. Tap 🔍 and fit into the Turned Ebony Ferrule Handle!",
+            descZH: "橡木裁剪台拾得的巴黎象牙胸衣暗扣钩头。点 🔍 与「黑檀木旋纹握柄」榫接组装！",
+            sfSymbol: "scissors", tint: Color(red: 0.95, green: 0.90, blue: 0.76), propAsset: "prop_ivory_hook"
+        ),
+        "ebonyHandle": ItemDef(
+            id: "ebonyHandle", nameEN: "Ebony Ferrule Handle", nameZH: "黑檀木旋纹握柄",
+            descEN: "Turned ebony and brass ferrule handle unlocked from the 3726 gilded sewing cabinet. Combine with Ivory Clasp Hook Blade!",
+            descZH: "输入 3726 开启鎏金缝纫柜取出的黑檀木旋纹握柄，与「象牙暗扣钩头」拼装成胸衣暗扣起子！",
+            sfSymbol: "hammer.fill", tint: Color(red: 0.34, green: 0.28, blue: 0.26), propAsset: "prop_ebony_handle"
+        ),
+        "corsetClaspKey": ItemDef(
+            id: "corsetClaspKey", nameEN: "Bust Clasp Tool", nameZH: "高定胸衣暗扣起子",
+            descEN: "Bespoke ivory-and-ebony haute couture clasp lever. After setting the mannequin metric dials (94-66-61-38 cm), slip beneath the corset bone!",
+            descZH: "组装完毕的高定胸衣暗扣起子。将人台公制旋钮调至 94-66-61-38 cm 后插入胸骨缝撬开暗扣！",
+            sfSymbol: "wrench.and.screwdriver.fill", tint: Color(red: 0.88, green: 0.72, blue: 0.42), propAsset: "prop_clasp_tool"
+        ),
+        "coutureSalonKey": ItemDef(
+            id: "coutureSalonKey", nameEN: "Gilded Salon Key", nameZH: "鎏金工坊沙龙钥匙",
+            descEN: "Ornate Parisian bronze-gilt salon key nestled inside the split mahogany couture mannequin. Unlock the Rue Saint-Honore exit doors!",
+            descZH: "撬开红木高定人台后从绯红丝绒暗格取出的鎏金工坊沙龙钥匙，开启法式沙龙大门！",
+            sfSymbol: "key.horizontal.fill", tint: Color(red: 0.96, green: 0.80, blue: 0.38), propAsset: "prop_atelier_key"
+        ),
+        "brassHandle": ItemDef(
+            id: "brassHandle", nameEN: "Freezer Lever", nameZH: "铸铜冷库门把手杆",
+            descEN: "Heavy cast-brass walk-in cold-room lever arm missing its pivot clevis pin, found on the butcher-block prep island. Tap 🔍 to lock the pin!",
+            descZH: "实木料理岛拾得的铸铜冷库门把手杆，缺少轴孔固定销。找到「黄铜门闩固定销」后点 🔍 拼装！",
+            sfSymbol: "lock.open.fill", tint: Color(red: 0.86, green: 0.68, blue: 0.34), propAsset: "prop_freezer_lever"
+        ),
+        "powerCord": ItemDef(
+            id: "powerCord", nameEN: "Heater Power Cord", nameZH: "防水恒温棒电源线",
+            descEN: "Heavy insulated French immersion-circulator power cord unlocked from the 2075 dry-store pantry safe. Plug into the sous-vide bath head!",
+            descZH: "输入 2075 开启干货密码柜取出的防水恒温棒电源线，接入低温慢煮水浴槽顶部插座！",
+            sfSymbol: "powerplug.fill", tint: Color(red: 0.38, green: 0.40, blue: 0.44), propAsset: "prop_power_cord"
+        ),
+        "latchClevisPin": ItemDef(
+            id: "latchClevisPin", nameEN: "Latch Clevis Pin", nameZH: "黄铜门闩固定销",
+            descEN: "Machined brass pivot clevis pin freed after melting the beeswax seal at 55→65→85°C. Combine with Cast-Brass Freezer Lever!",
+            descZH: "以 55→65→85°C 慢煮融化蜂蜡筒取出的黄铜门闩固定销，与「铸铜冷库门把手杆」锁定组装！",
+            sfSymbol: "pin.fill", tint: Color(red: 0.90, green: 0.74, blue: 0.38), propAsset: "prop_clasp_pin"
+        ),
+        "assembledFreezerLatch": ItemDef(
+            id: "assembledFreezerLatch", nameEN: "Complete Freezer Handle", nameZH: "完整黄铜冷库门把手",
+            descEN: "Fully pinned cast-brass walk-in freezer cam handle. Bolt onto the cold-room cam spindle and pull down to crack the rubber gasket!",
+            descZH: "安装完固定销的完整黄铜冷库门把手，装上冷库门凸轮轴向下压开气密胶条逃脱！",
+            sfSymbol: "lock.open.fill", tint: Color(red: 0.94, green: 0.76, blue: 0.36), propAsset: "prop_freezer_latch"
         )
     ]
 }

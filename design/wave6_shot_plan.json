@@ -1,0 +1,143 @@
+{
+  "wave": 6,
+  "rooms": "49-58",
+  "prop_sheets": [
+    {
+      "sheet": "re_prop_sheet_10",
+      "grid": "4x4",
+      "props": [
+        "prop_write_ring", "prop_mag_tape", "prop_armed_tape", "prop_punch_badge",
+        "prop_valve_wheel", "prop_copper_gasket", "prop_sealed_valve", "prop_microfiche_film",
+        "prop_glass_carrier", "prop_framed_fiche", "prop_launch_key_a", "prop_linkage_rod",
+        "prop_launch_key_b", "prop_linked_key_b", "prop_copper_busbar", "prop_magnet_bridge"
+      ]
+    },
+    {
+      "sheet": "re_prop_sheet_11",
+      "grid": "4x4",
+      "props": [
+        "prop_cryo_battery", "prop_heat_cartridge", "prop_powered_deicer", "prop_cryo_keycard",
+        "prop_indented_pad", "prop_charcoal_pencil", "prop_revealed_memo", "prop_bare_cable",
+        "prop_trs_plug", "prop_trs_cable", "prop_ivory_hook", "prop_ebony_handle",
+        "prop_clasp_tool", "prop_freezer_lever", "prop_power_cord", "prop_freezer_latch"
+      ]
+    }
+  ],
+  "reused_props": [
+    "prop_bunker_key", "prop_vent_crank", "prop_bus_fuse", "prop_vault_master_key",
+    "prop_silver_key", "prop_padlock_key", "prop_atelier_key", "prop_clasp_pin"
+  ],
+  "scenes_per_room_budget": "7-8 AI + 1-2 PIL = 9 scenes/room (90 total scenes across R49-R58, 75 AI scenes + 2 AI prop sheets = 77 AI calls total)",
+  "room_scenes": {
+    "49": [
+      "r49_room_main",
+      "r49_room_ready (PIL emerald_vault from r49_room_main)",
+      "r49_hopper_idle",
+      "r49_terminal_closed",
+      "r49_terminal_open (AI edit from r49_terminal_closed)",
+      "r49_tapedrive_idle",
+      "r49_console_idle",
+      "r49_door_closed",
+      "r49_door_open (AI edit from r49_door_closed)"
+    ],
+    "50": [
+      "r50_room_main",
+      "r50_room_inflated (PIL golden_sunlit from r50_room_main)",
+      "r50_chart_idle",
+      "r50_gantry_idle",
+      "r50_manifold_idle",
+      "r50_manifold_open (PIL warm_highlight from r50_manifold_idle)",
+      "r50_barometer_idle",
+      "r50_door_closed",
+      "r50_door_open (AI edit from r50_door_closed)"
+    ],
+    "51": [
+      "r51_room_main",
+      "r51_room_chute_open (PIL warm_highlight from r51_room_main)",
+      "r51_desk_idle",
+      "r51_viewer_dark",
+      "r51_viewer_lit (PIL golden_sunlit from r51_viewer_dark)",
+      "r51_hearth_closed",
+      "r51_hearth_open (AI edit from r51_hearth_closed)",
+      "r51_chute_closed",
+      "r51_chute_open (AI edit from r51_chute_closed)"
+    ],
+    "52": [
+      "r52_room_main",
+      "r52_room_override (PIL emerald_vault from r52_room_main)",
+      "r52_radar_idle",
+      "r52_plot_idle",
+      "r52_locker_closed",
+      "r52_locker_open (AI edit from r52_locker_closed)",
+      "r52_console_idle",
+      "r52_door_closed",
+      "r52_door_open (AI edit from r52_door_closed)"
+    ],
+    "53": [
+      "r53_room_main",
+      "r53_room_magnet_on (PIL kiln_cool from r53_room_main)",
+      "r53_rack_idle",
+      "r53_chamber_dark",
+      "r53_chamber_lit (PIL kiln_cool from r53_chamber_dark)",
+      "r53_safe_closed",
+      "r53_safe_open (AI edit from r53_safe_closed)",
+      "r53_door_closed",
+      "r53_door_open (AI edit from r53_door_closed)"
+    ],
+    "54": [
+      "r54_room_main",
+      "r54_room_defrosted (PIL warm_highlight from r54_room_main)",
+      "r54_bench_idle",
+      "r54_thermo_closed",
+      "r54_thermo_open (AI edit from r54_thermo_closed)",
+      "r54_grid_idle",
+      "r54_heater_idle",
+      "r54_door_closed",
+      "r54_door_open (AI edit from r54_door_closed)"
+    ],
+    "55": [
+      "r55_room_main",
+      "r55_room_blinds_aligned (PIL golden_sunlit from r55_room_main)",
+      "r55_desk_idle",
+      "r55_blinds_idle",
+      "r55_board_dark",
+      "r55_board_lit (PIL golden_sunlit from r55_board_dark)",
+      "r55_cabinet_closed",
+      "r55_door_closed",
+      "r55_door_open (AI edit from r55_door_closed)"
+    ],
+    "56": [
+      "r56_room_main",
+      "r56_room_unlocked (PIL warm_highlight from r56_room_main)",
+      "r56_tapedeck_idle",
+      "r56_console_idle",
+      "r56_rack_closed",
+      "r56_rack_open (AI edit from r56_rack_closed)",
+      "r56_patch_idle",
+      "r56_door_closed",
+      "r56_door_open (AI edit from r56_door_closed)"
+    ],
+    "57": [
+      "r57_room_main",
+      "r57_room_mannequin_open (PIL golden_sunlit from r57_room_main)",
+      "r57_table_idle",
+      "r57_cabinet_closed",
+      "r57_cabinet_open (AI edit from r57_cabinet_closed)",
+      "r57_mannequin_closed",
+      "r57_mannequin_open (AI edit from r57_mannequin_closed)",
+      "r57_door_closed",
+      "r57_door_open (AI edit from r57_door_closed)"
+    ],
+    "58": [
+      "r58_room_main",
+      "r58_room_steam (PIL warm_highlight from r58_room_main)",
+      "r58_island_idle",
+      "r58_pantry_closed",
+      "r58_pantry_open (AI edit from r58_pantry_closed)",
+      "r58_sousvide_off",
+      "r58_sousvide_hot (PIL warm_highlight from r58_sousvide_off)",
+      "r58_door_closed",
+      "r58_door_open (AI edit from r58_door_closed)"
+    ]
+  }
+}
