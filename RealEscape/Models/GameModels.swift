@@ -64,6 +64,16 @@ enum RoomID: Int, CaseIterable, Identifiable {
     case room56 = 56
     case room57 = 57
     case room58 = 58
+    case room59 = 59
+    case room60 = 60
+    case room61 = 61
+    case room62 = 62
+    case room63 = 63
+    case room64 = 64
+    case room65 = 65
+    case room66 = 66
+    case room67 = 67
+    case room68 = 68
 
     var id: Int { rawValue }
 
@@ -141,6 +151,16 @@ enum RoomID: Int, CaseIterable, Identifiable {
         case .room56: return "Lv.56 Expert+"
         case .room57: return "Lv.57 Master"
         case .room58: return "Lv.58 Master"
+        case .room59: return "Lv.59 Master"
+        case .room60: return "Lv.60 Master"
+        case .room61: return "Lv.61 Master"
+        case .room62: return "Lv.62 Master"
+        case .room63: return "Lv.63 Master"
+        case .room64: return "Lv.64 Master"
+        case .room65: return "Lv.65 Master+"
+        case .room66: return "Lv.66 Master+"
+        case .room67: return "Lv.67 Master+"
+        case .room68: return "Lv.68 Master+"
         }
     }
 
@@ -204,6 +224,16 @@ enum RoomID: Int, CaseIterable, Identifiable {
         case .room56: return "Lv.56 专家+"
         case .room57: return "Lv.57 大师"
         case .room58: return "Lv.58 大师"
+        case .room59: return "Lv.59 大师"
+        case .room60: return "Lv.60 大师"
+        case .room61: return "Lv.61 大师"
+        case .room62: return "Lv.62 大师"
+        case .room63: return "Lv.63 大师"
+        case .room64: return "Lv.64 大师"
+        case .room65: return "Lv.65 大师+"
+        case .room66: return "Lv.66 大师+"
+        case .room67: return "Lv.67 大师+"
+        case .room68: return "Lv.68 大师+"
         }
     }
 
@@ -267,6 +297,16 @@ enum RoomID: Int, CaseIterable, Identifiable {
         case .room56: return "Studio B Control Room"
         case .room57: return "Atelier Saint-Honore"
         case .room58: return "La Brigade Copper Kitchen"
+        case .room59: return "Les Crayeres Champagne Vault"
+        case .room60: return "Salon Prive Monte Carlo"
+        case .room61: return "The Grand Concierge Desk"
+        case .room62: return "The Hinoki Kaiseki Kitchen"
+        case .room63: return "Atelier d'Horlogerie Geneve"
+        case .room64: return "No. 14 Savile Row"
+        case .room65: return "Antarctic Glaciology Ice-Core Lab"
+        case .room66: return "Deep-Earth Geothermal Shaft Control"
+        case .room67: return "Underground Salt-Mine Chapel"
+        case .room68: return "Volcanic Observatory Thermal Bunker"
         }
     }
 
@@ -330,6 +370,16 @@ enum RoomID: Int, CaseIterable, Identifiable {
         case .room56: return "1970年代模拟录音棚控制室"
         case .room57: return "巴黎高定裁缝工坊"
         case .room58: return "米其林红铜主厨厨房"
+        case .room59: return "香槟白垩岩地窖"
+        case .room60: return "蒙特卡洛高额沙龙"
+        case .room61: return "大酒店首席礼宾台"
+        case .room62: return "京都桧木怀石料理厨房"
+        case .room63: return "日内瓦高级制表金库"
+        case .room64: return "伦敦萨维尔街定制试衣间"
+        case .room65: return "南极冰芯冰川实验室"
+        case .room66: return "深地地热竖井控制室"
+        case .room67: return "地下盐矿圣堂"
+        case .room68: return "火山观测站热力地堡"
         }
     }
 
@@ -393,6 +443,16 @@ enum RoomID: Int, CaseIterable, Identifiable {
         case .room56: return "Studio 56 · 1974 Analog Desk"
         case .room57: return "Atelier 57 · Rue Saint-Honore"
         case .room58: return "Kitchen 58 · 3-Star Paris"
+        case .room59: return "Vault 59 · Reims Chalk Cellar"
+        case .room60: return "Salon 60 · Monte Carlo VIP"
+        case .room61: return "Desk 61 · 1928 Grand Hotel"
+        case .room62: return "Kitchen 62 · Kyoto Kaiseki"
+        case .room63: return "Vault 63 · Rue du Rhone"
+        case .room64: return "Parlor 64 · Mayfair Bespoke"
+        case .room65: return "Lab 65 · Dome C Polar Vault"
+        case .room66: return "Shaft 66 · -3.6 km Borehole"
+        case .room67: return "Chapel 67 · -130 m Halite Nave"
+        case .room68: return "Bunker 68 · Caldera Rim"
         }
     }
 
@@ -456,6 +516,16 @@ enum RoomID: Int, CaseIterable, Identifiable {
         case .room56: return "56 室 · 1974 模拟母带录音棚控制室"
         case .room57: return "57 室 · 巴黎圣奥诺雷高定裁缝工坊"
         case .room58: return "58 室 · 巴黎米其林三星红铜主厨厨房"
+        case .room59: return "59 室 · 兰斯白垩岩香槟地窖"
+        case .room60: return "60 室 · 蒙特卡洛贵宾高额沙龙"
+        case .room61: return "61 室 · 1928 欧洲大酒店礼宾台"
+        case .room62: return "62 室 · 京都桧木怀石料理厨房"
+        case .room63: return "63 室 · 日内瓦罗纳街高级制表金库"
+        case .room64: return "64 室 · 伦敦萨维尔街14号定制试衣间"
+        case .room65: return "65 室 · 南极冰穹C低温冰芯实验室"
+        case .room66: return "66 室 · 地下3.6公里地热竖井控制室"
+        case .room67: return "67 室 · 地下130米晶盐圣堂"
+        case .room68: return "68 室 · 火山口边缘热力观测地堡"
         }
     }
 
@@ -523,6 +593,16 @@ enum RoomID: Int, CaseIterable, Identifiable {
         case .room56: return "r56_room_main"
         case .room57: return "r57_room_main"
         case .room58: return "r58_room_main"
+        case .room59: return "r59_room_main"
+        case .room60: return "r60_room_main"
+        case .room61: return "r61_room_main"
+        case .room62: return "r62_room_main"
+        case .room63: return "r63_room_main"
+        case .room64: return "r64_room_main"
+        case .room65: return "r65_room_main"
+        case .room66: return "r66_room_main"
+        case .room67: return "r67_room_main"
+        case .room68: return "r68_room_main"
         }
     }
 }
@@ -742,6 +822,38 @@ enum OverlayType: Equatable {
     case r58RecipeLedger
     case r58SousVide
     case inspectFreezerLever
+    // Wave 7 (Rooms 59-68)
+    case r59ChalkLedger
+    case r59PupitreRack
+    case inspectSabreBlade
+    case r60HouseRules
+    case r60RouletteWheel
+    case r60PokerTable
+    case inspectRakeHead
+    case r61GuestLedger
+    case r61PigeonholeRack
+    case inspectPulleyShaft
+    case r62TokonomaScroll
+    case r62KumikoBox
+    case inspectJoinerySpline
+    case r63PerpetualCal
+    case r63TourbillonScope
+    case inspectWatchCrystal
+    case r64WoolSwatches
+    case r64TriptychMirror
+    case inspectHingePin
+    case r65CoreTrough
+    case r65ThermalExtractor
+    case inspectLanceBarrel
+    case r66ManifoldControl
+    case r66PressureLog
+    case inspectWheelRim
+    case r67HalitePrism
+    case r67DavyChimney
+    case inspectBrakeBar
+    case r68FlirSpectra
+    case r68SulfurChart
+    case inspectKeyHousing
     case hint
     case roomMenu
     case victory
@@ -2073,6 +2185,248 @@ enum ItemCatalog {
             descEN: "Fully pinned cast-brass walk-in freezer cam handle. Bolt onto the cold-room cam spindle and pull down to crack the rubber gasket!",
             descZH: "安装完固定销的完整黄铜冷库门把手，装上冷库门凸轮轴向下压开气密胶条逃脱！",
             sfSymbol: "lock.open.fill", tint: Color(red: 0.94, green: 0.76, blue: 0.36), propAsset: "prop_freezer_latch"
+        ),
+
+        // Wave 7 (Rooms 59–68)
+        "sabreBlade": ItemDef(
+            id: "sabreBlade", nameEN: "Champagne Sabre Blade", nameZH: "雕花精钢香槟军刀刃",
+            descEN: "Curved engraved steel champagne sabre blade found on the Reims tasting barrel. Tap 🔍 to inspect and lock on the Napoleon brass hilt!",
+            descZH: "在兰斯品酒桶上找到的雕花精钢香槟军刀刃。找到黄铜刀柄后点 🔍 组合！",
+            sfSymbol: "scissors", tint: Color(red: 0.82, green: 0.85, blue: 0.90), propAsset: "prop_sabre_blade"
+        ),
+        "brassHilt": ItemDef(
+            id: "brassHilt", nameEN: "Napoleon Brass Hilt", nameZH: "拿破仑黄铜刀柄护手",
+            descEN: "Ornate solid-brass Napoleon-era D-guard sabre hilt retrieved from the 0409 vintage oak casket. Combine with the Champagne Sabre Blade!",
+            descZH: "开启 0409 橡木珍藏匣获得的拿破仑时期黄铜护手刀柄，与香槟军刀刃锁合！",
+            sfSymbol: "shield.fill", tint: Color(red: 0.90, green: 0.74, blue: 0.36), propAsset: "prop_sabre_hilt"
+        ),
+        "champagneSabre": ItemDef(
+            id: "champagneSabre", nameEN: "Ceremonial Sabre", nameZH: "仪式香槟军刀",
+            descEN: "Assembled ceremonial Champagne sabre. Once the pupitre riddling rack releases the chilled Magnum, align its blunt spine along the glass seam!",
+            descZH: "组装完成的仪式香槟军刀。转瓶架暗格打开后，用刀背对准冰镇大瓶香槟接缝削开瓶口！",
+            sfSymbol: "wand.and.stars", tint: Color(red: 0.94, green: 0.80, blue: 0.42), propAsset: "prop_champagne_sabre"
+        ),
+        "cellarGateKey": ItemDef(
+            id: "cellarGateKey", nameEN: "Wrought-Iron Cellar Key", nameZH: "锻铁地窖门钥匙",
+            descEN: "Antique forged iron cellar key freed from the hollow neck cavity of the sabred Magnum. Fits the Reims vineyard exit gate padlock!",
+            descZH: "削开香槟瓶口后从暗腔弹出的锻铁地窖钥匙，开启白垩岩酒窖锻铁大门！",
+            sfSymbol: "key.fill", tint: Color(red: 0.72, green: 0.74, blue: 0.78), propAsset: "prop_cellar_key"
+        ),
+        "brassCroupierRake": ItemDef(
+            id: "brassCroupierRake", nameEN: "Brass Rake Head", nameZH: "黄铜荷官筹码耙头",
+            descEN: "Solid brushed-brass Monte Carlo croupier rake head from the gilded portrait console. Tap 🔍 to thread on the mahogany shaft!",
+            descZH: "在鎏金肖像大理石台面找到的黄铜筹码耙头。找到红木耙柄后点 🔍 旋合！",
+            sfSymbol: "hammer.fill", tint: Color(red: 0.90, green: 0.75, blue: 0.38), propAsset: "prop_rake_head"
+        ),
+        "mahoganyShaft": ItemDef(
+            id: "mahoganyShaft", nameEN: "Mahogany Rake Shaft", nameZH: "螺纹红木耙柄",
+            descEN: "Polished threaded mahogany croupier pole resting along the European roulette rail. Screw into the Brass Croupier Rake Head!",
+            descZH: "欧式轮盘桌木边栏上的螺纹红木耙柄，旋入黄铜筹码耙头组成长柄耙！",
+            sfSymbol: "line.diagonal", tint: Color(red: 0.62, green: 0.30, blue: 0.22), propAsset: "prop_mahogany_shaft"
+        ),
+        "croupierRake": ItemDef(
+            id: "croupierRake", nameEN: "Croupier Chip Rake", nameZH: "荷官长柄筹码耙",
+            descEN: "Full-length Monte Carlo mahogany-and-brass croupier rake. Reach across the Texas Hold'em table to hook and pull aside the crimson velvet shroud!",
+            descZH: "组装完成的荷官长柄筹码耙，可伸过德州扑克桌勾住天鹅绒盖布拉环！",
+            sfSymbol: "wrench.and.screwdriver.fill", tint: Color(red: 0.86, green: 0.68, blue: 0.34), propAsset: "prop_croupier_rake"
+        ),
+        "monteCarloKey": ItemDef(
+            id: "monteCarloKey", nameEN: "Salon Prive Gilded Key", nameZH: "贵宾沙龙鎏金钥匙",
+            descEN: "Heavy Belle Epoque gold-plated salon key recovered from the double-locked croupier podium safe. Unbolts the Monte Carlo terrace doors!",
+            descZH: "双密码开启荷官台保险箱后取出的鎏金钥匙，开启蒙特卡洛露台双开门！",
+            sfSymbol: "key.fill", tint: Color(red: 0.96, green: 0.82, blue: 0.40), propAsset: "prop_gold_key"
+        ),
+        "brassCrankShaft": ItemDef(
+            id: "brassCrankShaft", nameEN: "Dumbwaiter Pulley Shaft", nameZH: "传菜梯滑轮方轴",
+            descEN: "Heavy machined brass square-arbor shaft found beside the 1928 concierge guest ledger. Tap 🔍 to fit the spoked pulley wheel!",
+            descZH: "大酒店礼宾登记簿旁拾得的黄铜传菜梯方轴。找到辐条手轮后点 🔍 拼装！",
+            sfSymbol: "line.diagonal", tint: Color(red: 0.88, green: 0.72, blue: 0.38), propAsset: "prop_crank_shaft"
+        ),
+        "brassCrankWheel": ItemDef(
+            id: "brassCrankWheel", nameEN: "Brass Pulley Wheel", nameZH: "黄铜辐条手轮",
+            descEN: "Spoked solid-brass pulley handwheel delivered via pneumatic dispatch canister after routing all 4 VIP keys. Fit onto the Pulley Shaft!",
+            descZH: "归位四把贵宾钥匙后由气动传信筒送达的黄铜辐条手轮，装在方轴上合成升降摇柄！",
+            sfSymbol: "gearshape.fill", tint: Color(red: 0.92, green: 0.76, blue: 0.40), propAsset: "prop_pulley_wheel"
+        ),
+        "dumbwaiterCrank": ItemDef(
+            id: "dumbwaiterCrank", nameEN: "Dumbwaiter Hoist Crank", nameZH: "传菜梯升降摇柄",
+            descEN: "Assembled spoked brass hoist crank. Once the 0853 combination lock releases, seat into the dumbwaiter arbor and wind the oak shutter open!",
+            descZH: "组装完成的黄铜升降摇柄。拨开 0853 密码锁后插入传菜井方轴摇起橡木闸门！",
+            sfSymbol: "circle.circle.fill", tint: Color(red: 0.94, green: 0.78, blue: 0.38), propAsset: "prop_dumbwaiter_crank"
+        ),
+        "lobbyMasterKey": ItemDef(
+            id: "lobbyMasterKey", nameEN: "Grand Lobby Master Key", nameZH: "大堂黄铜总钥匙",
+            descEN: "Ornate golden grand-hotel master key riding inside the lit brass dumbwaiter cab. Unlocks the Art-Deco brass-grilled lobby exit door!",
+            descZH: "摇开传菜井后在黄铜轿厢绒盘中取出的大堂总钥匙，开启装饰艺术黄铜大门！",
+            sfSymbol: "key.fill", tint: Color(red: 0.96, green: 0.80, blue: 0.36), propAsset: "prop_faberge_key"
+        ),
+        "kumikoPin": ItemDef(
+            id: "kumikoPin", nameEN: "Cedar Alignment Dowel", nameZH: "雕花桧木定位销",
+            descEN: "Finely turned pale Japanese hinoki cedar dowel pin found on the kaiseki counter. Interlocks with the Dovetail Joinery Spline!",
+            descZH: "京都桧木料理台上找到的雕花定位木销，可插入燕尾榫木契销孔！",
+            sfSymbol: "cube.fill", tint: Color(red: 0.90, green: 0.78, blue: 0.58), propAsset: "prop_kumiko_pin"
+        ),
+        "hinokiWedge": ItemDef(
+            id: "hinokiWedge", nameEN: "Dovetail Joinery Spline", nameZH: "燕尾榫木契",
+            descEN: "Hand-planed hinoki dovetail spline unlocked from the 3875 charcoal hearth drawer. Tap 🔍 and pin with the Cedar Alignment Dowel!",
+            descZH: "输入 3875 开启土锅炉灶抽屉取出的燕尾榫木契，点 🔍 插入桧木定位销组合！",
+            sfSymbol: "puzzlepiece.fill", tint: Color(red: 0.86, green: 0.70, blue: 0.48), propAsset: "prop_hinoki_wedge"
+        ),
+        "kumikoSlideKey": ItemDef(
+            id: "kumikoSlideKey", nameEN: "Cedar Joinery Key", nameZH: "榫卯组合木钥",
+            descEN: "Interlocked Japanese hinoki cedar joinery slide key. Seat into the side dovetail slot of the Kumiko Himitsu-Bako box to free its tracks!",
+            descZH: "榫卯咬合完成的桧木组合木钥，插入寄木细工秘密箱侧面燕尾槽解锁滑轨！",
+            sfSymbol: "key.fill", tint: Color(red: 0.92, green: 0.76, blue: 0.50), propAsset: "prop_kumiko_key"
+        ),
+        "shojiLatchKey": ItemDef(
+            id: "shojiLatchKey", nameEN: "Brass Noren Key", nameZH: "暖帘拉门铜钥",
+            descEN: "Traditional Kyoto brass shoji mortise key popped from the solved 5×5 Kumiko box. Part the indigo noren and slide the cedar screen open!",
+            descZH: "解开 5×5 寄木细工秘密箱弹出的黄铜拉门钥匙，拨开靛蓝暖帘滑开障子门！",
+            sfSymbol: "key.fill", tint: Color(red: 0.88, green: 0.72, blue: 0.36), propAsset: "prop_fusuma_key"
+        ),
+        "smudgedCrystal": ItemDef(
+            id: "smudgedCrystal", nameEN: "Smudged Watch Crystal", nameZH: "留有指纹的蓝宝石表镜",
+            descEN: "Domed sapphire watch crystal bearing the master watchmaker's latent thumbprint. Tap 🔍 and dust with the Graphite Powder & Tape Kit!",
+            descZH: "留有制表大师潜指纹的蓝宝石表镜。取得石墨粉刷套装后点 🔍 拓印提取！",
+            sfSymbol: "circle.dashed", tint: Color(red: 0.74, green: 0.84, blue: 0.94), propAsset: "prop_watch_crystal"
+        ),
+        "graphiteBrush": ItemDef(
+            id: "graphiteBrush", nameEN: "Graphite Lifting Kit", nameZH: "石墨粉刷与拓印胶膜",
+            descEN: "Precision watchmaker's camel-hair graphite brush and clear print-lifting film unlocked from the 1-07-12-SAT perpetual calendar!",
+            descZH: "校准 1-07-12-SAT 万年历后弹出的石墨粉刷与拓印胶膜，用于提取蓝宝石表镜上的指纹！",
+            sfSymbol: "paintbrush.fill", tint: Color(red: 0.62, green: 0.66, blue: 0.72), propAsset: "prop_graphite_kit"
+        ),
+        "liftedPrintFilm": ItemDef(
+            id: "liftedPrintFilm", nameEN: "Master's Lifted Print", nameZH: "制表大师指纹拓膜",
+            descEN: "Clear forensic silicone film bearing a sharp graphite impression of the master watchmaker's thumbprint. Press onto the biometric glass dome scanner!",
+            descZH: "成功拓印制表大师指纹的透明硅胶膜，输入 6845 后贴在防弹玻璃展柜光学指纹仪上！",
+            sfSymbol: "hand.raised.fill", tint: Color(red: 0.78, green: 0.86, blue: 0.96), propAsset: "prop_lifted_print"
+        ),
+        "vaultChronometerKey": ItemDef(
+            id: "vaultChronometerKey", nameEN: "Platinum Winding Key", nameZH: "铂金金库上链钥匙",
+            descEN: "Heavy machined platinum Swiss vault arbor key retrieved beneath the elevated glass dome. Turns the square vault lock 360 degrees!",
+            descZH: "升起生物识别防弹玻璃罩取出的铂金金库上链钥匙，插入日内瓦金库门方孔旋转开启！",
+            sfSymbol: "key.fill", tint: Color(red: 0.84, green: 0.88, blue: 0.94), propAsset: "prop_silver_key"
+        ),
+        "brassProtractorPin": ItemDef(
+            id: "brassProtractorPin", nameEN: "Mirror Hinge Pin", nameZH: "试衣镜铰链定角销",
+            descEN: "Precision cylindrical brass protractor locking pin resting beside the Savile Row navy jacket. Tap 🔍 to assemble with the Engraved Key Bow!",
+            descZH: "萨维尔街西装旁拾得的黄铜量角铰链定角销，拿到雕花匙柄后点 🔍 组装！",
+            sfSymbol: "ruler.fill", tint: Color(red: 0.90, green: 0.74, blue: 0.38), propAsset: "prop_protractor_pin"
+        ),
+        "hingeTorqueBow": ItemDef(
+            id: "hingeTorqueBow", nameEN: "Engraved Brass Key Bow", nameZH: "雕花黄铜铰链匙柄",
+            descEN: "Clover-cut Savile Row brass torque handle unlocked from the 6924 wool swatch cabinet. Cross-pin onto the Mirror Hinge Locking Pin!",
+            descZH: "输入 6924 开启羊毛色卡柜取出的三叶雕花黄铜匙柄，与铰链定角销拼装！",
+            sfSymbol: "shield.fill", tint: Color(red: 0.88, green: 0.70, blue: 0.34), propAsset: "prop_hinge_bow"
+        ),
+        "mirrorHingeKey": ItemDef(
+            id: "mirrorHingeKey", nameEN: "Mirror Hinge Key", nameZH: "校准试衣镜调角匙",
+            descEN: "Calibrated Savile Row brass protractor hinge key. Seat into the three-way tailor mirror knuckle to swing and lock the wings at 60 degrees!",
+            descZH: "组装完成的试衣镜调角匙，插入三面穿衣镜顶部量角铰链锁孔，精确锁定 60°！",
+            sfSymbol: "key.fill", tint: Color(red: 0.94, green: 0.78, blue: 0.38), propAsset: "prop_mirror_hinge_key"
+        ),
+        "wardrobeToggleKey": ItemDef(
+            id: "wardrobeToggleKey", nameEN: "Savile Toggle Latch Key", nameZH: "萨维尔暗门衣钩钥匙",
+            descEN: "Bespoke Mayfair wardrobe latch key unlocked from the 2956 octagonal pedestal dial. Fits the concealed coat-hook lock inside the oak wardrobe!",
+            descZH: "输入 2956 开启八角试衣台取出的定制衣柜暗门钥匙，插入衣钩暗锁推开橡木密门！",
+            sfSymbol: "key.fill", tint: Color(red: 0.90, green: 0.74, blue: 0.40), propAsset: "prop_loft_key"
+        ),
+        "coreLoupe": ItemDef(
+            id: "coreLoupe", nameEN: "Polarizing Core Loupe", nameZH: "偏光冰芯显微镜",
+            descEN: "Precision polar glaciology loupe from the stainless Dome C workbench. Clamp onto the backlit ice-core rail to inspect dark tephra bands!",
+            descZH: "南极工作台拾得的偏光冰芯显微镜，夹装到背光冰芯槽导轨上辨识火山灰层！",
+            sfSymbol: "magnifyingglass", tint: Color(red: 0.68, green: 0.84, blue: 0.96), propAsset: "prop_vernier_loupe"
+        ),
+        "cryoCell": ItemDef(
+            id: "cryoCell", nameEN: "Lithium Cryo-Cell", nameZH: "低温锂电池芯",
+            descEN: "High-discharge arctic-grade lithium cryo-cell unlocked from the 0536 cryo-archive locker. Locks into the breech of the De-Icer Lance Barrel!",
+            descZH: "输入 0536 开启低温样本柜取出的极地低温锂电池芯，装入除冰热枪尾槽通电！",
+            sfSymbol: "battery.100", tint: Color(red: 0.32, green: 0.74, blue: 0.96), propAsset: "prop_cryo_cell"
+        ),
+        "lanceBarrel": ItemDef(
+            id: "lanceBarrel", nameEN: "De-Icer Lance Barrel", nameZH: "除冰热枪枪管",
+            descEN: "Copper-coiled stainless thermal de-icer barrel melted free at exactly 1880W. Tap 🔍 to lock in the Lithium Cryo-Cell!",
+            descZH: "以精确 1880W 融出冰芯胶囊获得的铜线圈热枪枪管，点 🔍 装入低温锂电池芯！",
+            sfSymbol: "flame.fill", tint: Color(red: 0.86, green: 0.56, blue: 0.36), propAsset: "prop_lance_barrel"
+        ),
+        "thermalLance": ItemDef(
+            id: "thermalLance", nameEN: "Powered Thermal Lance", nameZH: "通电热能除冰枪",
+            descEN: "Energized polar thermal de-icer lance glowing hot. Melt the solid ice sealing the polar bulkhead locking collar before turning the red dog-wheel!",
+            descZH: "已通电加热的极地热能除冰枪，融化水密门锁环坚冰后即可转动红色手轮逃离！",
+            sfSymbol: "flame.fill", tint: Color(red: 0.98, green: 0.58, blue: 0.24), propAsset: "prop_thermal_lance"
+        ),
+        "valveKey": ItemDef(
+            id: "valveKey", nameEN: "Brass Valve Key", nameZH: "黄铜阀门扳键",
+            descEN: "Heavy forged T-handle brass geothermal valve key from the basalt tool pegboard. Seat onto the seized Bay 1 manifold square stem!",
+            descZH: "玄武岩工具板拾得的锻造 T 形黄铜阀门扳键，套入 1 号换热管方轴解锁回路！",
+            sfSymbol: "wrench.fill", tint: Color(red: 0.90, green: 0.72, blue: 0.34), propAsset: "prop_valve_key"
+        ),
+        "wheelRim": ItemDef(
+            id: "wheelRim", nameEN: "Cast-Iron Wheel Rim", nameZH: "铸铁阀轮外环",
+            descEN: "Heavy dark cast-iron blast-door handwheel rim released after routing Bays 1+3+4 to 216°C. Tap 🔍 to bolt in the Hex Drive Hub!",
+            descZH: "开启 1+3+4 号冷却回路降至 216°C 弹出的铸铁阀轮外环，点 🔍 装入六角轮毂！",
+            sfSymbol: "circle.circle.fill", tint: Color(red: 0.46, green: 0.48, blue: 0.52), propAsset: "prop_wheel_rim"
+        ),
+        "driveHub": ItemDef(
+            id: "driveHub", nameEN: "Hex Drive Hub", nameZH: "六角驱动轮毂",
+            descEN: "Machined steel splined hexagonal drive hub unlocked from the 1036 bar borehole telemetry drawer. Bolts cleanly inside the Cast-Iron Wheel Rim!",
+            descZH: "输入 1036 bar 开启压力遥测抽屉取出的六角花键驱动轮毂，与铸铁阀轮外环组装！",
+            sfSymbol: "hexagon.fill", tint: Color(red: 0.74, green: 0.78, blue: 0.84), propAsset: "prop_drive_hub"
+        ),
+        "blastWheel": ItemDef(
+            id: "blastWheel", nameEN: "Blast-Valve Handwheel", nameZH: "组装防爆阀手轮",
+            descEN: "Complete bolted cast-iron geothermal blast-valve handwheel. Mount onto the bare splined blast-door spindle and spin counter-clockwise!",
+            descZH: "拼装完成的重型防爆阀手轮，套上圆形防爆门中央花键轴逆时针旋开竖井电梯！",
+            sfSymbol: "gearshape.fill", tint: Color(red: 0.68, green: 0.72, blue: 0.76), propAsset: "prop_assembled_wheel"
+        ),
+        "davyLamp": ItemDef(
+            id: "davyLamp", nameEN: "Davy Safety Lamp", nameZH: "矿工戴维安全灯",
+            descEN: "Lit vintage brass-and-copper miner's Davy wire-gauze safety lamp from the salt chapel bench. Place inside the glass firedamp chimney to measure methane flame caps!",
+            descZH: "盐矿木凳上拾得的点亮戴维金属网安全灯，放入玻璃瓦斯检测烟囱观测蓝色甲烷焰帽！",
+            sfSymbol: "lightbulb.fill", tint: Color(red: 0.96, green: 0.76, blue: 0.34), propAsset: "prop_davy_lamp"
+        ),
+        "ratchetPawl": ItemDef(
+            id: "ratchetPawl", nameEN: "Iron Ratchet Pawl", nameZH: "锻铁棘轮棘爪",
+            descEN: "Forged iron hoist ratchet pawl revealed in the salt altar reliquary after aligning the halite prisms to 24°-30°-37°. Pins into the Oak Brake Lever Bar!",
+            descZH: "将岩盐折射棱镜调至 24°-30°-37° 开启圣坛暗龛取出的锻铁棘爪，可钉入橡木制动杠杆！",
+            sfSymbol: "wrench.and.screwdriver.fill", tint: Color(red: 0.56, green: 0.58, blue: 0.62), propAsset: "prop_ratchet_pawl"
+        ),
+        "brakeBar": ItemDef(
+            id: "brakeBar", nameEN: "Oak Brake Lever Bar", nameZH: "橡木制动杠杆",
+            descEN: "Sturdy iron-ferruled oak mine-hoist brake lever unlocked by calibrating methane scales to 2.0-3.0-3.5%. Tap 🔍 to pin the Iron Ratchet Pawl!",
+            descZH: "将甲烷刻度调至 2.0-3.0-3.5% 开启瓦斯柜取出的橡木制动杠杆，点 🔍 装上锻铁棘爪！",
+            sfSymbol: "hammer.fill", tint: Color(red: 0.66, green: 0.48, blue: 0.30), propAsset: "prop_brake_bar"
+        ),
+        "hoistHandle": ItemDef(
+            id: "hoistHandle", nameEN: "Hoist Brake Handle", nameZH: "完整绞车制动柄",
+            descEN: "Engaged oak-and-iron mine-shaft brake lever with ratchet pawl pinned tight. Slot into the timber hoist quadrant and pull to lift the cage!",
+            descZH: "装配棘爪的完整绞车制动柄，插入木制矿井绞车扇形齿盘向后拉动抬起升井笼门！",
+            sfSymbol: "switch.2", tint: Color(red: 0.74, green: 0.56, blue: 0.36), propAsset: "prop_hoist_handle"
+        ),
+        "irLens": ItemDef(
+            id: "irLens", nameEN: "Germanium IR Lens", nameZH: "锗晶体红外滤镜",
+            descEN: "Precision anodized germanium infrared bandpass filter lens from the caldera gear case. Thread onto the bare FLIR thermal camera objective!",
+            descZH: "地堡仪器箱中拾得的锗晶体红外滤镜，旋上红外光谱墙热成像镜头解析喷气孔波长！",
+            sfSymbol: "camera.filters", tint: Color(red: 0.54, green: 0.62, blue: 0.72), propAsset: "prop_ir_lens"
+        ),
+        "overrideChip": ItemDef(
+            id: "overrideChip", nameEN: "Seismic Override Chip", nameZH: "防震越权芯片",
+            descEN: "Gold-pinned volcanic seismic override microcontroller ejected after ranking fumaroles hottest→coolest (Γ-Α-Ε-Β-Δ). Seats inside the Ceramic Key Housing!",
+            descZH: "按维恩定律由热至冷排序 Γ-Α-Ε-Β-Δ 弹出的防震越权芯片，嵌入耐热陶瓷钥匙壳！",
+            sfSymbol: "cpu.fill", tint: Color(red: 0.34, green: 0.78, blue: 0.46), propAsset: "prop_override_chip"
+        ),
+        "keyHousing": ItemDef(
+            id: "keyHousing", nameEN: "Ceramic Key Housing", nameZH: "耐热陶瓷钥匙壳",
+            descEN: "Heat-resistant terracotta-ceramic seismic key shell freed by purging sulfur vents at 138 s. Tap 🔍 to seat the Seismic Override Chip!",
+            descZH: "设定 138 秒同步排硫净气后取出的耐热陶瓷钥匙壳，点 🔍 装入防震越权芯片！",
+            sfSymbol: "lock.shield.fill", tint: Color(red: 0.74, green: 0.46, blue: 0.40), propAsset: "prop_key_housing"
+        ),
+        "seismicKey": ItemDef(
+            id: "seismicKey", nameEN: "Programmed Seismic Key", nameZH: "编程防震越权钥匙",
+            descEN: "Assembled ceramic-and-silicon volcanic seismic override key. Insert into the armored shutter hydraulic bezel and throw the red pull-handle!",
+            descZH: "组装完成的编程防震越权钥匙，插入钢制防震闸门右侧液压插槽拉动红色拉手升闸逃离！",
+            sfSymbol: "lock.open.fill", tint: Color(red: 0.92, green: 0.54, blue: 0.32), propAsset: "prop_seismic_key"
         )
     ]
 }

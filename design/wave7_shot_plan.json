@@ -1,0 +1,143 @@
+{
+  "wave": 7,
+  "rooms": "59-68",
+  "prop_sheets": [
+    {
+      "sheet": "re_prop_sheet_12",
+      "grid": "4x4",
+      "props": [
+        "prop_sabre_blade", "prop_sabre_hilt", "prop_champagne_sabre", "prop_rake_head",
+        "prop_mahogany_shaft", "prop_croupier_rake", "prop_crank_shaft", "prop_pulley_wheel",
+        "prop_dumbwaiter_crank", "prop_kumiko_pin", "prop_hinoki_wedge", "prop_kumiko_key",
+        "prop_watch_crystal", "prop_graphite_kit", "prop_lifted_print", "prop_protractor_pin"
+      ]
+    },
+    {
+      "sheet": "re_prop_sheet_13",
+      "grid": "4x4",
+      "props": [
+        "prop_hinge_bow", "prop_mirror_hinge_key", "prop_cryo_cell", "prop_lance_barrel",
+        "prop_thermal_lance", "prop_valve_key", "prop_wheel_rim", "prop_drive_hub",
+        "prop_davy_lamp", "prop_ratchet_pawl", "prop_brake_bar", "prop_hoist_handle",
+        "prop_ir_lens", "prop_override_chip", "prop_key_housing", "prop_seismic_key"
+      ]
+    }
+  ],
+  "reused_props": [
+    "prop_cellar_key", "prop_gold_key", "prop_faberge_key", "prop_fusuma_key",
+    "prop_silver_key", "prop_loft_key", "prop_vernier_loupe", "prop_assembled_wheel"
+  ],
+  "scenes_per_room_budget": "6-8 AI + 1-3 PIL = 9 scenes/room (90 total scenes across R59-R68, 73 AI scenes + 2 AI prop sheets = 75 AI calls total)",
+  "room_scenes": {
+    "59": [
+      "r59_room_main",
+      "r59_room_racked (PIL golden_sunlit from r59_room_main)",
+      "r59_barrel_idle",
+      "r59_chalk_idle",
+      "r59_casket_closed",
+      "r59_casket_open (AI edit from r59_casket_closed)",
+      "r59_pupitre_idle",
+      "r59_door_closed",
+      "r59_door_open (AI edit from r59_door_closed)"
+    ],
+    "60": [
+      "r60_room_main",
+      "r60_room_tray_open (PIL golden_sunlit from r60_room_main)",
+      "r60_portrait_idle",
+      "r60_roulette_idle",
+      "r60_poker_shrouded",
+      "r60_poker_revealed (AI edit from r60_poker_shrouded)",
+      "r60_podium_idle",
+      "r60_door_closed",
+      "r60_door_open (AI edit from r60_door_closed)"
+    ],
+    "61": [
+      "r61_room_main",
+      "r61_room_dumbwaiter_open (PIL warm_highlight from r61_room_main)",
+      "r61_ledger_idle",
+      "r61_pigeonhole_idle",
+      "r61_tube_idle",
+      "r61_dumbwaiter_closed",
+      "r61_dumbwaiter_open (AI edit from r61_dumbwaiter_closed)",
+      "r61_door_closed",
+      "r61_door_open (AI edit from r61_door_closed)"
+    ],
+    "62": [
+      "r62_room_main",
+      "r62_room_noren_parted (PIL golden_sunlit from r62_room_main)",
+      "r62_counter_idle",
+      "r62_tokonoma_idle",
+      "r62_hearth_closed",
+      "r62_hearth_open (AI edit from r62_hearth_closed)",
+      "r62_kumiko_idle",
+      "r62_door_closed",
+      "r62_door_open (AI edit from r62_door_closed)"
+    ],
+    "63": [
+      "r63_room_main",
+      "r63_room_case_open (PIL golden_sunlit from r63_room_main)",
+      "r63_bench_idle",
+      "r63_calendar_idle",
+      "r63_microscope_idle",
+      "r63_case_closed",
+      "r63_case_open (PIL golden_sunlit from r63_case_closed)",
+      "r63_door_closed",
+      "r63_door_open (AI edit from r63_door_closed)"
+    ],
+    "64": [
+      "r64_room_main",
+      "r64_room_wardrobe_open (PIL warm_highlight from r64_room_main)",
+      "r64_jacket_idle",
+      "r64_swatches_idle",
+      "r64_mirror_idle",
+      "r64_mirror_aligned (PIL golden_sunlit from r64_mirror_idle)",
+      "r64_pedestal_idle",
+      "r64_wardrobe_closed",
+      "r64_wardrobe_open (AI edit from r64_wardrobe_closed)"
+    ],
+    "65": [
+      "r65_room_main",
+      "r65_room_thawed (PIL warm_highlight from r65_room_main)",
+      "r65_bench_idle",
+      "r65_core_idle",
+      "r65_locker_closed",
+      "r65_locker_open (AI edit from r65_locker_closed)",
+      "r65_extractor_idle",
+      "r65_door_closed",
+      "r65_door_open (AI edit from r65_door_closed)"
+    ],
+    "66": [
+      "r66_room_main",
+      "r66_room_vented (PIL emerald_vault from r66_room_main)",
+      "r66_rack_idle",
+      "r66_manifold_idle",
+      "r66_manifold_solved (PIL emerald_vault from r66_manifold_idle)",
+      "r66_telemetry_closed",
+      "r66_telemetry_open (AI edit from r66_telemetry_closed)",
+      "r66_door_closed",
+      "r66_door_open (AI edit from r66_door_closed)"
+    ],
+    "67": [
+      "r67_room_main",
+      "r67_room_lit (PIL golden_sunlit from r67_room_main)",
+      "r67_bench_idle",
+      "r67_altar_idle",
+      "r67_altar_aligned (PIL golden_sunlit from r67_altar_idle)",
+      "r67_vent_idle",
+      "r67_vent_lit (PIL warm_highlight from r67_vent_idle)",
+      "r67_hoist_closed",
+      "r67_hoist_open (AI edit from r67_hoist_closed)"
+    ],
+    "68": [
+      "r68_room_main",
+      "r68_room_cleared (PIL emerald_vault from r68_room_main)",
+      "r68_case_idle",
+      "r68_flir_idle",
+      "r68_flir_solved (PIL kiln_cool from r68_flir_idle)",
+      "r68_sulfur_idle",
+      "r68_sulfur_cleared (PIL emerald_vault from r68_sulfur_idle)",
+      "r68_shutter_closed",
+      "r68_shutter_open (AI edit from r68_shutter_closed)"
+    ]
+  }
+}
